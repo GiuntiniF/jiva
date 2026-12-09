@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<gaphor xmlns="https://gaphor.org/model" xmlns:Core="https://gaphor.org/modelinglanguage/Core" xmlns:UML="https://gaphor.org/modelinglanguage/UML" xmlns:general="https://gaphor.org/modelinglanguage/general" version="4" gaphor-version="3.3.2">
+<gaphor xmlns="https://gaphor.org/model" xmlns:Core="https://gaphor.org/modelinglanguage/Core" xmlns:UML="https://gaphor.org/modelinglanguage/UML" xmlns:general="https://gaphor.org/modelinglanguage/general" version="4" gaphor-version="3.4.0">
 <model>
 <Core:StyleSheet id="58d6989a-66f8-11ec-b4c8-0456e5e540ed">
 <styleSheet>
@@ -443,6 +443,11 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 </subject>
 </UML:ClassItem>
 <UML:Class id="47e0c2b8-39a3-11f1-8d6c-a0b339ffe565">
+<comment>
+<reflist>
+<ref refid="95ea80be-d7a7-11f1-a26e-a0b339ffe565"/>
+</reflist>
+</comment>
 <name>
 <val>TrainingPlan</val>
 </name>
@@ -509,7 +514,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <val>(0.0, 0.0)</val>
 </top-left>
 <width>
-<val>224.12318081363668</val>
+<val>412.0</val>
 </width>
 <height>
 <val>88.0</val>
@@ -525,6 +530,11 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 </subject>
 </UML:ClassItem>
 <UML:Class id="d3096d5c-38ec-11f1-904b-a0b339ffe565">
+<comment>
+<reflist>
+<ref refid="e8efbb46-edad-11f1-b2a4-a0b339ffe565"/>
+</reflist>
+</comment>
 <name>
 <val>TrainingSession</val>
 </name>
@@ -536,6 +546,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <ownedOperation>
 <reflist>
 <ref refid="ce00d51a-3e65-11f1-b3ae-a0b339ffe565"/>
+<ref refid="8a8b5f9a-edaa-11f1-b4b0-a0b339ffe565"/>
 </reflist>
 </ownedOperation>
 <owningPackage>
@@ -4412,6 +4423,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <comment>
 <reflist>
 <ref refid="cddfce38-b8ef-11f1-a1cc-a0b339ffe565"/>
+<ref refid="a5e3c31c-d7a8-11f1-a26e-a0b339ffe565"/>
 </reflist>
 </comment>
 <name>
@@ -4588,6 +4600,13 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <ref refid="c045bc96-a7ac-11f1-9bed-a0b339ffe565"/>
 </reflist>
 </clientDependency>
+<comment>
+<reflist>
+<ref refid="b8818fbe-b367-11f1-ba41-a0b339ffe565"/>
+<ref refid="e29ae5a2-d7a7-11f1-a26e-a0b339ffe565"/>
+<ref refid="ad29d33a-edad-11f1-b2a4-a0b339ffe565"/>
+</reflist>
+</comment>
 <name>
 <val>AssignedExercise</val>
 </name>
@@ -4612,6 +4631,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <ref refid="f75f0c8a-d7a6-11f1-a26e-a0b339ffe565"/>
 <ref refid="fc3cffaa-d7a6-11f1-a26e-a0b339ffe565"/>
 <ref refid="1361c008-d7a7-11f1-a26e-a0b339ffe565"/>
+<ref refid="8a8b2fd4-edaa-11f1-b4b0-a0b339ffe565"/>
 </reflist>
 </ownedOperation>
 <owningPackage>
@@ -4647,7 +4667,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <val>508.0</val>
 </width>
 <height>
-<val>248.0</val>
+<val>264.0</val>
 </height>
 <diagram>
 <ref refid="58d6c536-66f8-11ec-b4c8-0456e5e540ed"/>
@@ -6062,6 +6082,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <ref refid="9d6b7a36-a869-11f1-9a14-a0b339ffe565"/>
 <ref refid="a8f17422-bc1a-11f1-b8f7-a0b339ffe565"/>
 <ref refid="217fd102-bcef-11f1-a512-a0b339ffe565"/>
+<ref refid="b6eb8548-f3f3-11f1-9958-a0b339ffe565"/>
 <ref refid="c1204f48-b36c-11f1-9198-a0b339ffe565"/>
 <ref refid="e9387992-b36c-11f1-9198-a0b339ffe565"/>
 <ref refid="ed74d3ac-b36c-11f1-9198-a0b339ffe565"/>
@@ -6069,18 +6090,6 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <ref refid="cc4a2dcc-b366-11f1-ba41-a0b339ffe565"/>
 <ref refid="f647a56e-b366-11f1-ba41-a0b339ffe565"/>
 <ref refid="00b510c6-d7ad-11f1-a26e-a0b339ffe565"/>
-<ref refid="9d61cd56-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d63f64e-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d66ce00-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d67cb20-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d6eb976-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d6f205a-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d6f8478-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d74a7d2-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d751546-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d7bf03c-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d7f191a-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="5cf4b530-ade6-11f1-90ad-a0b339ffe565"/>
 <ref refid="9d698488-a869-11f1-9a14-a0b339ffe565"/>
 <ref refid="9d6cbf4a-a869-11f1-9a14-a0b339ffe565"/>
 <ref refid="9d6fe990-a869-11f1-9a14-a0b339ffe565"/>
@@ -6095,9 +6104,22 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <ref refid="28b4773a-bc1c-11f1-81f4-a0b339ffe565"/>
 <ref refid="61ac10ca-bc1c-11f1-81f4-a0b339ffe565"/>
 <ref refid="756f63c8-bc1c-11f1-81f4-a0b339ffe565"/>
+<ref refid="9d61cd56-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d63f64e-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d66ce00-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d67cb20-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d6eb976-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d6f205a-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d6f8478-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d74a7d2-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d751546-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d7bf03c-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d7f191a-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="5cf4b530-ade6-11f1-90ad-a0b339ffe565"/>
 <ref refid="c2408570-bc1b-11f1-81f4-a0b339ffe565"/>
 <ref refid="9d7a6816-a869-11f1-9a14-a0b339ffe565"/>
 <ref refid="1fa1f8aa-d7ad-11f1-a26e-a0b339ffe565"/>
+<ref refid="c1f67cfe-f3f3-11f1-9958-a0b339ffe565"/>
 </reflist>
 </ownedPresentation>
 </UML:ClassDiagram>
@@ -7714,7 +7736,11 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <comment>
 <reflist>
 <ref refid="afe46962-b367-11f1-ba41-a0b339ffe565"/>
+<ref refid="73e2ebf2-d872-11f1-a8a8-a0b339ffe565"/>
+<ref refid="b8818fbe-b367-11f1-ba41-a0b339ffe565"/>
 <ref refid="696c39e8-d7ab-11f1-a26e-a0b339ffe565"/>
+<ref refid="b181d3b8-b367-11f1-ba41-a0b339ffe565"/>
+<ref refid="83b79ad2-edad-11f1-b2a4-a0b339ffe565"/>
 </reflist>
 </comment>
 <name>
@@ -7737,6 +7763,9 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <ref refid="99b8abf6-ae87-11f1-ac14-a0b339ffe565"/>
 <ref refid="665ea4b2-d872-11f1-a8a8-a0b339ffe565"/>
 <ref refid="39fcceb2-debc-11f1-a645-a0b339ffe565"/>
+<ref refid="8a8aa6e0-edaa-11f1-b4b0-a0b339ffe565"/>
+<ref refid="8a8af28a-edaa-11f1-b4b0-a0b339ffe565"/>
+<ref refid="8a8b07f2-edaa-11f1-b4b0-a0b339ffe565"/>
 </reflist>
 </ownedOperation>
 <owningPackage>
@@ -8523,11 +8552,13 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <ref refid="a5e3c7d6-d7a8-11f1-a26e-a0b339ffe565"/>
 <ref refid="696c3e84-d7ab-11f1-a26e-a0b339ffe565"/>
 <ref refid="73e2f3ae-d872-11f1-a8a8-a0b339ffe565"/>
+<ref refid="83b7abda-edad-11f1-b2a4-a0b339ffe565"/>
+<ref refid="ad29dd3a-edad-11f1-b2a4-a0b339ffe565"/>
+<ref refid="e8efc50a-edad-11f1-b2a4-a0b339ffe565"/>
 <ref refid="de32a254-b0ef-11f1-a4f9-a0b339ffe565"/>
 <ref refid="de39bf9e-b0ef-11f1-a4f9-a0b339ffe565"/>
 <ref refid="de44ca6a-b0ef-11f1-a4f9-a0b339ffe565"/>
 <ref refid="de464084-b0ef-11f1-a4f9-a0b339ffe565"/>
-<ref refid="de508ada-b0ef-11f1-a4f9-a0b339ffe565"/>
 <ref refid="de55e17e-b0ef-11f1-a4f9-a0b339ffe565"/>
 <ref refid="de5f1b72-b0ef-11f1-a4f9-a0b339ffe565"/>
 <ref refid="de5fd102-b0ef-11f1-a4f9-a0b339ffe565"/>
@@ -8544,7 +8575,11 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <ref refid="d6535152-d7a8-11f1-a26e-a0b339ffe565"/>
 <ref refid="54fdaee2-d7ab-11f1-a26e-a0b339ffe565"/>
 <ref refid="7a76584a-d7ab-11f1-a26e-a0b339ffe565"/>
-<ref refid="a74cb81a-d872-11f1-a8a8-a0b339ffe565"/>
+<ref refid="2eb2a0ec-edab-11f1-a862-a0b339ffe565"/>
+<ref refid="319c858e-edab-11f1-a862-a0b339ffe565"/>
+<ref refid="91d94110-edad-11f1-b2a4-a0b339ffe565"/>
+<ref refid="d1611e02-edad-11f1-b2a4-a0b339ffe565"/>
+<ref refid="f7432296-edad-11f1-b2a4-a0b339ffe565"/>
 </reflist>
 </ownedPresentation>
 </UML:ClassDiagram>
@@ -8643,7 +8678,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <val>(1.0, 0.0, 0.0, 1.0, 709.9983364125376, 453.2227502282526)</val>
 </matrix>
 <points>
-<val>[(164.36448101314863, 27.451020756046148), (133.04725431466613, 27.724208292532296)]</val>
+<val>[(603.6751313848652, 0.23377084833771278), (530.0204858450098, 0.506958384823804)]</val>
 </points>
 <head-connection>
 <ref refid="afe387b8-b367-11f1-ba41-a0b339ffe565"/>
@@ -8654,16 +8689,16 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 </UML:CommentLineItem>
 <UML:ClassItem id="de34a234-b0ef-11f1-a4f9-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 353.2093104844145, 386.7579926772307)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 580.1825420147582, 369.8957453068704)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
 </top-left>
 <width>
-<val>486.0</val>
+<val>656.0</val>
 </width>
 <height>
-<val>200.0</val>
+<val>248.0</val>
 </height>
 <diagram>
 <ref refid="db348f9a-b0ef-11f1-a4f9-a0b339ffe565"/>
@@ -8733,7 +8768,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <val>(1.0, 0.0, 0.0, 1.0, 549.3814780599221, -80.80303543676689)</val>
 </matrix>
 <points>
-<val>[(-182.60778567356022, -22.390412069807184), (-182.60778567356022, 54.496851983242095), (362.6373441976252, 54.4968519832421), (362.6373441976252, 156.55501226332805)]</val>
+<val>[(-182.60778567356022, -22.390412069807184), (-182.60778567356022, 54.496851983242095), (207.563297368495, 54.496851983242095), (207.563297368495, 156.55501226332805)]</val>
 </points>
 <head-connection>
 <ref refid="18fb5df2-b368-11f1-ba41-a0b339ffe565"/>
@@ -8800,7 +8835,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <val>(1.0, 0.0, 0.0, 1.0, 68.11063997480787, 472.2517920804649)</val>
 </matrix>
 <points>
-<val>[(52.968940947436266, 17.3817198503466), (-82.65849000619568, 17.3817198503466), (-82.65849000619562, -312.77695464398806), (-261.42007917323076, -312.7769546439881)]</val>
+<val>[(54.909904127836654, 51.27316746538253), (-82.65849000619563, 51.27316746538253), (-82.65849000619562, -312.77695464398806), (-261.42007917323076, -312.7769546439881)]</val>
 </points>
 <head-connection>
 <ref refid="de4770d0-b0ef-11f1-a4f9-a0b339ffe565"/>
@@ -8811,13 +8846,13 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 </UML:AssociationItem>
 <UML:ClassItem id="de4770d0-b0ef-11f1-a4f9-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 117.24330067945493, 427.6083676388678)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 119.18426385985518, 461.49981525390365)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
 </top-left>
 <width>
-<val>224.12318081363668</val>
+<val>412.0</val>
 </width>
 <height>
 <val>88.0</val>
@@ -8858,7 +8893,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <val>(1.0, 0.0, 0.0, 1.0, 548.1138021642873, 252.32448811312887)</val>
 </matrix>
 <points>
-<val>[(360.0687398504707, 76.67551188687116), (360.06873985047076, 103.0645300158856), (33.49632445288856, 103.0645300158856), (33.49632445288853, 134.4335045641019)]</val>
+<val>[(360.0687398504707, 76.67551188687116), (360.0687398504708, 117.57125719374159)]</val>
 </points>
 <head-connection>
 <ref refid="de2d377e-b0ef-11f1-a4f9-a0b339ffe565"/>
@@ -8867,26 +8902,6 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <ref refid="de34a234-b0ef-11f1-a4f9-a0b339ffe565"/>
 </tail-connection>
 </UML:AssociationItem>
-<UML:CommentLineItem id="de508ada-b0ef-11f1-a4f9-a0b339ffe565">
-<diagram>
-<ref refid="db348f9a-b0ef-11f1-a4f9-a0b339ffe565"/>
-</diagram>
-<horizontal>
-<val>False</val>
-</horizontal>
-<orthogonal>
-<val>False</val>
-</orthogonal>
-<matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 713.1860829264042, 374.12194359787236)</val>
-</matrix>
-<points>
-<val>[(270.0666030329221, 37.80048365788883), (129.85950780079952, 39.05374085371221)]</val>
-</points>
-<tail-connection>
-<ref refid="de34a234-b0ef-11f1-a4f9-a0b339ffe565"/>
-</tail-connection>
-</UML:CommentLineItem>
 <UML:ClassItem id="de52d6aa-b0ef-11f1-a4f9-a0b339ffe565">
 <matrix>
 <val>(1.0, 0.0, 0.0, 1.0, 128.44093624694702, 230.27614533444216)</val>
@@ -8939,7 +8954,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <val>(1.0, 0.0, 0.0, 1.0, 205.98689357788612, 371.4685817923719)</val>
 </matrix>
 <points>
-<val>[(27.154277751176664, 26.041387711420043), (27.154277751176494, 66.8917626730572)]</val>
+<val>[(27.154277751176664, 26.041387711420043), (27.154277751176267, 100.78321028809296)]</val>
 </points>
 <head-connection>
 <ref refid="de409878-b0ef-11f1-a4f9-a0b339ffe565"/>
@@ -8977,7 +8992,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <val>(1.0, 0.0, 0.0, 1.0, 292.87602317917566, 602.7434658309048)</val>
 </matrix>
 <points>
-<val>[(-21.278127829974324, 125.25720650136816), (-336.1485888477297, 124.69246234359923), (-336.1485888477297, -336.719547471135), (-499.02174262038784, -336.71954747113523)]</val>
+<val>[(-44.571132092902445, 192.83260371861616), (-336.1485888477296, 192.83260371861616), (-336.1485888477297, -336.719547471135), (-499.02174262038784, -336.71954747113523)]</val>
 </points>
 <head-connection>
 <ref refid="a1890f5c-b368-11f1-ba41-a0b339ffe565"/>
@@ -9000,11 +9015,14 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <val>(1.0, 0.0, 0.0, 1.0, 610.6985804026567, 637.5705554430176)</val>
 </matrix>
 <points>
-<val>[(172.14633980619544, 63.389203574911335), (85.73559518933405, 62.52260189836386)]</val>
+<val>[(225.85199814601197, 82.05974973462469), (62.442590926405614, 82.05974973462469)]</val>
 </points>
 <head-connection>
 <ref refid="b880c12e-b367-11f1-ba41-a0b339ffe565"/>
 </head-connection>
+<tail-connection>
+<ref refid="a1890f5c-b368-11f1-ba41-a0b339ffe565"/>
+</tail-connection>
 </UML:CommentLineItem>
 <UML:AssociationItem id="de5fd102-b0ef-11f1-a4f9-a0b339ffe565">
 <diagram>
@@ -9029,7 +9047,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <val>(1.0, 0.0, 0.0, 1.0, 245.9828809259725, 576.3088079421873)</val>
 </matrix>
 <points>
-<val>[(29.451294666018043, 106.37584334133555), (-12.841709596909709, 106.13902933028783), (-12.841709596909766, -49.94846347675821)]</val>
+<val>[(6.1582904030899215, 173.95124055858355), (-12.84170959691005, 173.95124055858355), (-12.841709596910164, -16.057015861722448)]</val>
 </points>
 <head-connection>
 <ref refid="a1890f5c-b368-11f1-ba41-a0b339ffe565"/>
@@ -9064,7 +9082,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <val>(1.0, 0.0, 0.0, 1.0, 289.1379110221945, 643.0122423657159)</val>
 </matrix>
 <points>
-<val>[(-13.703735430203949, 141.42934679433972), (-377.44568033882405, 140.59737745704052), (-377.445680338824, -250.53070822919392), (-500.4473502206175, -250.53070822919403)]</val>
+<val>[(-36.99673969313207, 209.00474401158772), (-377.4456803388239, 209.00474401158766), (-377.445680338824, -250.53070822919392), (-500.4473502206175, -250.53070822919403)]</val>
 </points>
 <head-connection>
 <ref refid="a1890f5c-b368-11f1-ba41-a0b339ffe565"/>
@@ -9075,7 +9093,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 </UML:AssociationItem>
 <UML:EnumerationItem id="de63a714-b0ef-11f1-a4f9-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 1171.5539949094648, 19.156003850049757)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 1446.610570408238, 11.15600385004975)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -9128,7 +9146,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <val>(1.0, 0.0, 0.0, 1.0, 235.43417559199054, -74.5988434674116)</val>
 </matrix>
 <points>
-<val>[(-3.0000000000001137, -12.594604039162505), (-10.000000000000114, 198.3508202939728)]</val>
+<val>[(-2.2930042629276954, -28.594604039162505), (-2.293004262927724, 198.35082029397262)]</val>
 </points>
 <head-connection>
 <ref refid="29e6179c-b368-11f1-ba41-a0b339ffe565"/>
@@ -11041,6 +11059,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <ref refid="1cc56288-b36e-11f1-9198-a0b339ffe565"/>
 <ref refid="e3be7204-b36d-11f1-9198-a0b339ffe565"/>
 <ref refid="217fd102-bcef-11f1-a512-a0b339ffe565"/>
+<ref refid="b6eb8548-f3f3-11f1-9958-a0b339ffe565"/>
 </reflist>
 </children>
 <diagram>
@@ -11052,16 +11071,16 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 </UML:PackageItem>
 <UML:PackageItem id="a15c5648-b367-11f1-ba41-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 3.836280242789206, 10.751976826561163)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 3.8362802427893476, 10.751976826561163)</val>
 </matrix>
 <top-left>
 <val>(47.17322054791816, -22.64485641724778)</val>
 </top-left>
 <width>
-<val>1411.316070281749</val>
+<val>1712.0371271462811</val>
 </width>
 <height>
-<val>930.1453821276973</val>
+<val>1009.6968898185798</val>
 </height>
 <children>
 <reflist>
@@ -11088,7 +11107,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 </UML:PackageItem>
 <UML:CommentItem id="afe387b8-b367-11f1-ba41-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 874.3628174256862, 455.9469585207849)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 1313.6734677974027, 428.72970861307647)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -11124,7 +11143,7 @@ endDate = planAssignment.startDate + (weekNumber * 7) - 1</val>
 </UML:Comment>
 <UML:CommentItem id="b880c12e-b367-11f1-ba41-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 782.8449202088522, 669.8482763987373)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 836.5505785486687, 688.5188225584507)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -11143,6 +11162,12 @@ endDate = planAssignment.startDate + (weekNumber * 7) - 1</val>
 </subject>
 </UML:CommentItem>
 <UML:Comment id="b8818fbe-b367-11f1-ba41-a0b339ffe565">
+<annotatedElement>
+<reflist>
+<ref refid="e51b62aa-a559-11f1-b7df-a0b339ffe565"/>
+<ref refid="4f05ea06-ae87-11f1-ac14-a0b339ffe565"/>
+</reflist>
+</annotatedElement>
 <body>
 <val>In una week c'è al più un AssignedExercise per ogni Exercise.</val>
 </body>
@@ -11215,10 +11240,10 @@ endDate = planAssignment.startDate + (weekNumber * 7) - 1</val>
 <val>(0.0, 18.999999999999886)</val>
 </top-left>
 <width>
-<val>114.0</val>
+<val>115.14664596968117</val>
 </width>
 <height>
-<val>66.0</val>
+<val>50.0</val>
 </height>
 <diagram>
 <ref refid="db348f9a-b0ef-11f1-a4f9-a0b339ffe565"/>
@@ -11238,7 +11263,7 @@ endDate = planAssignment.startDate + (weekNumber * 7) - 1</val>
 </UML:ClassItem>
 <UML:ClassItem id="a1890f5c-b368-11f1-ba41-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 271.59789534920145, 631.4432970666061)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 248.30489108627313, 699.0186942838541)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -11247,7 +11272,7 @@ endDate = planAssignment.startDate + (weekNumber * 7) - 1</val>
 <val>421.0</val>
 </width>
 <height>
-<val>248.0</val>
+<val>264.0</val>
 </height>
 <diagram>
 <ref refid="db348f9a-b0ef-11f1-a4f9-a0b339ffe565"/>
@@ -11389,7 +11414,7 @@ endDate = planAssignment.startDate + (weekNumber * 7) - 1</val>
 <val>(1.0, 0.0, 0.0, 1.0, 291.71550112546436, 647.5733775696754)</val>
 </matrix>
 <points>
-<val>[(-494.024940323887, 11.461600883495862), (-410.98409880936185, 11.461600883495976), (-410.98409880936185, 180.26248665179043), (-16.28132553347382, 181.3546479731615)]</val>
+<val>[(-494.024940323887, 11.461600883495862), (-410.98409880936185, 11.461600883495976), (-410.98409880936185, 248.9300451904096), (-39.57432979640194, 248.9300451904095)]</val>
 </points>
 <head-connection>
 <ref refid="c2cc19d2-b36a-11f1-ba41-a0b339ffe565"/>
@@ -18558,7 +18583,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <val>(1.0, 0.0, 0.0, 1.0, 528.3302851541383, 495.3772508930084)</val>
 </matrix>
 <points>
-<val>[(36.724547407930004, 91.38074178422227), (36.724547407930004, 136.06604617359767)]</val>
+<val>[(263.6977789382738, 122.51849441386207), (263.6977789382738, 157.97743399474786), (13.431543145001797, 157.97743399474786), (13.431543145001797, 203.64144339084567)]</val>
 </points>
 <head-connection>
 <ref refid="de34a234-b0ef-11f1-a4f9-a0b339ffe565"/>
@@ -19031,7 +19056,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 </UML:Comment>
 <UML:CommentItem id="cddfd3ce-b8ef-11f1-a1cc-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 1230.555028396953, 158.72354145929125)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 1188.3248038392742, 55.45118230901744)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -19074,7 +19099,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 </UML:Enumeration>
 <UML:EnumerationItem id="e7f5d524-b8ef-11f1-a1cc-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 1335.9460216429861, 19.156003850049753)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 1605.8544599719162, 11.156003850049746)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -19161,7 +19186,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <val>(1.0, 0.0, 0.0, 1.0, 894.1959975993523, 275.5646433422726)</val>
 </matrix>
 <points>
-<val>[(247.9980418443256, -106.13020120050777), (336.3590307976008, -80.84110188298132)]</val>
+<val>[(247.9980418443257, -164.32049941262625), (294.1288062399219, -164.3204994126262)]</val>
 </points>
 <head-connection>
 <ref refid="de2d377e-b0ef-11f1-a4f9-a0b339ffe565"/>
@@ -22446,7 +22471,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 </UML:Parameter>
 <UML:CommentItem id="b1810f1e-b367-11f1-ba41-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 983.2526859593263, 383.06736323304284)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 1478.7949762818437, 361.32594064751163)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -22465,6 +22490,11 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 </subject>
 </UML:CommentItem>
 <UML:Comment id="b181d3b8-b367-11f1-ba41-a0b339ffe565">
+<annotatedElement>
+<reflist>
+<ref refid="4f05ea06-ae87-11f1-ac14-a0b339ffe565"/>
+</reflist>
+</annotatedElement>
 <body>
 <val>Un PlanAssignment ha una Week per ogni week della sua TrainingPlan</val>
 </body>
@@ -24336,6 +24366,11 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 </typeValue>
 </UML:Parameter>
 <UML:Comment id="95ea80be-d7a7-11f1-a26e-a0b339ffe565">
+<annotatedElement>
+<reflist>
+<ref refid="47e0c2b8-39a3-11f1-8d6c-a0b339ffe565"/>
+</reflist>
+</annotatedElement>
 <body>
 <val>isConfigured è vera se la scheda ha almeno un blocco, ogni blocco ha almeno una sessione e ogni sessione ha almeno un'attività.</val>
 </body>
@@ -24379,13 +24414,21 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <val>(1.0, 0.0, 0.0, 1.0, 434.5563331170496, 250.63169979874147)</val>
 </matrix>
 <points>
-<val>[(4.690300280281235, 3.2098390736920805), (-28.915161787987188, -2.9715646327301783)]</val>
+<val>[(4.690300280281235, -2.971564632730235), (-28.915161787987017, -2.971564632730235)]</val>
 </points>
 <head-connection>
 <ref refid="95ea85d2-d7a7-11f1-a26e-a0b339ffe565"/>
 </head-connection>
+<tail-connection>
+<ref refid="de2a7f98-b0ef-11f1-a4f9-a0b339ffe565"/>
+</tail-connection>
 </UML:CommentLineItem>
 <UML:Comment id="e29ae5a2-d7a7-11f1-a26e-a0b339ffe565">
+<annotatedElement>
+<reflist>
+<ref refid="e51b62aa-a559-11f1-b7df-a0b339ffe565"/>
+</reflist>
+</annotatedElement>
 <body>
 <val>Il valore effettivo è l'override, se presente. Altrimenti è il base: `weight` per il peso, `Exercise.reps` ed `Exercise.restTime` per serie e recupero. `customize` salva un override solo per i valori diversi dal base.
 `/isCustomized` è vero se almeno un override è presente. `resetCustomization` cancella tutti gli override."</val>
@@ -24398,7 +24441,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 </UML:Comment>
 <UML:CommentItem id="e29ae9e4-d7a7-11f1-a26e-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 836.5505785486689, 772.5800857920959)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 810.4417444602964, 767.1203168176135)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -24430,8 +24473,11 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <val>(1.0, 0.0, 0.0, 1.0, 782.7792265682947, 747.8768309908842)</val>
 </matrix>
 <points>
-<val>[(53.77135198037411, 68.70325480121176), (-86.34505097630404, 68.70325480121176)]</val>
+<val>[(27.662517892001688, 63.24348582672951), (-109.63805523923224, 63.2434858267294)]</val>
 </points>
+<head-connection>
+<ref refid="e29ae9e4-d7a7-11f1-a26e-a0b339ffe565"/>
+</head-connection>
 <tail-connection>
 <ref refid="a1890f5c-b368-11f1-ba41-a0b339ffe565"/>
 </tail-connection>
@@ -24485,6 +24531,11 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 </typeValue>
 </UML:Parameter>
 <UML:Comment id="a5e3c31c-d7a8-11f1-a26e-a0b339ffe565">
+<annotatedElement>
+<reflist>
+<ref refid="4fcf3098-a557-11f1-b7df-a0b339ffe565"/>
+</reflist>
+</annotatedElement>
 <body>
 <val>overlaps è vera solo se l'assegnazione è Confirmed e il suo intervallo interseca quello dato, estremi compresi. Due intervalli contigui non si sovrappongono. canMoveTo e moveTo sono ammesse solo in Draft</val>
 </body>
@@ -24496,7 +24547,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 </UML:Comment>
 <UML:CommentItem id="a5e3c7d6-d7a8-11f1-a26e-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 1258.1746042722891, 250.26310743719594)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 1188.3248038392746, 147.61966042728565)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -24528,11 +24579,14 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <val>(1.0, 0.0, 0.0, 1.0, 1073.0424993423792, 275.1353955096503)</val>
 </matrix>
 <points>
-<val>[(69.15154010129868, 40.925688236603435), (185.13210492990999, 15.797311640277087)]</val>
+<val>[(69.15154010129879, -73.32400829072571), (115.28230449689545, -73.32400829072571)]</val>
 </points>
 <head-connection>
 <ref refid="de2d377e-b0ef-11f1-a4f9-a0b339ffe565"/>
 </head-connection>
+<tail-connection>
+<ref refid="a5e3c7d6-d7a8-11f1-a26e-a0b339ffe565"/>
+</tail-connection>
 </UML:CommentLineItem>
 <UML:ClassItem id="de409878-b0ef-11f1-a4f9-a0b339ffe565">
 <matrix>
@@ -24625,14 +24679,17 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <val>False</val>
 </orthogonal>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 865.5284139325181, 591.5711293781661)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 867.0651834915636, 622.0235776184305)</val>
 </matrix>
 <points>
-<val>[(-82.68349372366595, 95.8735242061166), (-142.08368133310586, 95.8735242061166), (-142.08368133310586, 6.624144515001149)]</val>
+<val>[(39.96288087228419, 66.49524494002014), (39.96288087228436, 6.624144515001092)]</val>
 </points>
 <head-connection>
 <ref refid="b880c12e-b367-11f1-ba41-a0b339ffe565"/>
 </head-connection>
+<tail-connection>
+<ref refid="de34a234-b0ef-11f1-a4f9-a0b339ffe565"/>
+</tail-connection>
 </UML:CommentLineItem>
 <UML:Comment id="696c39e8-d7ab-11f1-a26e-a0b339ffe565">
 <annotatedElement>
@@ -24651,7 +24708,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 </UML:Comment>
 <UML:CommentItem id="696c3e84-d7ab-11f1-a26e-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 913.8044227421885, 524.6204062076188)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 1404.018182213809, 496.5099695037918)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -24683,7 +24740,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <val>(1.0, 0.0, 0.0, 1.0, 757.4987548744887, 493.9247754455579)</val>
 </matrix>
 <points>
-<val>[(156.30566786769975, 48.26006174218969), (85.54683585271505, 48.30913262912611)]</val>
+<val>[(646.5194273393204, 20.14962503836273), (482.52006738305886, 20.14962503836273)]</val>
 </points>
 <head-connection>
 <ref refid="696c3e84-d7ab-11f1-a26e-a0b339ffe565"/>
@@ -25668,6 +25725,11 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 </typeValue>
 </UML:Parameter>
 <UML:Comment id="73e2ebf2-d872-11f1-a8a8-a0b339ffe565">
+<annotatedElement>
+<reflist>
+<ref refid="4f05ea06-ae87-11f1-ac14-a0b339ffe565"/>
+</reflist>
+</annotatedElement>
 <body>
 <val>Il blocco che contiene la settimana. Si ricava da weekNumber sommando i weeksCount dei blocchi della scheda, nell'ordine.</val>
 </body>
@@ -25679,7 +25741,7 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 </UML:Comment>
 <UML:CommentItem id="73e2f3ae-d872-11f1-a8a8-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 1063.1514438144773, 598.1952738931673)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 1530.3456085061782, 568.2902518292362)</val>
 </matrix>
 <top-left>
 <val>(-79.89875785515096, 0.0)</val>
@@ -25697,26 +25759,6 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 <ref refid="73e2ebf2-d872-11f1-a8a8-a0b339ffe565"/>
 </subject>
 </UML:CommentItem>
-<UML:CommentLineItem id="a74cb81a-d872-11f1-a8a8-a0b339ffe565">
-<diagram>
-<ref refid="db348f9a-b0ef-11f1-a4f9-a0b339ffe565"/>
-</diagram>
-<horizontal>
-<val>False</val>
-</horizontal>
-<orthogonal>
-<val>False</val>
-</orthogonal>
-<matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 690.4809133246872, 511.84968947073503)</val>
-</matrix>
-<points>
-<val>[(152.5646774025165, 71.36188122984959), (181.1529378166847, 71.36188122984959), (181.1529378166847, 123.07811158141726), (292.7717726346391, 123.07811158141726)]</val>
-</points>
-<head-connection>
-<ref refid="de34a234-b0ef-11f1-a4f9-a0b339ffe565"/>
-</head-connection>
-</UML:CommentLineItem>
 <UML:Property id="c25df1fa-d872-11f1-a8a8-a0b339ffe565">
 <name>
 <val>week</val>
@@ -33837,7 +33879,7 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 </UML:InterfaceItem>
 <UML:ClassItem id="d3779bb0-dd29-11f1-bb6c-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 569.946267144724, 461.7024107044779)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 599.0227874457659, 461.7024107044779)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -33857,7 +33899,7 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 </UML:ClassItem>
 <UML:ClassItem id="d37a303c-dd29-11f1-bb6c-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 149.14165722641738, 461.7024107044779)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 146.07529254612814, 461.7024107044779)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -33963,7 +34005,7 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 <val>(1.0, 0.0, 0.0, 1.0, 316.122577449419, 365.15218716659047)</val>
 </matrix>
 <points>
-<val>[(25.71779802467819, 20.49997079631919), (43.9527150967092, 96.55022353788746)]</val>
+<val>[(25.71779802467819, 20.49997079631919), (25.71779802467819, 60.082389818238056), (40.88635041641999, 60.08238981823803), (40.88635041641993, 96.55022353788746)]</val>
 </points>
 <head-connection>
 <ref refid="d0db9172-dd29-11f1-bb6c-a0b339ffe565"/>
@@ -34014,7 +34056,7 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 <val>(1.0, 0.0, 0.0, 1.0, 339.88991474556286, 360.91312299954274)</val>
 </matrix>
 <points>
-<val>[(1.9504607285342956, 24.73903496336692), (1.9504607285344946, 64.32145398528581), (355.55635239916126, 64.32145398528581), (355.55635239916114, 100.78928770493519)]</val>
+<val>[(1.9504607285342956, 24.73903496336692), (1.9504607285344946, 64.32145398528581), (384.63287270020305, 64.32145398528576), (384.632872700203, 100.78928770493519)]</val>
 </points>
 <head-connection>
 <ref refid="d0db9172-dd29-11f1-bb6c-a0b339ffe565"/>
@@ -37342,6 +37384,7 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 <ref refid="61b97af2-e017-11f1-9c28-a0b339ffe565"/>
 <ref refid="09d94e8a-e1f6-11f1-801e-a0b339ffe565"/>
 <ref refid="6a0d9d30-e370-11f1-9554-a0b339ffe565"/>
+<ref refid="ef8b10a6-f3f5-11f1-9958-a0b339ffe565"/>
 </reflist>
 </ownedType>
 <owningPackage>
@@ -37354,6 +37397,7 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 <ref refid="61b97af2-e017-11f1-9c28-a0b339ffe565"/>
 <ref refid="09d94e8a-e1f6-11f1-801e-a0b339ffe565"/>
 <ref refid="6a0d9d30-e370-11f1-9554-a0b339ffe565"/>
+<ref refid="ef8b10a6-f3f5-11f1-9958-a0b339ffe565"/>
 </reflist>
 </packagedElement>
 </UML:Package>
@@ -38685,6 +38729,7 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 <annotatedElement>
 <reflist>
 <ref refid="67a87000-e015-11f1-9c28-a0b339ffe565"/>
+<ref refid="ef8b10a6-f3f5-11f1-9958-a0b339ffe565"/>
 </reflist>
 </annotatedElement>
 <body>
@@ -44010,6 +44055,7 @@ nell'ordine della scheda</val>
 <annotatedElement>
 <reflist>
 <ref refid="67a87000-e015-11f1-9c28-a0b339ffe565"/>
+<ref refid="ef8b10a6-f3f5-11f1-9958-a0b339ffe565"/>
 </reflist>
 </annotatedElement>
 <body>
@@ -49501,6 +49547,7 @@ isCustomized) si leggono con gli accessor e non sono disegnati</val>
 <annotatedElement>
 <reflist>
 <ref refid="67a87000-e015-11f1-9c28-a0b339ffe565"/>
+<ref refid="ef8b10a6-f3f5-11f1-9958-a0b339ffe565"/>
 </reflist>
 </annotatedElement>
 <body>
@@ -51764,6 +51811,7 @@ Confirmed e la ricerca non la trova</val>
 <ownedDiagram>
 <reflist>
 <ref refid="b65fd6bc-e596-11f1-828b-a0b339ffe565"/>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
 </reflist>
 </ownedDiagram>
 <ownedType>
@@ -51771,6 +51819,7 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
 <ref refid="3050dcdc-e597-11f1-828b-a0b339ffe565"/>
 <ref refid="ea69e938-e597-11f1-828b-a0b339ffe565"/>
+<ref refid="c509d6ae-f3f6-11f1-9958-a0b339ffe565"/>
 </reflist>
 </ownedType>
 <owningPackage>
@@ -51781,6 +51830,7 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
 <ref refid="3050dcdc-e597-11f1-828b-a0b339ffe565"/>
 <ref refid="ea69e938-e597-11f1-828b-a0b339ffe565"/>
+<ref refid="c509d6ae-f3f6-11f1-9958-a0b339ffe565"/>
 </reflist>
 </packagedElement>
 </UML:Package>
@@ -51809,7 +51859,9 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="94bdf24a-e597-11f1-828b-a0b339ffe565"/>
 <ref refid="b0a71dec-e597-11f1-828b-a0b339ffe565"/>
 <ref refid="bdc9a6fc-e597-11f1-828b-a0b339ffe565"/>
+<ref refid="eacbcc4c-f3f3-11f1-9958-a0b339ffe565"/>
 <ref refid="ea6a439c-e597-11f1-828b-a0b339ffe565"/>
+<ref refid="f6769c88-e599-11f1-828b-a0b339ffe565"/>
 <ref refid="f1021018-e597-11f1-828b-a0b339ffe565"/>
 <ref refid="32dcc2b2-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="4b703a0c-e598-11f1-828b-a0b339ffe565"/>
@@ -51819,11 +51871,19 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="18e22de2-e599-11f1-828b-a0b339ffe565"/>
 <ref refid="2191bd68-e599-11f1-828b-a0b339ffe565"/>
 <ref refid="dee28f0a-e599-11f1-828b-a0b339ffe565"/>
-<ref refid="f6769c88-e599-11f1-828b-a0b339ffe565"/>
 <ref refid="10b34f9c-e59a-11f1-828b-a0b339ffe565"/>
 <ref refid="20e6fecc-e59a-11f1-828b-a0b339ffe565"/>
 <ref refid="3c8d255c-e59a-11f1-828b-a0b339ffe565"/>
 <ref refid="7331eda8-e59b-11f1-828b-a0b339ffe565"/>
+<ref refid="ef89e118-f3f5-11f1-9958-a0b339ffe565"/>
+<ref refid="f2aa9ec8-f3f5-11f1-9958-a0b339ffe565"/>
+<ref refid="8b88f692-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="ad25802c-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="d7a1d8b4-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="b7bbac0a-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="9f127a12-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="64eb2724-f3f5-11f1-9958-a0b339ffe565"/>
+<ref refid="01060d06-f3f4-11f1-9958-a0b339ffe565"/>
 <ref refid="d87f2414-e596-11f1-828b-a0b339ffe565"/>
 <ref refid="f249e9c4-e596-11f1-828b-a0b339ffe565"/>
 <ref refid="1036eb44-e597-11f1-828b-a0b339ffe565"/>
@@ -51835,16 +51895,12 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="9f7fff20-e597-11f1-828b-a0b339ffe565"/>
 <ref refid="c19cb21a-e597-11f1-828b-a0b339ffe565"/>
 <ref refid="da4740a0-e597-11f1-828b-a0b339ffe565"/>
-<ref refid="8b88f692-e598-11f1-828b-a0b339ffe565"/>
-<ref refid="ad25802c-e598-11f1-828b-a0b339ffe565"/>
-<ref refid="d7a1d8b4-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="fa0b7604-e597-11f1-828b-a0b339ffe565"/>
 <ref refid="064a9e7c-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="0ee2fc0a-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="55a01146-e598-11f1-828b-a0b339ffe565"/>
-<ref refid="9f127a12-e598-11f1-828b-a0b339ffe565"/>
-<ref refid="b7bbac0a-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="fa3911e4-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="02bbb914-f3f6-11f1-9958-a0b339ffe565"/>
 </reflist>
 </ownedPresentation>
 </UML:SequenceDiagram>
@@ -51894,7 +51950,7 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="bcb99052-e596-11f1-828b-a0b339ffe565"/>
 </subject>
 <lifetime-y>
-<val>1023.711363828424</val>
+<val>1170.4137436321007</val>
 </lifetime-y>
 </UML:LifelineItem>
 <UML:Interaction id="bcba8ef8-e596-11f1-828b-a0b339ffe565">
@@ -51911,6 +51967,11 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="82f6e64c-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="abc80ad8-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="d29df564-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="eb6878d0-f3f3-11f1-9958-a0b339ffe565"/>
+<ref refid="612e1cb2-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="68d4469e-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="90cca8ee-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="05d1177e-f3f7-11f1-9958-a0b339ffe565"/>
 </reflist>
 </fragment>
 <lifeline>
@@ -51923,6 +51984,10 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="b0a6df08-e597-11f1-828b-a0b339ffe565"/>
 <ref refid="32dc9576-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="78deb284-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="4fcfe57c-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="57c2ac60-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="7f3adbe6-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="b42be8fe-f3f6-11f1-9958-a0b339ffe565"/>
 </reflist>
 </lifeline>
 <message>
@@ -51939,9 +52004,14 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="da4843ce-e597-11f1-828b-a0b339ffe565"/>
 <ref refid="064b759a-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="55a0ed3c-e598-11f1-828b-a0b339ffe565"/>
-<ref refid="9f136954-e598-11f1-828b-a0b339ffe565"/>
-<ref refid="b7bc9f34-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="fa3a03a6-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="010716ba-f3f4-11f1-9958-a0b339ffe565"/>
+<ref refid="6f842d7e-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="750d00a4-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="92605782-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="9ff2bb24-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="e0f7a22e-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="72d631ba-f3f7-11f1-9958-a0b339ffe565"/>
 </reflist>
 </message>
 <name>
@@ -52002,7 +52072,7 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="c3083b2a-e596-11f1-828b-a0b339ffe565"/>
 </subject>
 <lifetime-y>
-<val>999.2983777466566</val>
+<val>1185.4677224122013</val>
 </lifetime-y>
 </UML:LifelineItem>
 <UML:Lifeline id="c945e334-e596-11f1-828b-a0b339ffe565">
@@ -52061,7 +52131,7 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="c945e334-e596-11f1-828b-a0b339ffe565"/>
 </subject>
 <lifetime-y>
-<val>885.2523137661055</val>
+<val>1051.0957792170109</val>
 </lifetime-y>
 </UML:LifelineItem>
 <UML:ExecutionSpecificationItem id="d33820c8-e596-11f1-828b-a0b339ffe565">
@@ -52069,7 +52139,7 @@ Confirmed e la ricerca non la trova</val>
 <val>(1.0, 0.0, 0.0, 1.0, 49.492218017578125, 68.57418823242188)</val>
 </matrix>
 <points>
-<val>[(0.507781982421875, 943.1607974504814), (0.507781982421875, 0.0)]</val>
+<val>[(0.507781982421875, 1074.3054391418411), (0.507781982421875, 0.0)]</val>
 </points>
 <head-connection>
 <ref refid="bcb9c446-e596-11f1-828b-a0b339ffe565"/>
@@ -52084,44 +52154,12 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="d416b5d6-e596-11f1-828b-a0b339ffe565"/>
 </subject>
 </UML:ExecutionSpecificationItem>
-<UML:BehaviorExecutionSpecification id="d416b5d6-e596-11f1-828b-a0b339ffe565">
-<enclosingInteraction>
-<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
-</enclosingInteraction>
-<executionOccurrenceSpecification>
-<reflist>
-<ref refid="d41762b0-e596-11f1-828b-a0b339ffe565"/>
-<ref refid="d417cc5a-e596-11f1-828b-a0b339ffe565"/>
-</reflist>
-</executionOccurrenceSpecification>
-<presentation>
-<reflist>
-<ref refid="d33820c8-e596-11f1-828b-a0b339ffe565"/>
-</reflist>
-</presentation>
-</UML:BehaviorExecutionSpecification>
-<UML:ExecutionOccurrenceSpecification id="d41762b0-e596-11f1-828b-a0b339ffe565">
-<covered>
-<ref refid="bcb99052-e596-11f1-828b-a0b339ffe565"/>
-</covered>
-<execution>
-<ref refid="d416b5d6-e596-11f1-828b-a0b339ffe565"/>
-</execution>
-</UML:ExecutionOccurrenceSpecification>
-<UML:ExecutionOccurrenceSpecification id="d417cc5a-e596-11f1-828b-a0b339ffe565">
-<covered>
-<ref refid="bcb99052-e596-11f1-828b-a0b339ffe565"/>
-</covered>
-<execution>
-<ref refid="d416b5d6-e596-11f1-828b-a0b339ffe565"/>
-</execution>
-</UML:ExecutionOccurrenceSpecification>
 <UML:ExecutionSpecificationItem id="d5f70266-e596-11f1-828b-a0b339ffe565">
 <matrix>
 <val>(1.0, 0.0, 0.0, 1.0, 89.51956176757812, 81.93746948242188)</val>
 </matrix>
 <points>
-<val>[(-1.519561767578125, 896.7451318564789), (-1.519561767578125, 0.0)]</val>
+<val>[(-1.519561767578125, 1028.5596429016448), (-1.519561767578125, 0.0)]</val>
 </points>
 <head-connection>
 <ref refid="c308671c-e596-11f1-828b-a0b339ffe565"/>
@@ -52213,14 +52251,6 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="d880d692-e596-11f1-828b-a0b339ffe565"/>
 </sendEvent>
 </UML:Message>
-<UML:MessageOccurrenceSpecification id="d880d692-e596-11f1-828b-a0b339ffe565">
-<covered>
-<ref refid="bcb99052-e596-11f1-828b-a0b339ffe565"/>
-</covered>
-<sendMessage>
-<ref refid="d88007f8-e596-11f1-828b-a0b339ffe565"/>
-</sendMessage>
-</UML:MessageOccurrenceSpecification>
 <UML:MessageOccurrenceSpecification id="d9bcb13e-e596-11f1-828b-a0b339ffe565">
 <covered>
 <ref refid="c3083b2a-e596-11f1-828b-a0b339ffe565"/>
@@ -52234,7 +52264,7 @@ Confirmed e la ricerca non la trova</val>
 <val>(1.0, 0.0, 0.0, 1.0, 80.51874605229989, 98.99941711539424)</val>
 </matrix>
 <points>
-<val>[(-0.018746052299889016, 777.7731877638818), (-0.018746052299889016, 3.648154615104886)]</val>
+<val>[(-0.018746052299889016, 939.4304040471064), (-0.018746052299889016, 3.648154615104886)]</val>
 </points>
 <head-connection>
 <ref refid="c9461480-e596-11f1-828b-a0b339ffe565"/>
@@ -52310,7 +52340,7 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="24a21a2c-e597-11f1-828b-a0b339ffe565"/>
 <ref refid="0ebc8576-e597-11f1-828b-a0b339ffe565"/>
 <ref refid="d29f0f30-e598-11f1-828b-a0b339ffe565"/>
-<ref refid="d8a721e2-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="5bb79756-f3f4-11f1-9958-a0b339ffe565"/>
 <ref refid="d29ea32e-e598-11f1-828b-a0b339ffe565"/>
 </reflist>
 </coveredBy>
@@ -52352,7 +52382,7 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="080cbc5a-e597-11f1-828b-a0b339ffe565"/>
 </subject>
 <lifetime-y>
-<val>866.059241888424</val>
+<val>1039.1233636182399</val>
 </lifetime-y>
 </UML:LifelineItem>
 <UML:ExecutionSpecificationItem id="0e10a332-e597-11f1-828b-a0b339ffe565">
@@ -52998,6 +53028,12 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="c3ca3d14-e597-11f1-828b-a0b339ffe565"/>
 <ref refid="da4938f6-e597-11f1-828b-a0b339ffe565"/>
 <ref refid="be18a568-e597-11f1-828b-a0b339ffe565"/>
+<ref refid="eb69b09c-f3f3-11f1-9958-a0b339ffe565"/>
+<ref refid="ed03828e-f3f3-11f1-9958-a0b339ffe565"/>
+<ref refid="01080fd4-f3f4-11f1-9958-a0b339ffe565"/>
+<ref refid="64ed211e-f3f5-11f1-9958-a0b339ffe565"/>
+<ref refid="66b84564-f3f5-11f1-9958-a0b339ffe565"/>
+<ref refid="eb69389c-f3f3-11f1-9958-a0b339ffe565"/>
 </reflist>
 </coveredBy>
 <interaction>
@@ -53014,7 +53050,7 @@ Confirmed e la ricerca non la trova</val>
 </UML:Lifeline>
 <UML:LifelineItem id="b0a71dec-e597-11f1-828b-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 1823.0436835153193, 148.79298400878906)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 1829.043683515319, 148.79298400878906)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -53028,6 +53064,7 @@ Confirmed e la ricerca non la trova</val>
 <children>
 <reflist>
 <ref refid="bdc9a6fc-e597-11f1-828b-a0b339ffe565"/>
+<ref refid="eacbcc4c-f3f3-11f1-9958-a0b339ffe565"/>
 </reflist>
 </children>
 <diagram>
@@ -53037,7 +53074,7 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="b0a6df08-e597-11f1-828b-a0b339ffe565"/>
 </subject>
 <lifetime-y>
-<val>551.5845439138529</val>
+<val>1014.3684524315755</val>
 </lifetime-y>
 </UML:LifelineItem>
 <UML:MessageOccurrenceSpecification id="262a4752-e597-11f1-828b-a0b339ffe565">
@@ -53197,7 +53234,7 @@ Confirmed e la ricerca non la trova</val>
 <val>(1.0, 0.0, 0.0, 1.0, 1093.3433808242858, 653.4836563296956)</val>
 </matrix>
 <points>
-<val>[(3.3529627996985027, -11.521062023704758), (776.3344986973048, -11.521062023704758)]</val>
+<val>[(3.3529627996985027, -11.521062023704758), (782.3344986973043, -11.521062023704758)]</val>
 </points>
 <head-connection>
 <ref refid="edef4f72-e596-11f1-828b-a0b339ffe565"/>
@@ -53258,7 +53295,7 @@ Confirmed e la ricerca non la trova</val>
 <val>(1.0, 0.0, 0.0, 1.0, 1828.0219646947594, 675.5964932774762)</val>
 </matrix>
 <points>
-<val>[(41.65591482683112, 4.837345165564102), (-731.3256210707751, 4.837345165564159)]</val>
+<val>[(47.65591482683067, 4.837345165564102), (-731.3256210707751, 4.837345165564159)]</val>
 </points>
 <head-connection>
 <ref refid="bdc9a6fc-e597-11f1-828b-a0b339ffe565"/>
@@ -53316,6 +53353,9 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="8b89eb7e-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="ad265eac-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="d7a2d17e-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="b7bc9f34-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="9f136954-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="64ec3592-f3f5-11f1-9958-a0b339ffe565"/>
 </reflist>
 </message>
 <name>
@@ -53335,22 +53375,26 @@ Confirmed e la ricerca non la trova</val>
 </UML:Interaction>
 <UML:InteractionItem id="ea6a439c-e597-11f1-828b-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 1038.4832976912737, 709.2965955538752)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 1039.468579398967, 705.0660844923086)</val>
 </matrix>
 <top-left>
-<val>(0.0, 0.0)</val>
+<val>(3.2110550906072604, -8.321905729317223)</val>
 </top-left>
 <width>
-<val>1264.7053541394002</val>
+<val>1517.7078655159107</val>
 </width>
 <height>
-<val>348.2533066068644</val>
+<val>521.9015979297207</val>
 </height>
 <children>
 <reflist>
 <ref refid="8b88f692-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="ad25802c-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="d7a1d8b4-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="f6769c88-e599-11f1-828b-a0b339ffe565"/>
+<ref refid="b7bbac0a-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="9f127a12-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="64eb2724-f3f5-11f1-9958-a0b339ffe565"/>
 </reflist>
 </children>
 <diagram>
@@ -53377,7 +53421,7 @@ Confirmed e la ricerca non la trova</val>
 </UML:Comment>
 <UML:CommentItem id="f1021018-e597-11f1-828b-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 1096.6963436239844, 708.8706166491683)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 1096.696343623984, 696.7441787629913)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -53409,7 +53453,7 @@ Confirmed e la ricerca non la trova</val>
 <val>(1.0, 0.0, 0.0, 1.0, 1039.468579398967, 708.7717933323062)</val>
 </matrix>
 <points>
-<val>[(1.684839960533509, 0.5248022215690753), (57.22776422501738, 0.0988233168620809)]</val>
+<val>[(6.415330809444413, -12.027614569314778), (57.22776422501738, -12.027614569314892)]</val>
 </points>
 <head-connection>
 <ref refid="ea6a439c-e597-11f1-828b-a0b339ffe565"/>
@@ -53499,14 +53543,14 @@ Confirmed e la ricerca non la trova</val>
 <val>(1.0, 0.0, 0.0, 1.0, 1035.9934484696394, 763.6136643018026)</val>
 </matrix>
 <points>
-<val>[(3.4751309293276336, 0.0), (1267.1952033610344, 0.0)]</val>
+<val>[(6.686186019934695, 0.0), (1524.3940515358458, 0.0)]</val>
 </points>
 </general:Line>
 <UML:Lifeline id="32dc9576-e598-11f1-828b-a0b339ffe565">
 <coveredBy>
 <reflist>
 <ref refid="4bba72de-e598-11f1-828b-a0b339ffe565"/>
-<ref refid="5724d47a-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="0209df3e-f3f4-11f1-9958-a0b339ffe565"/>
 <ref refid="8b8adb24-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="a01579be-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="ad274c18-e598-11f1-828b-a0b339ffe565"/>
@@ -53528,7 +53572,7 @@ Confirmed e la ricerca non la trova</val>
 </UML:Lifeline>
 <UML:LifelineItem id="32dcc2b2-e598-11f1-828b-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 1957.9781250295414, 148.792984008789)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 2127.000024949254, 148.792984008789)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -53556,7 +53600,7 @@ Confirmed e la ricerca non la trova</val>
 </UML:LifelineItem>
 <UML:ExecutionSpecificationItem id="4b703a0c-e598-11f1-828b-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 119.2391951600448, 641.4375707606468)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 119.2391951600448, 654.7771887075475)</val>
 </matrix>
 <points>
 <val>[(0.8194939415697036, 144.56242339466633), (0.8194939415695899, -6.108744407963059)]</val>
@@ -53623,13 +53667,13 @@ Confirmed e la ricerca non la trova</val>
 <val>(1.0, 0.0, 0.0, 1.0, 1096.290331301364, 794.0492008101223)</val>
 </matrix>
 <points>
-<val>[(0.40601232262031317, 3.438631850796014), (975.7464828297916, 3.438631850796014)]</val>
+<val>[(0.40601232262031317, 3.2840079815248373), (779.3875482202261, 3.2840079815248373)]</val>
 </points>
 <head-connection>
 <ref refid="edef4f72-e596-11f1-828b-a0b339ffe565"/>
 </head-connection>
 <tail-connection>
-<ref refid="4b703a0c-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="eacbcc4c-f3f3-11f1-9958-a0b339ffe565"/>
 </tail-connection>
 </UML:MessageItem>
 <UML:Message id="55a0ed3c-e598-11f1-828b-a0b339ffe565">
@@ -53637,7 +53681,7 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
 </interaction>
 <name>
-<val>customize(weight, reps, restTime)</val>
+<val>customize(assignedExercise, weight, reps, restTime)</val>
 </name>
 <presentation>
 <reflist>
@@ -53645,7 +53689,7 @@ Confirmed e la ricerca non la trova</val>
 </reflist>
 </presentation>
 <receiveEvent>
-<ref refid="5724d47a-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="ed03828e-f3f3-11f1-9958-a0b339ffe565"/>
 </receiveEvent>
 <sendEvent>
 <ref refid="55a1defe-e598-11f1-828b-a0b339ffe565"/>
@@ -53658,14 +53702,6 @@ Confirmed e la ricerca non la trova</val>
 <sendMessage>
 <ref refid="55a0ed3c-e598-11f1-828b-a0b339ffe565"/>
 </sendMessage>
-</UML:MessageOccurrenceSpecification>
-<UML:MessageOccurrenceSpecification id="5724d47a-e598-11f1-828b-a0b339ffe565">
-<covered>
-<ref refid="32dc9576-e598-11f1-828b-a0b339ffe565"/>
-</covered>
-<receiveMessage>
-<ref refid="55a0ed3c-e598-11f1-828b-a0b339ffe565"/>
-</receiveMessage>
 </UML:MessageOccurrenceSpecification>
 <UML:Lifeline id="78deb284-e598-11f1-828b-a0b339ffe565">
 <coveredBy>
@@ -53694,7 +53730,7 @@ Confirmed e la ricerca non la trova</val>
 </UML:Lifeline>
 <UML:LifelineItem id="78dee1a0-e598-11f1-828b-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 2221.343433749718, 148.792984008789)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 2403.430901029148, 150.7929840087891)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -53723,7 +53759,7 @@ Confirmed e la ricerca non la trova</val>
 </UML:LifelineItem>
 <UML:ExecutionSpecificationItem id="82701950-e598-11f1-828b-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 58.994189257657126, 653.3285682740157)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 58.994189257657126, 666.6681862209163)</val>
 </matrix>
 <points>
 <val>[(0.5058107423428737, 51.078392593505896), (0.5058107423428737, -2.630717916986441)]</val>
@@ -53790,10 +53826,10 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="8b89eb7e-e598-11f1-828b-a0b339ffe565"/>
 </subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 1041.459995570538, 102.03300381211045)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 1216.4818954902494, 119.48291799082088)</val>
 </matrix>
 <points>
-<val>[(4.0935208693435925, 0.0), (194.9001404879059, 0.0)]</val>
+<val>[(-2.8917608383476363, 0.0), (200.98042613993175, 0.0)]</val>
 </points>
 <head-connection>
 <ref refid="4b703a0c-e598-11f1-828b-a0b339ffe565"/>
@@ -53847,14 +53883,17 @@ Confirmed e la ricerca non la trova</val>
 <orthogonal>
 <val>False</val>
 </orthogonal>
+<parent>
+<ref refid="ea6a439c-e597-11f1-828b-a0b339ffe565"/>
+</parent>
 <subject>
 <ref refid="9f136954-e598-11f1-828b-a0b339ffe565"/>
 </subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 2272.6107215327265, 840.0846256244603)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 1409.1493237611642, 146.03300381211045)</val>
 </matrix>
 <points>
-<val>[(2.232712216991331, 0.0), (-188.57390740157098, 0.0)]</val>
+<val>[(8.312997869016726, 0.0), (-195.55918910926266, 0.0)]</val>
 </points>
 <head-connection>
 <ref refid="82701950-e598-11f1-828b-a0b339ffe565"/>
@@ -53865,7 +53904,7 @@ Confirmed e la ricerca non la trova</val>
 </UML:MessageItem>
 <UML:Message id="9f136954-e598-11f1-828b-a0b339ffe565">
 <interaction>
-<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+<ref refid="ea69e938-e597-11f1-828b-a0b339ffe565"/>
 </interaction>
 <messageSort>
 <val>reply</val>
@@ -53903,7 +53942,7 @@ Confirmed e la ricerca non la trova</val>
 </UML:MessageOccurrenceSpecification>
 <UML:ExecutionSpecificationItem id="aab17ec2-e598-11f1-828b-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 59.65389974577374, 723.1795530849747)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 59.65389974577374, 736.5191710318753)</val>
 </matrix>
 <points>
 <val>[(-0.15389974577374232, 50.011065422889715), (-0.15389974577374232, -1.4545739788221113)]</val>
@@ -53970,10 +54009,10 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="ad265eac-e598-11f1-828b-a0b339ffe565"/>
 </subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 1043.4020295634427, 178.87146288748644)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 1218.423929483154, 194.77781339616453)</val>
 </matrix>
 <points>
-<val>[(2.1514868764388666, -4.74480958405411), (192.95810649500118, -4.74480958405411)]</val>
+<val>[(-4.833794831252362, -4.74480958405411), (199.03839214702703, -4.74480958405411)]</val>
 </points>
 <head-connection>
 <ref refid="4b703a0c-e598-11f1-828b-a0b339ffe565"/>
@@ -54027,14 +54066,17 @@ Confirmed e la ricerca non la trova</val>
 <orthogonal>
 <val>False</val>
 </orthogonal>
+<parent>
+<ref refid="ea6a439c-e597-11f1-828b-a0b339ffe565"/>
+</parent>
 <subject>
 <ref refid="b7bc9f34-e598-11f1-828b-a0b339ffe565"/>
 </subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 2274.7684290585066, 900.6426942517235)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 1411.3070312869443, 208.79601287655876)</val>
 </matrix>
 <points>
-<val>[(0.07500469121123388, 10.984448884350854), (-190.73161492735107, 10.984448884350854)]</val>
+<val>[(6.155290343236629, 10.984448884350854), (-197.71689663504276, 10.984448884350854)]</val>
 </points>
 <head-connection>
 <ref refid="aab17ec2-e598-11f1-828b-a0b339ffe565"/>
@@ -54045,7 +54087,7 @@ Confirmed e la ricerca non la trova</val>
 </UML:MessageItem>
 <UML:Message id="b7bc9f34-e598-11f1-828b-a0b339ffe565">
 <interaction>
-<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+<ref refid="ea69e938-e597-11f1-828b-a0b339ffe565"/>
 </interaction>
 <messageSort>
 <val>reply</val>
@@ -54083,10 +54125,10 @@ Confirmed e la ricerca non la trova</val>
 </UML:MessageOccurrenceSpecification>
 <UML:ExecutionSpecificationItem id="d2219636-e598-11f1-828b-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 66.33238119876, 827.5489583906674)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 67.32597603684914, 897.442562345676)</val>
 </matrix>
 <points>
-<val>[(5.667618801239996, 28.648496021818346), (5.667618801239996, 0.0)]</val>
+<val>[(4.67402396315083, 124.09178556711686), (4.67402396315083, 92.9040520249589)]</val>
 </points>
 <head-connection>
 <ref refid="080cf6b6-e597-11f1-828b-a0b339ffe565"/>
@@ -54150,10 +54192,10 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="d7a2d17e-e598-11f1-828b-a0b339ffe565"/>
 </subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 57.36203831176226, 280.55933503863514)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 51.82640147058279, 381.70502077869384)</val>
 </matrix>
 <points>
-<val>[(0.8510076209483941, 0.0), (405.0091503505437, 0.0)]</val>
+<val>[(5.401362754434331, 63.85989954664183), (409.55950548402984, 63.85989954664183)]</val>
 </points>
 <head-connection>
 <ref refid="edef4f72-e596-11f1-828b-a0b339ffe565"/>
@@ -54175,7 +54217,7 @@ Confirmed e la ricerca non la trova</val>
 </reflist>
 </presentation>
 <receiveEvent>
-<ref refid="d8a721e2-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="5bb79756-f3f4-11f1-9958-a0b339ffe565"/>
 </receiveEvent>
 <sendEvent>
 <ref refid="d7a3b9d6-e598-11f1-828b-a0b339ffe565"/>
@@ -54188,14 +54230,6 @@ Confirmed e la ricerca non la trova</val>
 <sendMessage>
 <ref refid="d7a2d17e-e598-11f1-828b-a0b339ffe565"/>
 </sendMessage>
-</UML:MessageOccurrenceSpecification>
-<UML:MessageOccurrenceSpecification id="d8a721e2-e598-11f1-828b-a0b339ffe565">
-<covered>
-<ref refid="080cbc5a-e597-11f1-828b-a0b339ffe565"/>
-</covered>
-<receiveMessage>
-<ref refid="d7a2d17e-e598-11f1-828b-a0b339ffe565"/>
-</receiveMessage>
 </UML:MessageOccurrenceSpecification>
 <UML:MessageItem id="fa3911e4-e598-11f1-828b-a0b339ffe565">
 <diagram>
@@ -54211,10 +54245,10 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="fa3a03a6-e598-11f1-828b-a0b339ffe565"/>
 </subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 535.0018533549471, 1109.3341287053763)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 553.001853354947, 1241.557073145036)</val>
 </matrix>
 <points>
-<val>[(2.947334877474759, 1.7721409212108483), (-538.0246293198104, 1.7721409212108483)]</val>
+<val>[(-15.05266512252524, 1.7721409212108483), (-556.0246293198103, 1.7721409212108483)]</val>
 </points>
 <head-connection>
 <ref refid="d5f70266-e596-11f1-828b-a0b339ffe565"/>
@@ -54252,14 +54286,6 @@ Confirmed e la ricerca non la trova</val>
 <sendMessage>
 <ref refid="fa3a03a6-e598-11f1-828b-a0b339ffe565"/>
 </sendMessage>
-</UML:MessageOccurrenceSpecification>
-<UML:MessageOccurrenceSpecification id="0052fee6-e599-11f1-828b-a0b339ffe565">
-<covered>
-<ref refid="bcb99052-e596-11f1-828b-a0b339ffe565"/>
-</covered>
-<receiveMessage>
-<ref refid="fa3a03a6-e598-11f1-828b-a0b339ffe565"/>
-</receiveMessage>
 </UML:MessageOccurrenceSpecification>
 <UML:Comment id="18e22914-e599-11f1-828b-a0b339ffe565">
 <body>
@@ -54323,7 +54349,7 @@ Confirmed e la ricerca non la trova</val>
 </UML:CommentItem>
 <UML:Comment id="dee289ba-e599-11f1-828b-a0b339ffe565">
 <body>
-<val>isEditable è falsa se l'assegnazione è in bozza oppure se la settimana è già trascorsa (Nota 2 di PT-09). La UI mostra solo le settimane modificabili, ma il service ripete il controllo.</val>
+<val>isEditable è falsa se l'assegnazione è in bozza oppure se la settimana è già trascorsa (Nota 2 di PT-09). La UI mostra le settimane trascorse in sola lettura, ma il service ripete il controllo.</val>
 </body>
 <presentation>
 <reflist>
@@ -54339,10 +54365,10 @@ Confirmed e la ricerca non la trova</val>
 <val>(0.0, 0.0)</val>
 </top-left>
 <width>
-<val>151.71568049719428</val>
+<val>186.44650101370155</val>
 </width>
 <height>
-<val>184.0</val>
+<val>155.302825373418</val>
 </height>
 <diagram>
 <ref refid="b65fd6bc-e596-11f1-828b-a0b339ffe565"/>
@@ -54363,7 +54389,7 @@ Confirmed e la ricerca non la trova</val>
 </UML:Comment>
 <UML:CommentItem id="f6769c88-e599-11f1-828b-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 1613.692387485007, 811.3295993659857)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 521.3845331487488, 102.03300381211045)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -54377,6 +54403,9 @@ Confirmed e la ricerca non la trova</val>
 <diagram>
 <ref refid="b65fd6bc-e596-11f1-828b-a0b339ffe565"/>
 </diagram>
+<parent>
+<ref refid="ea6a439c-e597-11f1-828b-a0b339ffe565"/>
+</parent>
 <subject>
 <ref refid="f67698c8-e599-11f1-828b-a0b339ffe565"/>
 </subject>
@@ -54413,9 +54442,7 @@ Confirmed e la ricerca non la trova</val>
 </UML:CommentItem>
 <UML:Comment id="20e6fab2-e59a-11f1-828b-a0b339ffe565">
 <body>
-<val>Ripristino (7a): stesso schema con resetAssignedExercise(assignedExerciseId,
- ptId), e resetCustomization() al posto di customize
-</val>
+<val>Ripristino (7a): stesso schema con resetAssignedExercise(assignedExerciseId, ptId). Il service chiama week.resetCustomization(assignedExercise) al posto di customize.</val>
 </body>
 <presentation>
 <reflist>
@@ -54434,7 +54461,7 @@ Confirmed e la ricerca non la trova</val>
 <val>360.45845390963916</val>
 </width>
 <height>
-<val>72.0</val>
+<val>88.0</val>
 </height>
 <diagram>
 <ref refid="b65fd6bc-e596-11f1-828b-a0b339ffe565"/>
@@ -54455,7 +54482,7 @@ Confirmed e la ricerca non la trova</val>
 </UML:Comment>
 <UML:CommentItem id="3c8d255c-e59a-11f1-828b-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 182.97372029719884, 1032.5499021607397)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 185.41288385699642, 1168.645776692712)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -57936,6 +57963,9 @@ Confirmed e la ricerca non la trova</val>
 </typeValue>
 </UML:Parameter>
 <UML:Parameter id="2c2d6590-e825-11f1-85cf-a0b339ffe565">
+<lowerValue>
+<ref refid="8a8b9e38-edaa-11f1-b4b0-a0b339ffe565"/>
+</lowerValue>
 <name>
 <val>reps</val>
 </name>
@@ -57945,6 +57975,9 @@ Confirmed e la ricerca non la trova</val>
 <typeValue>
 <val>Reps</val>
 </typeValue>
+<upperValue>
+<ref refid="8a8ba43c-edaa-11f1-b4b0-a0b339ffe565"/>
+</upperValue>
 </UML:Parameter>
 <UML:Parameter id="2c2d6be4-e825-11f1-85cf-a0b339ffe565">
 <name>
@@ -61229,7 +61262,7 @@ Confirmed e la ricerca non la trova</val>
 <val>(0.0, 0.0)</val>
 </top-left>
 <width>
-<val>674.0</val>
+<val>703.0</val>
 </width>
 <height>
 <val>264.8110338804991</val>
@@ -62903,5 +62936,1968 @@ Confirmed e la ricerca non la trova</val>
 </reflist>
 </supplier>
 </UML:Dependency>
+<UML:Operation id="8a8aa6e0-edaa-11f1-b4b0-a0b339ffe565">
+<class_>
+<ref refid="4f05ea06-ae87-11f1-ac14-a0b339ffe565"/>
+</class_>
+<name>
+<val>customize</val>
+</name>
+<ownedParameter>
+<reflist>
+<ref refid="8a8aba18-edaa-11f1-b4b0-a0b339ffe565"/>
+<ref refid="8a8ac5e4-edaa-11f1-b4b0-a0b339ffe565"/>
+<ref refid="8a8acde6-edaa-11f1-b4b0-a0b339ffe565"/>
+<ref refid="8a8ae1e6-edaa-11f1-b4b0-a0b339ffe565"/>
+</reflist>
+</ownedParameter>
+</UML:Operation>
+<UML:Parameter id="8a8aba18-edaa-11f1-b4b0-a0b339ffe565">
+<name>
+<val>assignedExercise</val>
+</name>
+<ownerFormalParam>
+<ref refid="8a8aa6e0-edaa-11f1-b4b0-a0b339ffe565"/>
+</ownerFormalParam>
+<typeValue>
+<val>AssignedExercise</val>
+</typeValue>
+</UML:Parameter>
+<UML:Parameter id="8a8ac5e4-edaa-11f1-b4b0-a0b339ffe565">
+<name>
+<val>weight</val>
+</name>
+<ownerFormalParam>
+<ref refid="8a8aa6e0-edaa-11f1-b4b0-a0b339ffe565"/>
+</ownerFormalParam>
+<typeValue>
+<val>Weight</val>
+</typeValue>
+</UML:Parameter>
+<UML:Parameter id="8a8acde6-edaa-11f1-b4b0-a0b339ffe565">
+<lowerValue>
+<ref refid="8a8ad002-edaa-11f1-b4b0-a0b339ffe565"/>
+</lowerValue>
+<name>
+<val>reps</val>
+</name>
+<ownerFormalParam>
+<ref refid="8a8aa6e0-edaa-11f1-b4b0-a0b339ffe565"/>
+</ownerFormalParam>
+<typeValue>
+<val>Reps</val>
+</typeValue>
+<upperValue>
+<ref refid="8a8ad6ba-edaa-11f1-b4b0-a0b339ffe565"/>
+</upperValue>
+</UML:Parameter>
+<UML:LiteralInteger id="8a8ad002-edaa-11f1-b4b0-a0b339ffe565">
+<name>
+<val>1</val>
+</name>
+<owningLower>
+<ref refid="8a8acde6-edaa-11f1-b4b0-a0b339ffe565"/>
+</owningLower>
+<value>
+<val>1</val>
+</value>
+</UML:LiteralInteger>
+<UML:LiteralUnlimitedNatural id="8a8ad6ba-edaa-11f1-b4b0-a0b339ffe565">
+<name>
+<val>*</val>
+</name>
+<owningUpper>
+<ref refid="8a8acde6-edaa-11f1-b4b0-a0b339ffe565"/>
+</owningUpper>
+<value>
+<val>*</val>
+</value>
+</UML:LiteralUnlimitedNatural>
+<UML:Parameter id="8a8ae1e6-edaa-11f1-b4b0-a0b339ffe565">
+<name>
+<val>restTime</val>
+</name>
+<ownerFormalParam>
+<ref refid="8a8aa6e0-edaa-11f1-b4b0-a0b339ffe565"/>
+</ownerFormalParam>
+<typeValue>
+<val>Duration</val>
+</typeValue>
+</UML:Parameter>
+<UML:Operation id="8a8af28a-edaa-11f1-b4b0-a0b339ffe565">
+<class_>
+<ref refid="4f05ea06-ae87-11f1-ac14-a0b339ffe565"/>
+</class_>
+<name>
+<val>resetCustomization</val>
+</name>
+<ownedParameter>
+<reflist>
+<ref refid="8a8afdc0-edaa-11f1-b4b0-a0b339ffe565"/>
+</reflist>
+</ownedParameter>
+</UML:Operation>
+<UML:Parameter id="8a8afdc0-edaa-11f1-b4b0-a0b339ffe565">
+<name>
+<val>assignedExercise</val>
+</name>
+<ownerFormalParam>
+<ref refid="8a8af28a-edaa-11f1-b4b0-a0b339ffe565"/>
+</ownerFormalParam>
+<typeValue>
+<val>AssignedExercise</val>
+</typeValue>
+</UML:Parameter>
+<UML:Operation id="8a8b07f2-edaa-11f1-b4b0-a0b339ffe565">
+<class_>
+<ref refid="4f05ea06-ae87-11f1-ac14-a0b339ffe565"/>
+</class_>
+<name>
+<val>propagateSets</val>
+</name>
+<ownedParameter>
+<reflist>
+<ref refid="8a8b1198-edaa-11f1-b4b0-a0b339ffe565"/>
+</reflist>
+</ownedParameter>
+<visibility>
+<val>private</val>
+</visibility>
+</UML:Operation>
+<UML:Parameter id="8a8b1198-edaa-11f1-b4b0-a0b339ffe565">
+<name>
+<val>assignedExercise</val>
+</name>
+<ownerFormalParam>
+<ref refid="8a8b07f2-edaa-11f1-b4b0-a0b339ffe565"/>
+</ownerFormalParam>
+<typeValue>
+<val>AssignedExercise</val>
+</typeValue>
+</UML:Parameter>
+<UML:Operation id="8a8b2fd4-edaa-11f1-b4b0-a0b339ffe565">
+<class_>
+<ref refid="e51b62aa-a559-11f1-b7df-a0b339ffe565"/>
+</class_>
+<name>
+<val>changeSets</val>
+</name>
+<ownedParameter>
+<reflist>
+<ref refid="8a8b43de-edaa-11f1-b4b0-a0b339ffe565"/>
+</reflist>
+</ownedParameter>
+</UML:Operation>
+<UML:Parameter id="8a8b43de-edaa-11f1-b4b0-a0b339ffe565">
+<name>
+<val>sets</val>
+</name>
+<ownerFormalParam>
+<ref refid="8a8b2fd4-edaa-11f1-b4b0-a0b339ffe565"/>
+</ownerFormalParam>
+<typeValue>
+<val>int</val>
+</typeValue>
+</UML:Parameter>
+<UML:Operation id="8a8b5f9a-edaa-11f1-b4b0-a0b339ffe565">
+<class_>
+<ref refid="d3096d5c-38ec-11f1-904b-a0b339ffe565"/>
+</class_>
+<name>
+<val>getExercisesPerformedWith</val>
+</name>
+<ownedParameter>
+<reflist>
+<ref refid="8a8b6af8-edaa-11f1-b4b0-a0b339ffe565"/>
+<ref refid="8a8b7e30-edaa-11f1-b4b0-a0b339ffe565"/>
+</reflist>
+</ownedParameter>
+</UML:Operation>
+<UML:Parameter id="8a8b6af8-edaa-11f1-b4b0-a0b339ffe565">
+<direction>
+<val>return</val>
+</direction>
+<lowerValue>
+<ref refid="8a8b72dc-edaa-11f1-b4b0-a0b339ffe565"/>
+</lowerValue>
+<ownerFormalParam>
+<ref refid="8a8b5f9a-edaa-11f1-b4b0-a0b339ffe565"/>
+</ownerFormalParam>
+<typeValue>
+<val>Exercise</val>
+</typeValue>
+<upperValue>
+<ref refid="8a8b789a-edaa-11f1-b4b0-a0b339ffe565"/>
+</upperValue>
+</UML:Parameter>
+<UML:LiteralInteger id="8a8b72dc-edaa-11f1-b4b0-a0b339ffe565">
+<name>
+<val>0</val>
+</name>
+<owningLower>
+<ref refid="8a8b6af8-edaa-11f1-b4b0-a0b339ffe565"/>
+</owningLower>
+<value>
+<val>0</val>
+</value>
+</UML:LiteralInteger>
+<UML:LiteralUnlimitedNatural id="8a8b789a-edaa-11f1-b4b0-a0b339ffe565">
+<name>
+<val>*</val>
+</name>
+<owningUpper>
+<ref refid="8a8b6af8-edaa-11f1-b4b0-a0b339ffe565"/>
+</owningUpper>
+<value>
+<val>*</val>
+</value>
+</UML:LiteralUnlimitedNatural>
+<UML:Parameter id="8a8b7e30-edaa-11f1-b4b0-a0b339ffe565">
+<name>
+<val>exercise</val>
+</name>
+<ownerFormalParam>
+<ref refid="8a8b5f9a-edaa-11f1-b4b0-a0b339ffe565"/>
+</ownerFormalParam>
+<typeValue>
+<val>Exercise</val>
+</typeValue>
+</UML:Parameter>
+<UML:LiteralInteger id="8a8b9e38-edaa-11f1-b4b0-a0b339ffe565">
+<name>
+<val>1</val>
+</name>
+<owningLower>
+<ref refid="2c2d6590-e825-11f1-85cf-a0b339ffe565"/>
+</owningLower>
+<value>
+<val>1</val>
+</value>
+</UML:LiteralInteger>
+<UML:LiteralUnlimitedNatural id="8a8ba43c-edaa-11f1-b4b0-a0b339ffe565">
+<name>
+<val>*</val>
+</name>
+<owningUpper>
+<ref refid="2c2d6590-e825-11f1-85cf-a0b339ffe565"/>
+</owningUpper>
+<value>
+<val>*</val>
+</value>
+</UML:LiteralUnlimitedNatural>
+<UML:CommentLineItem id="2eb2a0ec-edab-11f1-a862-a0b339ffe565">
+<diagram>
+<ref refid="db348f9a-b0ef-11f1-a4f9-a0b339ffe565"/>
+</diagram>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 1451.5845361948982, 600.9070552077978)</val>
+</matrix>
+<points>
+<val>[(-1.13768554387093, 0.0), (-211.56571393735078, 0.0)]</val>
+</points>
+<head-connection>
+<ref refid="73e2f3ae-d872-11f1-a8a8-a0b339ffe565"/>
+</head-connection>
+<tail-connection>
+<ref refid="de34a234-b0ef-11f1-a4f9-a0b339ffe565"/>
+</tail-connection>
+</UML:CommentLineItem>
+<UML:CommentLineItem id="319c858e-edab-11f1-a862-a0b339ffe565">
+<diagram>
+<ref refid="db348f9a-b0ef-11f1-a4f9-a0b339ffe565"/>
+</diagram>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 1476.3949269355167, 400.06125338946634)</val>
+</matrix>
+<points>
+<val>[(2.400049346327023, 0.0), (-236.37610467796912, 0.0)]</val>
+</points>
+<head-connection>
+<ref refid="b1810f1e-b367-11f1-ba41-a0b339ffe565"/>
+</head-connection>
+<tail-connection>
+<ref refid="de34a234-b0ef-11f1-a4f9-a0b339ffe565"/>
+</tail-connection>
+</UML:CommentLineItem>
+<UML:Comment id="83b79ad2-edad-11f1-b2a4-a0b339ffe565">
+<annotatedElement>
+<reflist>
+<ref refid="4f05ea06-ae87-11f1-ac14-a0b339ffe565"/>
+</reflist>
+</annotatedElement>
+<body>
+<val>customize e resetCustomization agiscono su un AssignedExercise della Week, poi chiamano propagateSets. propagateSets porta gli altri esercizi dello stesso superset allo stesso numero di serie.</val>
+</body>
+<presentation>
+<reflist>
+<ref refid="83b7abda-edad-11f1-b2a4-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:Comment>
+<UML:CommentItem id="83b7abda-edad-11f1-b2a4-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 1398.4774624665574, 666.7630948477178)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>272.4551030082139</val>
+</width>
+<height>
+<val>105.73442065984898</val>
+</height>
+<diagram>
+<ref refid="db348f9a-b0ef-11f1-a4f9-a0b339ffe565"/>
+</diagram>
+<subject>
+<ref refid="83b79ad2-edad-11f1-b2a4-a0b339ffe565"/>
+</subject>
+</UML:CommentItem>
+<UML:CommentLineItem id="91d94110-edad-11f1-b2a4-a0b339ffe565">
+<diagram>
+<ref refid="db348f9a-b0ef-11f1-a4f9-a0b339ffe565"/>
+</diagram>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 1183.0498544029251, 626.1471310985228)</val>
+</matrix>
+<points>
+<val>[(0.0, 2.5005910349088367), (0.0, 67.80865234515232), (215.4276080636323, 67.80865234515232)]</val>
+</points>
+<head-connection>
+<ref refid="de34a234-b0ef-11f1-a4f9-a0b339ffe565"/>
+</head-connection>
+<tail-connection>
+<ref refid="83b7abda-edad-11f1-b2a4-a0b339ffe565"/>
+</tail-connection>
+</UML:CommentLineItem>
+<UML:Comment id="ad29d33a-edad-11f1-b2a4-a0b339ffe565">
+<annotatedElement>
+<reflist>
+<ref refid="e51b62aa-a559-11f1-b7df-a0b339ffe565"/>
+</reflist>
+</annotatedElement>
+<body>
+<val>changeSets non fa nulla se il numero di serie effettivo è già sets. Altrimenti toglie le ultime serie o ne aggiunge: una serie aggiunta ha le ripetizioni base nella stessa posizione oppure, se non ci sono, quelle dell'ultima serie. Salva un override solo se il risultato è diverso dal base. Le Reps salvate sono copie.</val>
+</body>
+<presentation>
+<reflist>
+<ref refid="ad29dd3a-edad-11f1-b2a4-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:Comment>
+<UML:CommentItem id="ad29dd3a-edad-11f1-b2a4-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 862.1440930236474, 869.7706711104153)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>399.8270262104039</val>
+</width>
+<height>
+<val>104.0</val>
+</height>
+<diagram>
+<ref refid="db348f9a-b0ef-11f1-a4f9-a0b339ffe565"/>
+</diagram>
+<subject>
+<ref refid="ad29d33a-edad-11f1-b2a4-a0b339ffe565"/>
+</subject>
+</UML:CommentItem>
+<UML:CommentLineItem id="d1611e02-edad-11f1-b2a4-a0b339ffe565">
+<diagram>
+<ref refid="db348f9a-b0ef-11f1-a4f9-a0b339ffe565"/>
+</diagram>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 670.1077983773996, 911.0571996968756)</val>
+</matrix>
+<points>
+<val>[(3.033372951662841, 5.65571446695094), (192.03629464624782, 5.65571446695094)]</val>
+</points>
+<head-connection>
+<ref refid="a1890f5c-b368-11f1-ba41-a0b339ffe565"/>
+</head-connection>
+<tail-connection>
+<ref refid="ad29dd3a-edad-11f1-b2a4-a0b339ffe565"/>
+</tail-connection>
+</UML:CommentLineItem>
+<UML:Comment id="e8efbb46-edad-11f1-b2a4-a0b339ffe565">
+<annotatedElement>
+<reflist>
+<ref refid="d3096d5c-38ec-11f1-904b-a0b339ffe565"/>
+</reflist>
+</annotatedElement>
+<body>
+<val>getExercisesPerformedWith restituisce gli altri Exercise foglia dell'attività che contiene exercise. È vuoto se l'esercizio non è in un superset.</val>
+</body>
+<presentation>
+<reflist>
+<ref refid="e8efc50a-edad-11f1-b2a4-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:Comment>
+<UML:CommentItem id="e8efc50a-edad-11f1-b2a4-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 295.2114355916346, 584.6477221334316)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>220.85947147485592</val>
+</width>
+<height>
+<val>88.0</val>
+</height>
+<diagram>
+<ref refid="db348f9a-b0ef-11f1-a4f9-a0b339ffe565"/>
+</diagram>
+<subject>
+<ref refid="e8efbb46-edad-11f1-b2a4-a0b339ffe565"/>
+</subject>
+</UML:CommentItem>
+<UML:CommentLineItem id="f7432296-edad-11f1-b2a4-a0b339ffe565">
+<diagram>
+<ref refid="db348f9a-b0ef-11f1-a4f9-a0b339ffe565"/>
+</diagram>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 401.27886226132114, 580.9076957603497)</val>
+</matrix>
+<points>
+<val>[(0.0, 3.7400263730818324), (0.0, -20.655903679884887)]</val>
+</points>
+<head-connection>
+<ref refid="e8efc50a-edad-11f1-b2a4-a0b339ffe565"/>
+</head-connection>
+<tail-connection>
+<ref refid="de4770d0-b0ef-11f1-a4f9-a0b339ffe565"/>
+</tail-connection>
+</UML:CommentLineItem>
+<UML:Comment id="b6eb8020-f3f3-11f1-9958-a0b339ffe565">
+<body>
+<val>Gli Exercise di un Superset hanno lo stesso numero di serie, cioè il numero di giri.</val>
+</body>
+<presentation>
+<reflist>
+<ref refid="b6eb8548-f3f3-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:Comment>
+<UML:CommentItem id="b6eb8548-f3f3-11f1-9958-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 128.46337487256454, 103.72379921287414)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>212.46037895081474</val>
+</width>
+<height>
+<val>57.1664855383803</val>
+</height>
+<diagram>
+<ref refid="9b3c7cf6-a869-11f1-9a14-a0b339ffe565"/>
+</diagram>
+<parent>
+<ref refid="29d3a500-b366-11f1-ba41-a0b339ffe565"/>
+</parent>
+<subject>
+<ref refid="b6eb8020-f3f3-11f1-9958-a0b339ffe565"/>
+</subject>
+</UML:CommentItem>
+<UML:CommentLineItem id="c1f67cfe-f3f3-11f1-9958-a0b339ffe565">
+<diagram>
+<ref refid="9b3c7cf6-a869-11f1-9a14-a0b339ffe565"/>
+</diagram>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, -2283.5324457884262, -3310.8705933050715)</val>
+</matrix>
+<points>
+<val>[(-1.4327975190759616, -1.9404788113826044), (0.0, 321.89377254455167)]</val>
+</points>
+<tail-connection>
+<ref refid="9d78c38a-a869-11f1-9a14-a0b339ffe565"/>
+</tail-connection>
+</UML:CommentLineItem>
+<UML:ExecutionSpecificationItem id="eacbcc4c-f3f3-11f1-9958-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 50.36864506579559, 630.70394413804)</val>
+</matrix>
+<points>
+<val>[(2.2655509404755776, 349.80564398798026), (2.2655509404755776, 0.0)]</val>
+</points>
+<head-connection>
+<ref refid="b0a71dec-e597-11f1-828b-a0b339ffe565"/>
+</head-connection>
+<diagram>
+<ref refid="b65fd6bc-e596-11f1-828b-a0b339ffe565"/>
+</diagram>
+<parent>
+<ref refid="b0a71dec-e597-11f1-828b-a0b339ffe565"/>
+</parent>
+<subject>
+<ref refid="eb6878d0-f3f3-11f1-9958-a0b339ffe565"/>
+</subject>
+</UML:ExecutionSpecificationItem>
+<UML:MessageItem id="01060d06-f3f4-11f1-9958-a0b339ffe565">
+<diagram>
+<ref refid="b65fd6bc-e596-11f1-828b-a0b339ffe565"/>
+</diagram>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<subject>
+<ref refid="010716ba-f3f4-11f1-9958-a0b339ffe565"/>
+</subject>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 1883.4774626828078, 812.2626272427686)</val>
+</matrix>
+<points>
+<val>[(4.200416838782303, -0.9330278767829441), (357.581251368061, -0.9330278767829441)]</val>
+</points>
+<head-connection>
+<ref refid="eacbcc4c-f3f3-11f1-9958-a0b339ffe565"/>
+</head-connection>
+<tail-connection>
+<ref refid="4b703a0c-e598-11f1-828b-a0b339ffe565"/>
+</tail-connection>
+</UML:MessageItem>
+<UML:Message id="010716ba-f3f4-11f1-9958-a0b339ffe565">
+<interaction>
+<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+</interaction>
+<name>
+<val>customize(weight, reps, restTime)</val>
+</name>
+<presentation>
+<reflist>
+<ref refid="01060d06-f3f4-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+<receiveEvent>
+<ref refid="0209df3e-f3f4-11f1-9958-a0b339ffe565"/>
+</receiveEvent>
+<sendEvent>
+<ref refid="01080fd4-f3f4-11f1-9958-a0b339ffe565"/>
+</sendEvent>
+</UML:Message>
+<UML:MessageOccurrenceSpecification id="0209df3e-f3f4-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="32dc9576-e598-11f1-828b-a0b339ffe565"/>
+</covered>
+<receiveMessage>
+<ref refid="010716ba-f3f4-11f1-9958-a0b339ffe565"/>
+</receiveMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:MessageOccurrenceSpecification id="5bb79756-f3f4-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="080cbc5a-e597-11f1-828b-a0b339ffe565"/>
+</covered>
+<receiveMessage>
+<ref refid="d7a2d17e-e598-11f1-828b-a0b339ffe565"/>
+</receiveMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:MessageOccurrenceSpecification id="ed03828e-f3f3-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="b0a6df08-e597-11f1-828b-a0b339ffe565"/>
+</covered>
+<receiveMessage>
+<ref refid="55a0ed3c-e598-11f1-828b-a0b339ffe565"/>
+</receiveMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:MessageOccurrenceSpecification id="01080fd4-f3f4-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="b0a6df08-e597-11f1-828b-a0b339ffe565"/>
+</covered>
+<sendMessage>
+<ref refid="010716ba-f3f4-11f1-9958-a0b339ffe565"/>
+</sendMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:BehaviorExecutionSpecification id="eb6878d0-f3f3-11f1-9958-a0b339ffe565">
+<enclosingInteraction>
+<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+</enclosingInteraction>
+<executionOccurrenceSpecification>
+<reflist>
+<ref refid="eb69389c-f3f3-11f1-9958-a0b339ffe565"/>
+<ref refid="eb69b09c-f3f3-11f1-9958-a0b339ffe565"/>
+</reflist>
+</executionOccurrenceSpecification>
+<presentation>
+<reflist>
+<ref refid="eacbcc4c-f3f3-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:BehaviorExecutionSpecification>
+<UML:ExecutionOccurrenceSpecification id="eb69b09c-f3f3-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="b0a6df08-e597-11f1-828b-a0b339ffe565"/>
+</covered>
+<execution>
+<ref refid="eb6878d0-f3f3-11f1-9958-a0b339ffe565"/>
+</execution>
+</UML:ExecutionOccurrenceSpecification>
+<UML:ExecutionOccurrenceSpecification id="eb69389c-f3f3-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="b0a6df08-e597-11f1-828b-a0b339ffe565"/>
+</covered>
+<execution>
+<ref refid="eb6878d0-f3f3-11f1-9958-a0b339ffe565"/>
+</execution>
+</UML:ExecutionOccurrenceSpecification>
+<UML:MessageItem id="64eb2724-f3f5-11f1-9958-a0b339ffe565">
+<diagram>
+<ref refid="b65fd6bc-e596-11f1-828b-a0b339ffe565"/>
+</diagram>
+<horizontal>
+<val>1</val>
+</horizontal>
+<orthogonal>
+<val>1</val>
+</orthogonal>
+<parent>
+<ref refid="ea6a439c-e597-11f1-828b-a0b339ffe565"/>
+</parent>
+<subject>
+<ref refid="64ec3592-f3f5-11f1-9958-a0b339ffe565"/>
+</subject>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 849.7742246737134, 269.77176867675894)</val>
+</matrix>
+<points>
+<val>[(-1.564924551090371, 0.0), (40.0, 0.0), (40.0, 25.840135558376687), (-1.564924551090371, 25.840135558376687)]</val>
+</points>
+<head-connection>
+<ref refid="eacbcc4c-f3f3-11f1-9958-a0b339ffe565"/>
+</head-connection>
+<tail-connection>
+<ref refid="eacbcc4c-f3f3-11f1-9958-a0b339ffe565"/>
+</tail-connection>
+</UML:MessageItem>
+<UML:Message id="64ec3592-f3f5-11f1-9958-a0b339ffe565">
+<interaction>
+<ref refid="ea69e938-e597-11f1-828b-a0b339ffe565"/>
+</interaction>
+<name>
+<val>propagateSets(assignedExercise)</val>
+</name>
+<presentation>
+<reflist>
+<ref refid="64eb2724-f3f5-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+<receiveEvent>
+<ref refid="66b84564-f3f5-11f1-9958-a0b339ffe565"/>
+</receiveEvent>
+<sendEvent>
+<ref refid="64ed211e-f3f5-11f1-9958-a0b339ffe565"/>
+</sendEvent>
+</UML:Message>
+<UML:MessageOccurrenceSpecification id="64ed211e-f3f5-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="b0a6df08-e597-11f1-828b-a0b339ffe565"/>
+</covered>
+<sendMessage>
+<ref refid="64ec3592-f3f5-11f1-9958-a0b339ffe565"/>
+</sendMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:MessageOccurrenceSpecification id="66b84564-f3f5-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="b0a6df08-e597-11f1-828b-a0b339ffe565"/>
+</covered>
+<receiveMessage>
+<ref refid="64ec3592-f3f5-11f1-9958-a0b339ffe565"/>
+</receiveMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:InteractionItem id="ef89e118-f3f5-11f1-9958-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 1874.5230423415978, 1015.4411572354736)</val>
+</matrix>
+<top-left>
+<val>(-52.35607446561278, -1.817822364400854)</val>
+</top-left>
+<width>
+<val>549.9959450912335</val>
+</width>
+<height>
+<val>100.0</val>
+</height>
+<children>
+<reflist>
+<ref refid="f2aa9ec8-f3f5-11f1-9958-a0b339ffe565"/>
+</reflist>
+</children>
+<diagram>
+<ref refid="b65fd6bc-e596-11f1-828b-a0b339ffe565"/>
+</diagram>
+<subject>
+<ref refid="ef8b10a6-f3f5-11f1-9958-a0b339ffe565"/>
+</subject>
+</UML:InteractionItem>
+<UML:Interaction id="ef8b10a6-f3f5-11f1-9958-a0b339ffe565">
+<comment>
+<reflist>
+<ref refid="8f04646a-e015-11f1-9c28-a0b339ffe565"/>
+<ref refid="19f4592c-e372-11f1-9554-a0b339ffe565"/>
+<ref refid="01b79f90-e58e-11f1-828b-a0b339ffe565"/>
+<ref refid="f2aa9a18-f3f5-11f1-9958-a0b339ffe565"/>
+</reflist>
+</comment>
+<name>
+<val>ref</val>
+</name>
+<owningPackage>
+<ref refid="53e28224-e013-11f1-9c28-a0b339ffe565"/>
+</owningPackage>
+<package>
+<ref refid="53e28224-e013-11f1-9c28-a0b339ffe565"/>
+</package>
+<presentation>
+<reflist>
+<ref refid="ef89e118-f3f5-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:Interaction>
+<UML:Comment id="f2aa9a18-f3f5-11f1-9958-a0b339ffe565">
+<annotatedElement>
+<reflist>
+<ref refid="ef8b10a6-f3f5-11f1-9958-a0b339ffe565"/>
+</reflist>
+</annotatedElement>
+<body>
+<val>PT-09 Propagazione Serie</val>
+</body>
+<presentation>
+<reflist>
+<ref refid="f2aa9ec8-f3f5-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:Comment>
+<UML:CommentItem id="f2aa9ec8-f3f5-11f1-9958-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, -16.54131009515814, -1.817822364401105)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>187.0</val>
+</width>
+<height>
+<val>50.0</val>
+</height>
+<diagram>
+<ref refid="b65fd6bc-e596-11f1-828b-a0b339ffe565"/>
+</diagram>
+<parent>
+<ref refid="ef89e118-f3f5-11f1-9958-a0b339ffe565"/>
+</parent>
+<subject>
+<ref refid="f2aa9a18-f3f5-11f1-9958-a0b339ffe565"/>
+</subject>
+</UML:CommentItem>
+<UML:CommentLineItem id="02bbb914-f3f6-11f1-9958-a0b339ffe565">
+<diagram>
+<ref refid="b65fd6bc-e596-11f1-828b-a0b339ffe565"/>
+</diagram>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 1838.845587853626, 1035.352609178006)</val>
+</matrix>
+<points>
+<val>[(22.23892817375895, -21.729274306933235), (-16.678619977640665, -21.729274306933007)]</val>
+</points>
+<head-connection>
+<ref refid="f2aa9ec8-f3f5-11f1-9958-a0b339ffe565"/>
+</head-connection>
+<tail-connection>
+<ref refid="ef89e118-f3f5-11f1-9958-a0b339ffe565"/>
+</tail-connection>
+</UML:CommentLineItem>
+<UML:SequenceDiagram id="45c37c1a-f3f6-11f1-9958-a0b339ffe565">
+<element>
+<ref refid="ab828c26-e596-11f1-828b-a0b339ffe565"/>
+</element>
+<name>
+<val>PT-09 Propagazione Serie</val>
+</name>
+<ownedPresentation>
+<reflist>
+<ref refid="4fd012ae-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="60aca2b8-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="57c2e05e-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="686f8678-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="7f3b0c10-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="9027c0f4-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="b42c2030-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="05658536-f3f7-11f1-9958-a0b339ffe565"/>
+<ref refid="c50a3d60-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="d26c02ea-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="ad127b36-f3f7-11f1-9958-a0b339ffe565"/>
+<ref refid="8b30e7a0-f3f7-11f1-9958-a0b339ffe565"/>
+<ref refid="a06baf56-f3f7-11f1-9958-a0b339ffe565"/>
+<ref refid="0a7f02ea-f3f7-11f1-9958-a0b339ffe565"/>
+<ref refid="6f834a80-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="750c03b6-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="925f6afc-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="9ff1c598-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="da5a2e00-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="e0f6a662-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="72d5295a-f3f7-11f1-9958-a0b339ffe565"/>
+</reflist>
+</ownedPresentation>
+</UML:SequenceDiagram>
+<UML:Lifeline id="4fcfe57c-f3f6-11f1-9958-a0b339ffe565">
+<coveredBy>
+<reflist>
+<ref refid="612f4cd6-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="6f8511b2-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="75e6895a-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="92614c96-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="a0e34274-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="e0f8924c-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="e2cf92c8-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="72d73c5e-f3f7-11f1-9958-a0b339ffe565"/>
+<ref refid="73957c82-f3f7-11f1-9958-a0b339ffe565"/>
+<ref refid="0a80ff78-f3f7-11f1-9958-a0b339ffe565"/>
+<ref refid="612ed5c6-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</coveredBy>
+<interaction>
+<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+</interaction>
+<name>
+<val>week:Week</val>
+</name>
+<presentation>
+<reflist>
+<ref refid="4fd012ae-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:Lifeline>
+<UML:LifelineItem id="4fd012ae-f3f6-11f1-9958-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 237.30467224121094, 240.31639099121094)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>81.0</val>
+</width>
+<height>
+<val>56.0</val>
+</height>
+<children>
+<reflist>
+<ref refid="60aca2b8-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</children>
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<subject>
+<ref refid="4fcfe57c-f3f6-11f1-9958-a0b339ffe565"/>
+</subject>
+<lifetime-y>
+<val>655.8846730775541</val>
+</lifetime-y>
+</UML:LifelineItem>
+<UML:Lifeline id="57c2ac60-f3f6-11f1-9958-a0b339ffe565">
+<coveredBy>
+<reflist>
+<ref refid="68d58b30-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="70559422-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="750df2a2-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="68d507a0-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</coveredBy>
+<interaction>
+<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+</interaction>
+<name>
+<val>assignedExercise:AssignedExercise</val>
+</name>
+<presentation>
+<reflist>
+<ref refid="57c2e05e-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:Lifeline>
+<UML:LifelineItem id="57c2e05e-f3f6-11f1-9958-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 406.4030812812684, 240.31639099121102)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>235.0</val>
+</width>
+<height>
+<val>56.0</val>
+</height>
+<children>
+<reflist>
+<ref refid="686f8678-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</children>
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<subject>
+<ref refid="57c2ac60-f3f6-11f1-9958-a0b339ffe565"/>
+</subject>
+<lifetime-y>
+<val>221.49419837873046</val>
+</lifetime-y>
+</UML:LifelineItem>
+<UML:ExecutionSpecificationItem id="60aca2b8-f3f6-11f1-9958-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 43.35485707977671, 111.9779762927397)</val>
+</matrix>
+<points>
+<val>[(-2.854857079776707, 524.878956840102), (-2.854857079776707, 0.0)]</val>
+</points>
+<head-connection>
+<ref refid="4fd012ae-f3f6-11f1-9958-a0b339ffe565"/>
+</head-connection>
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<parent>
+<ref refid="4fd012ae-f3f6-11f1-9958-a0b339ffe565"/>
+</parent>
+<subject>
+<ref refid="612e1cb2-f3f6-11f1-9958-a0b339ffe565"/>
+</subject>
+</UML:ExecutionSpecificationItem>
+<UML:BehaviorExecutionSpecification id="612e1cb2-f3f6-11f1-9958-a0b339ffe565">
+<enclosingInteraction>
+<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+</enclosingInteraction>
+<executionOccurrenceSpecification>
+<reflist>
+<ref refid="612ed5c6-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="612f4cd6-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</executionOccurrenceSpecification>
+<presentation>
+<reflist>
+<ref refid="60aca2b8-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:BehaviorExecutionSpecification>
+<UML:ExecutionOccurrenceSpecification id="612ed5c6-f3f6-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="4fcfe57c-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<execution>
+<ref refid="612e1cb2-f3f6-11f1-9958-a0b339ffe565"/>
+</execution>
+</UML:ExecutionOccurrenceSpecification>
+<UML:ExecutionOccurrenceSpecification id="612f4cd6-f3f6-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="4fcfe57c-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<execution>
+<ref refid="612e1cb2-f3f6-11f1-9958-a0b339ffe565"/>
+</execution>
+</UML:ExecutionOccurrenceSpecification>
+<UML:ExecutionSpecificationItem id="686f8678-f3f6-11f1-9958-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 117.76856657456756, 148.03603956434466)</val>
+</matrix>
+<points>
+<val>[(-0.2685665745676147, 64.11645323047827), (-0.26856657456755784, -10.725308641975346)]</val>
+</points>
+<head-connection>
+<ref refid="57c2e05e-f3f6-11f1-9958-a0b339ffe565"/>
+</head-connection>
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<parent>
+<ref refid="57c2e05e-f3f6-11f1-9958-a0b339ffe565"/>
+</parent>
+<subject>
+<ref refid="68d4469e-f3f6-11f1-9958-a0b339ffe565"/>
+</subject>
+</UML:ExecutionSpecificationItem>
+<UML:BehaviorExecutionSpecification id="68d4469e-f3f6-11f1-9958-a0b339ffe565">
+<enclosingInteraction>
+<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+</enclosingInteraction>
+<executionOccurrenceSpecification>
+<reflist>
+<ref refid="68d507a0-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="68d58b30-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</executionOccurrenceSpecification>
+<presentation>
+<reflist>
+<ref refid="686f8678-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:BehaviorExecutionSpecification>
+<UML:ExecutionOccurrenceSpecification id="68d507a0-f3f6-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="57c2ac60-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<execution>
+<ref refid="68d4469e-f3f6-11f1-9958-a0b339ffe565"/>
+</execution>
+</UML:ExecutionOccurrenceSpecification>
+<UML:ExecutionOccurrenceSpecification id="68d58b30-f3f6-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="57c2ac60-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<execution>
+<ref refid="68d4469e-f3f6-11f1-9958-a0b339ffe565"/>
+</execution>
+</UML:ExecutionOccurrenceSpecification>
+<UML:MessageItem id="6f834a80-f3f6-11f1-9958-a0b339ffe565">
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<subject>
+<ref refid="6f842d7e-f3f6-11f1-9958-a0b339ffe565"/>
+</subject>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 283.09827698158927, 395.06539351851853)</val>
+</matrix>
+<points>
+<val>[(0.7063952596216723, 0.0), (234.80480429967918, 0.0)]</val>
+</points>
+<head-connection>
+<ref refid="60aca2b8-f3f6-11f1-9958-a0b339ffe565"/>
+</head-connection>
+<tail-connection>
+<ref refid="686f8678-f3f6-11f1-9958-a0b339ffe565"/>
+</tail-connection>
+</UML:MessageItem>
+<UML:Message id="6f842d7e-f3f6-11f1-9958-a0b339ffe565">
+<interaction>
+<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+</interaction>
+<name>
+<val>getSets()</val>
+</name>
+<presentation>
+<reflist>
+<ref refid="6f834a80-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+<receiveEvent>
+<ref refid="70559422-f3f6-11f1-9958-a0b339ffe565"/>
+</receiveEvent>
+<sendEvent>
+<ref refid="6f8511b2-f3f6-11f1-9958-a0b339ffe565"/>
+</sendEvent>
+</UML:Message>
+<UML:MessageOccurrenceSpecification id="6f8511b2-f3f6-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="4fcfe57c-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<sendMessage>
+<ref refid="6f842d7e-f3f6-11f1-9958-a0b339ffe565"/>
+</sendMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:MessageOccurrenceSpecification id="70559422-f3f6-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="57c2ac60-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<receiveMessage>
+<ref refid="6f842d7e-f3f6-11f1-9958-a0b339ffe565"/>
+</receiveMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:MessageItem id="750c03b6-f3f6-11f1-9958-a0b339ffe565">
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<subject>
+<ref refid="750d00a4-f3f6-11f1-9958-a0b339ffe565"/>
+</subject>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 619.8942063134275, 435.59390522521215)</val>
+</matrix>
+<points>
+<val>[(-101.99112503215906, 0.0), (-336.08953407221657, 0.0)]</val>
+</points>
+<head-connection>
+<ref refid="686f8678-f3f6-11f1-9958-a0b339ffe565"/>
+</head-connection>
+<tail-connection>
+<ref refid="60aca2b8-f3f6-11f1-9958-a0b339ffe565"/>
+</tail-connection>
+</UML:MessageItem>
+<UML:Message id="750d00a4-f3f6-11f1-9958-a0b339ffe565">
+<interaction>
+<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+</interaction>
+<messageSort>
+<val>reply</val>
+</messageSort>
+<name>
+<val>sets</val>
+</name>
+<presentation>
+<reflist>
+<ref refid="750c03b6-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+<receiveEvent>
+<ref refid="75e6895a-f3f6-11f1-9958-a0b339ffe565"/>
+</receiveEvent>
+<sendEvent>
+<ref refid="750df2a2-f3f6-11f1-9958-a0b339ffe565"/>
+</sendEvent>
+</UML:Message>
+<UML:MessageOccurrenceSpecification id="750df2a2-f3f6-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="57c2ac60-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<sendMessage>
+<ref refid="750d00a4-f3f6-11f1-9958-a0b339ffe565"/>
+</sendMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:MessageOccurrenceSpecification id="75e6895a-f3f6-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="4fcfe57c-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<receiveMessage>
+<ref refid="750d00a4-f3f6-11f1-9958-a0b339ffe565"/>
+</receiveMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:Lifeline id="7f3adbe6-f3f6-11f1-9958-a0b339ffe565">
+<coveredBy>
+<reflist>
+<ref refid="90cdd8c2-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="932b2246-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="9ff3ae08-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="90cd5b4a-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</coveredBy>
+<interaction>
+<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+</interaction>
+<name>
+<val>session:TrainingSession</val>
+</name>
+<presentation>
+<reflist>
+<ref refid="7f3b0c10-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:Lifeline>
+<UML:LifelineItem id="7f3b0c10-f3f6-11f1-9958-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 970.700650240728, 240.31639099121094)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>161.0</val>
+</width>
+<height>
+<val>56.0</val>
+</height>
+<children>
+<reflist>
+<ref refid="9027c0f4-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</children>
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<subject>
+<ref refid="7f3adbe6-f3f6-11f1-9958-a0b339ffe565"/>
+</subject>
+<lifetime-y>
+<val>320.89828330088966</val>
+</lifetime-y>
+</UML:LifelineItem>
+<UML:ExecutionSpecificationItem id="9027c0f4-f3f6-11f1-9958-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 83.8027124946301, 232.1204596640747)</val>
+</matrix>
+<points>
+<val>[(-3.3027124946302138, 71.09396059713197), (-3.3027124946301, 0.0)]</val>
+</points>
+<head-connection>
+<ref refid="7f3b0c10-f3f6-11f1-9958-a0b339ffe565"/>
+</head-connection>
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<parent>
+<ref refid="7f3b0c10-f3f6-11f1-9958-a0b339ffe565"/>
+</parent>
+<subject>
+<ref refid="90cca8ee-f3f6-11f1-9958-a0b339ffe565"/>
+</subject>
+</UML:ExecutionSpecificationItem>
+<UML:BehaviorExecutionSpecification id="90cca8ee-f3f6-11f1-9958-a0b339ffe565">
+<enclosingInteraction>
+<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+</enclosingInteraction>
+<executionOccurrenceSpecification>
+<reflist>
+<ref refid="90cd5b4a-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="90cdd8c2-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</executionOccurrenceSpecification>
+<presentation>
+<reflist>
+<ref refid="9027c0f4-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:BehaviorExecutionSpecification>
+<UML:ExecutionOccurrenceSpecification id="90cd5b4a-f3f6-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="7f3adbe6-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<execution>
+<ref refid="90cca8ee-f3f6-11f1-9958-a0b339ffe565"/>
+</execution>
+</UML:ExecutionOccurrenceSpecification>
+<UML:ExecutionOccurrenceSpecification id="90cdd8c2-f3f6-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="7f3adbe6-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<execution>
+<ref refid="90cca8ee-f3f6-11f1-9958-a0b339ffe565"/>
+</execution>
+</UML:ExecutionOccurrenceSpecification>
+<UML:MessageItem id="925f6afc-f3f6-11f1-9958-a0b339ffe565">
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<subject>
+<ref refid="92605782-f3f6-11f1-9958-a0b339ffe565"/>
+</subject>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 280.9615463368924, 493.3032303661024)</val>
+</matrix>
+<points>
+<val>[(2.8431259043185264, -2.772603930269554), (764.2391039038356, -2.772603930269554)]</val>
+</points>
+<head-connection>
+<ref refid="60aca2b8-f3f6-11f1-9958-a0b339ffe565"/>
+</head-connection>
+<tail-connection>
+<ref refid="9027c0f4-f3f6-11f1-9958-a0b339ffe565"/>
+</tail-connection>
+</UML:MessageItem>
+<UML:Message id="92605782-f3f6-11f1-9958-a0b339ffe565">
+<interaction>
+<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+</interaction>
+<name>
+<val>getExercisesPerformedWith(assignedExercise.getExercise())                                                  </val>
+</name>
+<presentation>
+<reflist>
+<ref refid="925f6afc-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+<receiveEvent>
+<ref refid="932b2246-f3f6-11f1-9958-a0b339ffe565"/>
+</receiveEvent>
+<sendEvent>
+<ref refid="92614c96-f3f6-11f1-9958-a0b339ffe565"/>
+</sendEvent>
+</UML:Message>
+<UML:MessageOccurrenceSpecification id="92614c96-f3f6-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="4fcfe57c-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<sendMessage>
+<ref refid="92605782-f3f6-11f1-9958-a0b339ffe565"/>
+</sendMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:MessageOccurrenceSpecification id="932b2246-f3f6-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="7f3adbe6-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<receiveMessage>
+<ref refid="92605782-f3f6-11f1-9958-a0b339ffe565"/>
+</receiveMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:MessageItem id="9ff1c598-f3f6-11f1-9958-a0b339ffe565">
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<subject>
+<ref refid="9ff2bb24-f3f6-11f1-9958-a0b339ffe565"/>
+</subject>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 812.2593366769938, 528.6487960253168)</val>
+</matrix>
+<points>
+<val>[(232.94131356373418, 0.0), (-528.4546644357829, 0.0)]</val>
+</points>
+<head-connection>
+<ref refid="9027c0f4-f3f6-11f1-9958-a0b339ffe565"/>
+</head-connection>
+<tail-connection>
+<ref refid="60aca2b8-f3f6-11f1-9958-a0b339ffe565"/>
+</tail-connection>
+</UML:MessageItem>
+<UML:Message id="9ff2bb24-f3f6-11f1-9958-a0b339ffe565">
+<interaction>
+<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+</interaction>
+<messageSort>
+<val>reply</val>
+</messageSort>
+<name>
+<val>exercises</val>
+</name>
+<presentation>
+<reflist>
+<ref refid="9ff1c598-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+<receiveEvent>
+<ref refid="a0e34274-f3f6-11f1-9958-a0b339ffe565"/>
+</receiveEvent>
+<sendEvent>
+<ref refid="9ff3ae08-f3f6-11f1-9958-a0b339ffe565"/>
+</sendEvent>
+</UML:Message>
+<UML:MessageOccurrenceSpecification id="9ff3ae08-f3f6-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="7f3adbe6-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<sendMessage>
+<ref refid="9ff2bb24-f3f6-11f1-9958-a0b339ffe565"/>
+</sendMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:MessageOccurrenceSpecification id="a0e34274-f3f6-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="4fcfe57c-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<receiveMessage>
+<ref refid="9ff2bb24-f3f6-11f1-9958-a0b339ffe565"/>
+</receiveMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:Lifeline id="b42be8fe-f3f6-11f1-9958-a0b339ffe565">
+<coveredBy>
+<reflist>
+<ref refid="05d2402c-f3f7-11f1-9958-a0b339ffe565"/>
+<ref refid="0b778bfe-f3f7-11f1-9958-a0b339ffe565"/>
+<ref refid="05d1c9a8-f3f7-11f1-9958-a0b339ffe565"/>
+</reflist>
+</coveredBy>
+<interaction>
+<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+</interaction>
+<name>
+<val>other:AssignedExercise</val>
+</name>
+<presentation>
+<reflist>
+<ref refid="b42c2030-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:Lifeline>
+<UML:LifelineItem id="b42c2030-f3f6-11f1-9958-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 700.5472795747497, 240.31639099121102)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>202.0</val>
+</width>
+<height>
+<val>56.0</val>
+</height>
+<children>
+<reflist>
+<ref refid="05658536-f3f7-11f1-9958-a0b339ffe565"/>
+</reflist>
+</children>
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<subject>
+<ref refid="b42be8fe-f3f6-11f1-9958-a0b339ffe565"/>
+</subject>
+<lifetime-y>
+<val>635.6086490317098</val>
+</lifetime-y>
+</UML:LifelineItem>
+<UML:Interaction id="c509d6ae-f3f6-11f1-9958-a0b339ffe565">
+<comment>
+<reflist>
+<ref refid="d26bfe30-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</comment>
+<message>
+<reflist>
+<ref refid="0a8001f4-f3f7-11f1-9958-a0b339ffe565"/>
+</reflist>
+</message>
+<name>
+<val>loop</val>
+</name>
+<owningPackage>
+<ref refid="ab828c26-e596-11f1-828b-a0b339ffe565"/>
+</owningPackage>
+<package>
+<ref refid="ab828c26-e596-11f1-828b-a0b339ffe565"/>
+</package>
+<presentation>
+<reflist>
+<ref refid="c50a3d60-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:Interaction>
+<UML:InteractionItem id="c50a3d60-f3f6-11f1-9958-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 226.77792974680142, 629.3302283136621)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>622.8631893928266</val>
+</width>
+<height>
+<val>230.4610687312616</val>
+</height>
+<children>
+<reflist>
+<ref refid="d26c02ea-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="0a7f02ea-f3f7-11f1-9958-a0b339ffe565"/>
+<ref refid="ad127b36-f3f7-11f1-9958-a0b339ffe565"/>
+</reflist>
+</children>
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<subject>
+<ref refid="c509d6ae-f3f6-11f1-9958-a0b339ffe565"/>
+</subject>
+</UML:InteractionItem>
+<UML:Comment id="d26bfe30-f3f6-11f1-9958-a0b339ffe565">
+<annotatedElement>
+<reflist>
+<ref refid="c509d6ae-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</annotatedElement>
+<body>
+<val>[per ogni exercise in exercises]</val>
+</body>
+<presentation>
+<reflist>
+<ref refid="d26c02ea-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:Comment>
+<UML:CommentItem id="d26c02ea-f3f6-11f1-9958-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 61.37091703648129, -1.7763568394002505e-15)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>216.0</val>
+</width>
+<height>
+<val>50.0</val>
+</height>
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<parent>
+<ref refid="c50a3d60-f3f6-11f1-9958-a0b339ffe565"/>
+</parent>
+<subject>
+<ref refid="d26bfe30-f3f6-11f1-9958-a0b339ffe565"/>
+</subject>
+</UML:CommentItem>
+<UML:CommentLineItem id="da5a2e00-f3f6-11f1-9958-a0b339ffe565">
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 308.6935437784864, 645.8341396324522)</val>
+</matrix>
+<points>
+<val>[(-18.098409040057447, -16.503911318790188), (-81.91561403168498, -16.503911318790188)]</val>
+</points>
+<head-connection>
+<ref refid="d26c02ea-f3f6-11f1-9958-a0b339ffe565"/>
+</head-connection>
+<tail-connection>
+<ref refid="c50a3d60-f3f6-11f1-9958-a0b339ffe565"/>
+</tail-connection>
+</UML:CommentLineItem>
+<UML:MessageItem id="e0f6a662-f3f6-11f1-9958-a0b339ffe565">
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<horizontal>
+<val>1</val>
+</horizontal>
+<orthogonal>
+<val>1</val>
+</orthogonal>
+<subject>
+<ref refid="e0f7a22e-f3f6-11f1-9958-a0b339ffe565"/>
+</subject>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 283.6184790476917, 669.5260775069125)</val>
+</matrix>
+<points>
+<val>[(0.18619319351921604, 0.0), (40.0, 0.0), (40.0, 33.770171476473024), (0.18619319351921604, 33.770171476473024)]</val>
+</points>
+<head-connection>
+<ref refid="60aca2b8-f3f6-11f1-9958-a0b339ffe565"/>
+</head-connection>
+<tail-connection>
+<ref refid="60aca2b8-f3f6-11f1-9958-a0b339ffe565"/>
+</tail-connection>
+</UML:MessageItem>
+<UML:Message id="e0f7a22e-f3f6-11f1-9958-a0b339ffe565">
+<interaction>
+<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+</interaction>
+<name>
+<val>findAssignedExercise(exercise)</val>
+</name>
+<presentation>
+<reflist>
+<ref refid="e0f6a662-f3f6-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+<receiveEvent>
+<ref refid="e2cf92c8-f3f6-11f1-9958-a0b339ffe565"/>
+</receiveEvent>
+<sendEvent>
+<ref refid="e0f8924c-f3f6-11f1-9958-a0b339ffe565"/>
+</sendEvent>
+</UML:Message>
+<UML:MessageOccurrenceSpecification id="e0f8924c-f3f6-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="4fcfe57c-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<sendMessage>
+<ref refid="e0f7a22e-f3f6-11f1-9958-a0b339ffe565"/>
+</sendMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:MessageOccurrenceSpecification id="e2cf92c8-f3f6-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="4fcfe57c-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<receiveMessage>
+<ref refid="e0f7a22e-f3f6-11f1-9958-a0b339ffe565"/>
+</receiveMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:ExecutionSpecificationItem id="05658536-f3f7-11f1-9958-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 110.51812421574608, 531.1875763550389)</val>
+</matrix>
+<points>
+<val>[(-9.51812421574607, 32.08466606850595), (-9.51812421574607, -3.1120178105836658)]</val>
+</points>
+<head-connection>
+<ref refid="b42c2030-f3f6-11f1-9958-a0b339ffe565"/>
+</head-connection>
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<parent>
+<ref refid="b42c2030-f3f6-11f1-9958-a0b339ffe565"/>
+</parent>
+<subject>
+<ref refid="05d1177e-f3f7-11f1-9958-a0b339ffe565"/>
+</subject>
+</UML:ExecutionSpecificationItem>
+<UML:BehaviorExecutionSpecification id="05d1177e-f3f7-11f1-9958-a0b339ffe565">
+<enclosingInteraction>
+<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+</enclosingInteraction>
+<executionOccurrenceSpecification>
+<reflist>
+<ref refid="05d1c9a8-f3f7-11f1-9958-a0b339ffe565"/>
+<ref refid="05d2402c-f3f7-11f1-9958-a0b339ffe565"/>
+</reflist>
+</executionOccurrenceSpecification>
+<presentation>
+<reflist>
+<ref refid="05658536-f3f7-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:BehaviorExecutionSpecification>
+<UML:ExecutionOccurrenceSpecification id="05d1c9a8-f3f7-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="b42be8fe-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<execution>
+<ref refid="05d1177e-f3f7-11f1-9958-a0b339ffe565"/>
+</execution>
+</UML:ExecutionOccurrenceSpecification>
+<UML:ExecutionOccurrenceSpecification id="05d2402c-f3f7-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="b42be8fe-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<execution>
+<ref refid="05d1177e-f3f7-11f1-9958-a0b339ffe565"/>
+</execution>
+</UML:ExecutionOccurrenceSpecification>
+<UML:MessageItem id="0a7f02ea-f3f7-11f1-9958-a0b339ffe565">
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<parent>
+<ref refid="c50a3d60-f3f6-11f1-9958-a0b339ffe565"/>
+</parent>
+<subject>
+<ref refid="0a8001f4-f3f7-11f1-9958-a0b339ffe565"/>
+</subject>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 63.866690541895785, 113.72122812099384)</val>
+</matrix>
+<points>
+<val>[(-6.839948047486246, 41.25293132086074), (504.90265928605254, 41.25293132086074)]</val>
+</points>
+<head-connection>
+<ref refid="60aca2b8-f3f6-11f1-9958-a0b339ffe565"/>
+</head-connection>
+<tail-connection>
+<ref refid="05658536-f3f7-11f1-9958-a0b339ffe565"/>
+</tail-connection>
+</UML:MessageItem>
+<UML:Message id="0a8001f4-f3f7-11f1-9958-a0b339ffe565">
+<interaction>
+<ref refid="c509d6ae-f3f6-11f1-9958-a0b339ffe565"/>
+</interaction>
+<name>
+<val>changeSets(sets)</val>
+</name>
+<presentation>
+<reflist>
+<ref refid="0a7f02ea-f3f7-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+<receiveEvent>
+<ref refid="0b778bfe-f3f7-11f1-9958-a0b339ffe565"/>
+</receiveEvent>
+<sendEvent>
+<ref refid="0a80ff78-f3f7-11f1-9958-a0b339ffe565"/>
+</sendEvent>
+</UML:Message>
+<UML:MessageOccurrenceSpecification id="0a80ff78-f3f7-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="4fcfe57c-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<sendMessage>
+<ref refid="0a8001f4-f3f7-11f1-9958-a0b339ffe565"/>
+</sendMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:MessageOccurrenceSpecification id="0b778bfe-f3f7-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="b42be8fe-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<receiveMessage>
+<ref refid="0a8001f4-f3f7-11f1-9958-a0b339ffe565"/>
+</receiveMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:MessageItem id="72d5295a-f3f7-11f1-9958-a0b339ffe565">
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<horizontal>
+<val>1</val>
+</horizontal>
+<orthogonal>
+<val>1</val>
+</orthogonal>
+<subject>
+<ref refid="72d631ba-f3f7-11f1-9958-a0b339ffe565"/>
+</subject>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 286.69077497870086, 725.6590297942298)</val>
+</matrix>
+<points>
+<val>[(-2.886102737489921, 0.0), (36.92770406899081, 0.0), (36.92770406899081, 32.58708803021199), (-2.886102737489921, 32.58708803021199)]</val>
+</points>
+<head-connection>
+<ref refid="60aca2b8-f3f6-11f1-9958-a0b339ffe565"/>
+</head-connection>
+<tail-connection>
+<ref refid="60aca2b8-f3f6-11f1-9958-a0b339ffe565"/>
+</tail-connection>
+</UML:MessageItem>
+<UML:Message id="72d631ba-f3f7-11f1-9958-a0b339ffe565">
+<interaction>
+<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+</interaction>
+<messageSort>
+<val>reply</val>
+</messageSort>
+<name>
+<val>other</val>
+</name>
+<presentation>
+<reflist>
+<ref refid="72d5295a-f3f7-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+<receiveEvent>
+<ref refid="73957c82-f3f7-11f1-9958-a0b339ffe565"/>
+</receiveEvent>
+<sendEvent>
+<ref refid="72d73c5e-f3f7-11f1-9958-a0b339ffe565"/>
+</sendEvent>
+</UML:Message>
+<UML:MessageOccurrenceSpecification id="72d73c5e-f3f7-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="4fcfe57c-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<sendMessage>
+<ref refid="72d631ba-f3f7-11f1-9958-a0b339ffe565"/>
+</sendMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:MessageOccurrenceSpecification id="73957c82-f3f7-11f1-9958-a0b339ffe565">
+<covered>
+<ref refid="4fcfe57c-f3f6-11f1-9958-a0b339ffe565"/>
+</covered>
+<receiveMessage>
+<ref refid="72d631ba-f3f7-11f1-9958-a0b339ffe565"/>
+</receiveMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:Comment id="8b30e1e2-f3f7-11f1-9958-a0b339ffe565">
+<body>
+<val>session è assignedExercise.getTrainingSession().</val>
+</body>
+<presentation>
+<reflist>
+<ref refid="8b30e7a0-f3f7-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:Comment>
+<UML:CommentItem id="8b30e7a0-f3f7-11f1-9958-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 1081.5484307227234, 359.1534474342951)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>278.0</val>
+</width>
+<height>
+<val>50.0</val>
+</height>
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<subject>
+<ref refid="8b30e1e2-f3f7-11f1-9958-a0b339ffe565"/>
+</subject>
+</UML:CommentItem>
+<UML:Comment id="a06baac4-f3f7-11f1-9958-a0b339ffe565">
+<body>
+<val>Se l'esercizio non è in un superset, exercises è vuoto e il loop non si
+esegue.</val>
+</body>
+<presentation>
+<reflist>
+<ref refid="a06baf56-f3f7-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:Comment>
+<UML:CommentItem id="a06baf56-f3f7-11f1-9958-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 321.01467195374465, 543.1963859830954)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>183.1341748295381</val>
+</width>
+<height>
+<val>72.0</val>
+</height>
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<subject>
+<ref refid="a06baac4-f3f7-11f1-9958-a0b339ffe565"/>
+</subject>
+</UML:CommentItem>
+<UML:Comment id="ad1276cc-f3f7-11f1-9958-a0b339ffe565">
+<body>
+<val>other esiste sempre: il costruttore di Week crea un AssignedExercise per ogni Exercise del blocco.</val>
+</body>
+<presentation>
+<reflist>
+<ref refid="ad127b36-f3f7-11f1-9958-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:Comment>
+<UML:CommentItem id="ad127b36-f3f7-11f1-9958-a0b339ffe565">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 323.42292923645715, 37.96602066972337)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>182.40444459601997</val>
+</width>
+<height>
+<val>72.0</val>
+</height>
+<diagram>
+<ref refid="45c37c1a-f3f6-11f1-9958-a0b339ffe565"/>
+</diagram>
+<parent>
+<ref refid="c50a3d60-f3f6-11f1-9958-a0b339ffe565"/>
+</parent>
+<subject>
+<ref refid="ad1276cc-f3f7-11f1-9958-a0b339ffe565"/>
+</subject>
+</UML:CommentItem>
+<UML:MessageOccurrenceSpecification id="0052fee6-e599-11f1-828b-a0b339ffe565">
+<covered>
+<ref refid="bcb99052-e596-11f1-828b-a0b339ffe565"/>
+</covered>
+<receiveMessage>
+<ref refid="fa3a03a6-e598-11f1-828b-a0b339ffe565"/>
+</receiveMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:MessageOccurrenceSpecification id="d880d692-e596-11f1-828b-a0b339ffe565">
+<covered>
+<ref refid="bcb99052-e596-11f1-828b-a0b339ffe565"/>
+</covered>
+<sendMessage>
+<ref refid="d88007f8-e596-11f1-828b-a0b339ffe565"/>
+</sendMessage>
+</UML:MessageOccurrenceSpecification>
+<UML:BehaviorExecutionSpecification id="d416b5d6-e596-11f1-828b-a0b339ffe565">
+<enclosingInteraction>
+<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+</enclosingInteraction>
+<executionOccurrenceSpecification>
+<reflist>
+<ref refid="d41762b0-e596-11f1-828b-a0b339ffe565"/>
+<ref refid="d417cc5a-e596-11f1-828b-a0b339ffe565"/>
+</reflist>
+</executionOccurrenceSpecification>
+<presentation>
+<reflist>
+<ref refid="d33820c8-e596-11f1-828b-a0b339ffe565"/>
+</reflist>
+</presentation>
+</UML:BehaviorExecutionSpecification>
+<UML:ExecutionOccurrenceSpecification id="d417cc5a-e596-11f1-828b-a0b339ffe565">
+<covered>
+<ref refid="bcb99052-e596-11f1-828b-a0b339ffe565"/>
+</covered>
+<execution>
+<ref refid="d416b5d6-e596-11f1-828b-a0b339ffe565"/>
+</execution>
+</UML:ExecutionOccurrenceSpecification>
+<UML:ExecutionOccurrenceSpecification id="d41762b0-e596-11f1-828b-a0b339ffe565">
+<covered>
+<ref refid="bcb99052-e596-11f1-828b-a0b339ffe565"/>
+</covered>
+<execution>
+<ref refid="d416b5d6-e596-11f1-828b-a0b339ffe565"/>
+</execution>
+</UML:ExecutionOccurrenceSpecification>
 </model>
 </gaphor>

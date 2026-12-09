@@ -23,6 +23,8 @@
 # .scratch/controllers/genera_controllers.py).
 __pycache__/
 
-# Copia del modello scritta da genera_controllers.py: si controlla in
-# Gaphor e poi sostituisce domain_model.gaphor, non va committata.
+# Copie del modello scritte da genera_controllers.py e
+# applica_operazioni.py: si controllano in Gaphor e poi sostituiscono
+# domain_model.gaphor, non vanno committate.
 *.controllers.gaphor
+*.pt09-superset.gaphor
