@@ -10,7 +10,7 @@ import { endOf, fmt, fmtLong, fullName } from "./domain";
 import { PeriodBadge } from "./shared";
 import {
   type RepsDraft, type Row, type Session, SESSIONS, baseValues, blockOf, blocksOf, dropWeight, isEditable, isFinished, kgLabel, num, plural, resizeReps,
-  restLabel, row, sessionOf, setsLabel, validate, weekEnd, weekStart, weekState,
+  restLabel, restLabelOf, row, sessionOf, setsLabel, supersetMates, validate, weekEnd, weekStart, weekState,
 } from "./training";
 import {
   S, assignment, backToAthlete, backToList, currentAthlete, custom, customCount, isCustom, isDirty, openAssignment, openForm, openWeek, restore, save,
@@ -113,7 +113,7 @@ function SessionTable({ s }: { s: Session }) {
           </Group>
         </Table.Td>
         <Table.Td><Value label={setsLabel(v.reps)} base={setsLabel(b.reps)} changed={c.reps !== undefined} /></Table.Td>
-        <Table.Td><Value label={restLabel(r, v.rest)} base={restLabel(r, b.rest)} changed={c.rest !== undefined} /></Table.Td>
+        <Table.Td><Value label={restLabel(v.rest)} base={restLabel(b.rest)} changed={c.rest !== undefined} /></Table.Td>
         <Table.Td ta="right"><Value label={kgLabel(v.weight)} base={kgLabel(b.weight)} changed={c.weight !== undefined} /></Table.Td>
         {ed && <Table.Td><IconChevronRight size={16} color="var(--mantine-color-dimmed)" style={{ display: "block" }} /></Table.Td>}
       </Table.Tr>
@@ -202,6 +202,7 @@ function FormPage() {
   const w = S.week;
   const b = baseValues(w, d.ex);
   const cust = isCustom(w, d.ex);
+  const mates = supersetMates(d.ex);
   const err = d.showErrors ? validate(d) : {};
   return (
     <Stack gap="lg">
@@ -216,7 +217,7 @@ function FormPage() {
               <ThemeIcon variant="light" size="lg"><IconBarbell size={18} /></ThemeIcon>
               <Box style={{ flex: 1, minWidth: 180 }}>
                 <Text size="sm" c="dimmed">Valori base</Text>
-                <Text fw={600}>{kgLabel(b.weight)} · {setsLabel(b.reps)}{r.lockedRest ? "" : ` · recupero ${b.rest} s`}</Text>
+                <Text fw={600}>{kgLabel(b.weight)} · {setsLabel(b.reps)} · {restLabelOf(r).toLowerCase()} {b.rest} s</Text>
               </Box>
               {cust && <Button size="xs" variant="default" leftSection={<IconRestore size={14} />} onClick={() => update(restore)}>Ripristina</Button>}
             </Group>
@@ -225,13 +226,17 @@ function FormPage() {
             <Group align="flex-start" gap="lg">
               <NumberInput label="Peso" description={`Base: ${kgLabel(b.weight)}`} w={150} min={0} step={2.5} decimalScale={2} decimalSeparator="," allowNegative={false} suffix=" kg"
                 value={d.weight} error={err.weight} onChange={(v) => update(() => { d.weight = toNum(v); })} />
-              <NumberInput label="Serie" description={r.superset ? "Fisse nel superset" : `Base: ${b.reps.length}`} w={140} min={1} max={12} allowDecimal={false} allowNegative={false}
-                disabled={!!r.superset} value={d.sets} error={err.sets} onChange={(v) => update(() => { d.sets = toNum(v); resizeReps(d); })} />
-              {r.lockedRest
-                ? <Box w={220}><Text size="sm" fw={500}>Recupero tra le serie</Text><Text size="xs" c="dimmed">Nel superset si imposta sull'ultimo esercizio.</Text></Box>
-                : <NumberInput label="Recupero tra le serie" description={`Base: ${b.rest} s`} w={200} min={0} step={15} allowDecimal={false} allowNegative={false} suffix=" s"
-                    value={d.rest} error={err.rest} onChange={(v) => update(() => { d.rest = toNum(v); })} />}
+              <NumberInput label="Serie" description={`Base: ${b.reps.length}`} w={140} min={1} max={12} allowDecimal={false} allowNegative={false}
+                value={d.sets} error={err.sets} onChange={(v) => update(() => { d.sets = toNum(v); resizeReps(d); })} />
+              <NumberInput label={restLabelOf(r)} description={`Base: ${b.rest} s`} w={200} min={0} step={15} allowDecimal={false} allowNegative={false} suffix=" s"
+                value={d.rest} error={err.rest} onChange={(v) => update(() => { d.rest = toNum(v); })} />
             </Group>
+            {/* Nota 5: il numero di serie è lo stesso per tutto il superset. */}
+            {mates.length > 0 && (
+              <Alert variant="light" color="blue" icon={<IconInfoCircle />} p="xs">
+                <Text size="xs">Superset {r.superset}: il numero di serie vale anche per {mates.map((m) => m.name).join(", ")}. Peso, ripetizioni e recupero degli altri esercizi non cambiano.</Text>
+              </Alert>
+            )}
             <Stack gap="xs">
               <Group justify="space-between">
                 <div><Text size="sm" fw={500}>Ripetizioni</Text><Text size="xs" c="dimmed">Base: {setsLabel(b.reps)}</Text></div>

@@ -27,7 +27,7 @@ function stateDump() {
   for (const r of ROWS) {
     const x = values(S.week, r.id);
     const c = isCustom(S.week, r.id);
-    lines.push(`  ${c ? "*" : " "} ${r.name.padEnd(24)} ${kgLabel(x.weight).padEnd(9)} ${setsLabel(x.reps).padEnd(7)} ${restLabel(r, x.rest).padEnd(6)}${c ? `(${Object.keys(custom(S.week, r.id)).join(", ")})` : ""}`);
+    lines.push(`  ${c ? "*" : " "} ${r.name.padEnd(24)} ${kgLabel(x.weight).padEnd(9)} ${setsLabel(x.reps).padEnd(7)} ${restLabel(x.rest).padEnd(6)}${c ? `(${Object.keys(custom(S.week, r.id)).join(", ")})` : ""}`);
   }
   return lines.join("\n");
 }

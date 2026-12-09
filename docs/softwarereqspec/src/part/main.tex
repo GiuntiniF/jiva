@@ -618,7 +618,9 @@ Un \texttt{Exercise} ha un \texttt{Reps} per ciascuna serie.
 L'interfaccia \texttt{WorkoutActivity} definisce le modalità di
 composizione ed esecuzione di un esercizio. Il pattern Composite
 permette di raggruppare più esercizi in un superset
-(\texttt{Superset}). Il pattern Decorator permette di applicare
+(\texttt{Superset}). Gli \texttt{Exercise} di un \texttt{Superset}
+hanno lo stesso numero di serie, cioè il numero di giri. Il pattern
+Decorator permette di applicare
 varianti di esecuzione, come il dropset
 (\texttt{DropSetDecorator}) o il rest-pause
 (\texttt{RestPauseDecorator}). Un dropset ha una sola discesa: per
@@ -649,7 +651,12 @@ si articola nelle settimane (\texttt{Week}). Ogni settimana contiene
 gli esercizi assegnati (\texttt{AssignedExercise}). Con
 \texttt{AssignedExercise} il PT personalizza i valori prescritti per
 il singolo atleta. La personalizzazione non modifica la scheda
-originale.
+originale. Il \texttt{Week} applica la personalizzazione a un suo
+\texttt{AssignedExercise}. Se l'esercizio fa parte di un superset, il
+\texttt{Week} porta gli altri esercizi del superset allo stesso numero
+di serie. Il \texttt{Week} chiede questi esercizi al
+\texttt{TrainingSession} con il metodo
+\texttt{getExercisesPerformedWith}.
 
 \begin{figure}[H]
   \centering
@@ -1466,25 +1473,31 @@ seguenti:
     errore. La UI mostra le settimane trascorse in sola lettura, ma il
     service ripete il controllo;
   \item altrimenti chiama il metodo \texttt{customize} di
-    \texttt{AssignedExercise};
+    \texttt{Week} e gli passa l'\texttt{AssignedExercise};
   \item salva l'assegnazione con il metodo \texttt{update} di
     \texttt{PlanAssignmentDAO}. Il salvataggio comprende anche i
-    \texttt{Week} e gli \texttt{AssignedExercise}.
+    \texttt{Week} e gli \texttt{AssignedExercise}, quindi anche gli
+    altri esercizi del superset.
 \end{enumerate}
 
-Il metodo \texttt{customize} confronta i valori ricevuti con i valori
-base. Il carico base è l'attributo \texttt{weight}
-dell'\texttt{AssignedExercise}. Le ripetizioni e il tempo di recupero
-base sono quelli dell'\texttt{Exercise} della scheda. Il metodo li
-legge con \texttt{getReps} e \texttt{getRestTime}. Il metodo salva una
-personalizzazione solo per i valori diversi dal valore base (Nota 1 di
-PT-09).
+Il metodo \texttt{customize} di \texttt{Week} esegue due operazioni.
+Prima chiama il metodo \texttt{customize} dell'\texttt{AssignedExercise}.
+Questo metodo confronta i valori ricevuti con i valori base. Il carico
+base è l'attributo \texttt{weight} dell'\texttt{AssignedExercise}. Le
+ripetizioni e il tempo di recupero base sono quelli dell'\texttt{Exercise}
+della scheda. Il metodo li legge con \texttt{getReps} e
+\texttt{getRestTime}. Il metodo salva una personalizzazione solo per i
+valori diversi dal valore base (Nota 1 di PT-09). Poi il \texttt{Week}
+chiama il proprio metodo \texttt{propagateSets}. Il diagramma mostra
+questo metodo con il frammento \texttt{ref PT-09 Propagazione Serie}.
 
 Il ripristino del flusso alternativo 7a segue lo stesso schema. Il
 controller chiama il metodo \texttt{resetAssignedExercise} del service.
 Il service chiama il metodo \texttt{resetCustomization} di
-\texttt{AssignedExercise} al posto di \texttt{customize}. Per questo
-motivo il diagramma mostra il ripristino solo in una nota.
+\texttt{Week} al posto di \texttt{customize}. Anche
+\texttt{resetCustomization} chiama \texttt{propagateSets}: gli altri
+esercizi del superset tornano al numero di serie della scheda. Per
+questo motivo il diagramma mostra il ripristino solo in una nota.
 
 Alla fine il controller mostra l'esito al PT. Se il salvataggio
 riesce, il PT torna al passo 5 con i valori aggiornati. Altrimenti il
@@ -1499,6 +1512,41 @@ ancora l'invio delle notifiche.
   \includegraphics[width=0.9\textheight,angle=90]{diagrams/Sequence_Diagrams/PT_09_Personalizzazione.pdf}
   \caption{Diagramma di sequenza della personalizzazione di un esercizio (PT-09)}
   \label{fig:sdPT09Personalizzazione}
+\end{figure}
+
+Il diagramma della figura \ref{fig:sdPT09PropagazioneSerie} mostra il
+metodo \texttt{propagateSets} di \texttt{Week}. Il metodo applica la
+Nota 5 di PT-09: gli esercizi di un superset hanno lo stesso numero di
+serie. Il metodo esegue le operazioni seguenti:
+\begin{enumerate}
+  \item legge il numero di serie dell'\texttt{AssignedExercise} con il
+    metodo \texttt{getSets};
+  \item chiede al \texttt{TrainingSession} dell'esercizio gli altri
+    esercizi della stessa attività con il metodo
+    \texttt{getExercisesPerformedWith}. Se l'esercizio non fa parte di
+    un superset, il risultato è vuoto e il metodo termina;
+  \item per ogni esercizio trovato, cerca l'\texttt{AssignedExercise}
+    della stessa settimana con il metodo \texttt{findAssignedExercise}.
+    L'\texttt{AssignedExercise} esiste sempre, perché il costruttore di
+    \texttt{Week} crea un \texttt{AssignedExercise} per ogni
+    \texttt{Exercise} del blocco;
+  \item chiama il metodo \texttt{changeSets} dell'\texttt{AssignedExercise}
+    trovato.
+\end{enumerate}
+
+Il metodo \texttt{changeSets} non fa nulla se l'esercizio ha già quel
+numero di serie. Altrimenti toglie le ultime serie oppure aggiunge
+serie nuove. Una serie nuova ha le ripetizioni base nella stessa
+posizione. Se la scheda non ha una serie in quella posizione, la serie
+nuova ha le ripetizioni dell'ultima serie. Il metodo salva una
+personalizzazione solo se il risultato è diverso dal valore base. Il
+peso e il tempo di recupero non cambiano.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{diagrams/Sequence_Diagrams/PT_09_Propagazione_Serie.pdf}
+  \caption{Diagramma di sequenza della propagazione del numero di serie in un superset (PT-09)}
+  \label{fig:sdPT09PropagazioneSerie}
 \end{figure}
 \fussy
 

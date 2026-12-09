@@ -1,6 +1,6 @@
 # PT-09: superset nei diagrammi (serie propagate, recupero su tutti)
 
-Status: ready-for-human
+Status: done (2026-12-09)
 
 Modifiche da fare in Gaphor per le decisioni del 2026-12-01 sul prototipo di
 M-10 (PT-09). Seguono le **convenzioni comuni** di
@@ -20,7 +20,7 @@ di Gaphor 3.3.2 le accetta, con tipi, molteplicità e visibilità.
   ogni esercizio.
 - **Settimane trascorse:** la UI le mostra in sola lettura (Nota 2 di PT-09).
 
-### Regole della propagazione (assunte, da confermare)
+### Regole della propagazione (confermate il 2026-12-09)
 
 - **Chi è coinvolto:** gli esercizi della stessa attività della sessione, nella
   stessa settimana.
@@ -37,7 +37,7 @@ service non scorre le parti.
 
 ## 1. Domain Model, diagramma `TrainingPlan`
 
-- [ ] **`Week`**: aggiungi le operazioni
+- [x] ~~**`Week`**: aggiungi le operazioni~~
 
   ```
   + customize(assignedExercise: AssignedExercise, weight: Weight, reps: Reps[1..*], restTime: Duration)
@@ -45,33 +45,33 @@ service non scorre le parti.
   - propagateSets(assignedExercise: AssignedExercise)
   ```
 
-- [ ] **`AssignedExercise`**: aggiungi l'operazione
+- [x] ~~**`AssignedExercise`**: aggiungi l'operazione~~
 
   ```
   + changeSets(sets: int)
   ```
 
-- [ ] **`TrainingSession`**: aggiungi l'operazione
+- [x] ~~**`TrainingSession`**: aggiungi l'operazione~~
 
   ```
   + getExercisesPerformedWith(exercise: Exercise): Exercise[0..*]
   ```
 
-- [ ] **Nota su `Week`**: "customize e resetCustomization agiscono su un
+- [x] **Nota su `Week`**: "customize e resetCustomization agiscono su un
   AssignedExercise della Week, poi chiamano propagateSets. propagateSets porta
   gli altri esercizi dello stesso superset allo stesso numero di serie."
-- [ ] **Nota su `AssignedExercise`**: "changeSets non fa nulla se il numero di
+- [x] **Nota su `AssignedExercise`**: "changeSets non fa nulla se il numero di
   serie effettivo è già sets. Altrimenti toglie le ultime serie o ne aggiunge:
   una serie aggiunta ha le ripetizioni base nella stessa posizione oppure, se
   non ci sono, quelle dell'ultima serie. Salva un override solo se il risultato
   è diverso dal base. Le Reps salvate sono copie."
-- [ ] **Nota su `TrainingSession`**: "getExercisesPerformedWith restituisce gli
+- [x] **Nota su `TrainingSession`**: "getExercisesPerformedWith restituisce gli
   altri Exercise foglia dell'attività che contiene exercise. È vuoto se
   l'esercizio non è in un superset."
 
 ## 2. Domain Model, diagramma `Exercise`
 
-- [ ] **Nota su `Superset`**: "Gli Exercise di un Superset hanno lo stesso
+- [x] **Nota su `Superset`**: "Gli Exercise di un Superset hanno lo stesso
   numero di serie, cioè il numero di giri."
 
 Oggi il modello non impone questo vincolo. Senza, "Ripristina" darebbe ai
@@ -79,9 +79,9 @@ compagni un numero di serie sbagliato.
 
 ## 3. Controllers, diagramma `TrainingPlan`
 
-- [ ] **`PlanAssignmentController.customizeAssignedExercise`**: aggiungi la
+- [x] ~~**`PlanAssignmentController.customizeAssignedExercise`**: aggiungi la
   molteplicità di `reps` (oggi è `reps: Reps`; nel service è già
-  `Reps[1..*]`)
+  `Reps[1..*]`)~~
 
   ```
   + customizeAssignedExercise(assignedExerciseId: UUID, weight: Weight, reps: Reps[1..*], restTime: Duration)
@@ -91,24 +91,24 @@ compagni un numero di serie sbagliato.
 
 Cambia solo il ramo `[else]` dell'`alt`, più due note.
 
-- [ ] Allunga verso il basso la lifeline `week:Week` e aggiungi una barra di
+- [x] Allunga verso il basso la lifeline `week:Week` e aggiungi una barra di
   attivazione.
-- [ ] Sposta la punta di `customize(weight, reps, restTime)` da
+- [x] Sposta la punta di `customize(weight, reps, restTime)` da
   `assignedExercise` a `week`. Il testo diventa
   `customize(assignedExercise, weight, reps, restTime)`.
-- [ ] Dalla barra di `week` disegna un messaggio nuovo verso la barra di
+- [x] Dalla barra di `week` disegna un messaggio nuovo verso la barra di
   `assignedExercise`: `customize(weight, reps, restTime)`. I messaggi
   `getReps()` e `getRestTime()` restano lì.
-- [ ] Sotto, sulla barra di `week`, aggiungi il Reflexive message
+- [x] Sotto, sulla barra di `week`, aggiungi il Reflexive message
   `propagateSets(assignedExercise)`.
-- [ ] Dentro la sua attivazione aggiungi la cornice
+- [x] Dentro la sua attivazione aggiungi la cornice
   `ref PT-09 Propagazione Serie`.
-- [ ] Sposta in basso `update(assignment)`, la sua nota e il bordo dell'`alt`.
+- [x] Sposta in basso `update(assignment)`, la sua nota e il bordo dell'`alt`.
   `update` salva già a cascata anche i compagni.
-- [ ] **Nota di `isEditable`**: la seconda frase ("La UI mostra solo le
+- [x] **Nota di `isEditable`**: la seconda frase ("La UI mostra solo le
   settimane modificabili, …") diventa "La UI mostra le settimane trascorse in
   sola lettura, ma il service ripete il controllo."
-- [ ] **Nota del ripristino (7a)**: "Ripristino (7a): stesso schema con
+- [x] **Nota del ripristino (7a)**: "Ripristino (7a): stesso schema con
   resetAssignedExercise(assignedExerciseId, ptId). Il service chiama
   week.resetCustomization(assignedExercise) al posto di customize."
 
@@ -128,7 +128,7 @@ Risultato del ramo `[else]`:
 
 ## 5. Sequenza nuova `PT-09 Propagazione Serie`
 
-- [ ] Crea il diagramma nello stesso sottopackage di `PT-09 Personalizzazione`.
+- [x] Crea il diagramma nello stesso sottopackage di `PT-09 Personalizzazione`.
 
 È il dettaglio di `Week.propagateSets(assignedExercise)`, richiamato con `ref`
 dal diagramma precedente. Disegna prima tutte le lifeline, poi le cornici.
@@ -156,33 +156,96 @@ dal diagramma precedente. Disegna prima tutte le lifeline, poi le cornici.
 
 ## 6. Diagrammi da riesportare
 
-- [ ] `class/TrainingPlan.pdf`
-- [ ] `class/Exercise.pdf`
-- [ ] `class/_Domain_Model.pdf` (mostra le operazioni di `TrainingSession` e
+- [x] `class/TrainingPlan.pdf`
+- [x] `class/Exercise.pdf`
+- [x] `class/_Domain_Model.pdf` (mostra le operazioni di `TrainingSession` e
   `AssignedExercise`)
-- [ ] `Controllers/TrainingPlan.pdf`
-- [ ] `Sequence_Diagrams/PT_09_Personalizzazione.pdf`
-- [ ] `Sequence_Diagrams/PT_09_Propagazione_Serie.pdf` (nuovo)
+- [x] `Controllers/TrainingPlan.pdf`
+- [x] `Sequence_Diagrams/PT_09_Personalizzazione.pdf`
+- [x] `Sequence_Diagrams/PT_09_Propagazione_Serie.pdf` (nuovo)
 
 I diagrammi di Business Logic, DAO e PT-05 non cambiano.
 
 ## Da confermare
 
-- [ ] Le regole della propagazione, in particolare le serie aggiunte e
-  "Ripristina".
-- [ ] **Recupero base nel superset.** PT-04 fa inserire solo il recupero del
+- [x] ~~Le regole della propagazione, in particolare le serie aggiunte e
+  "Ripristina".~~ Confermate il 2026-12-09, senza modifiche.
+- [x] ~~**Recupero base nel superset.** PT-04 fa inserire solo il recupero del
   superset, quindi il valore base del passaggio tra gli esercizi è 0 s e si
   cambia solo in PT-09. Se il passaggio va inserito anche nella scheda, cambiano
-  PT-04 e il suo mockup, ma non il modello.
+  PT-04 e il suo mockup, ma non il modello.~~ Deciso il 2026-12-09: solo in
+  PT-09, base 0 s. PT-04 e il suo mockup non cambiano.
+
+## Da riprendere
+
+Deciso il 2026-12-09: **no, resta com'è**. `TrainingSession.getExercisesPerformedWith`
+e i diagrammi delle sezioni 1–6 non cambiano. Il testo sotto resta come
+traccia dell'alternativa scartata.
+
+- [x] ~~**Regola della propagazione dentro `Superset` (polimorfismo).** Decidere
+  se spostare in `Superset` la regola "gli esercizi di un superset hanno lo
+  stesso numero di serie".~~
+
+**Problema.** Oggi la regola esce da `Superset`: `TrainingSession` assume che
+"stessa attività" significhi "stesso numero di serie". Service e controller non
+la vedono, perché chiamano solo `week.customize`.
+
+**Limite.** In `Superset` può stare la regola, non l'applicazione: gli override
+sono in `AssignedExercise` e il package `TrainingPlan` dipende da `Exercise`.
+Il contrario sarebbe un ciclo.
+
+**Proposta.** Nuova operazione nell'interfaccia `WorkoutActivity`, con le sue
+realizzazioni:
+
+```
++ getExercisesSharingSets(exercise: Exercise): Exercise[0..*]
+```
+
+| Classe                     | Risposta                                                                     |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| `Exercise`                 | vuoto                                                                        |
+| `WorkoutActivityDecorator` | delega all'attività decorata                                                 |
+| `Superset`                 | se contiene `exercise`, gli altri `Exercise` foglia; altrimenti vuoto        |
+
+**Se si accetta, cambiano:**
+
+- `TrainingSession`: `getExercisesPerformedWith` diventa
+  `getExercisesSharingSets` (stessi parametri e ritorno). Delega alle attività e
+  unisce i risultati.
+- `WorkoutActivity`, `Exercise`, `WorkoutActivityDecorator`, `Superset`:
+  operazione nuova (diagrammi `Exercise` e `_Domain Model`).
+- Note su `Week` e `TrainingSession` (sezione 1): si riscrivono senza la parola
+  "superset".
+- Sequenza `PT-09 Propagazione Serie` (sezione 5): cambia il nome del messaggio
+  3 verso `session`.
+- `applica_operazioni.py`: oggi non rinomina operazioni e non tratta le
+  interfacce.
+
+**Non cambiano:** `Week.propagateSets`, `AssignedExercise.changeSets`, service,
+controller, sequenza `PT-09 Personalizzazione` (sezione 4).
+
+**Pro:** la regola sta con il vincolo. Un'altra attività con le serie in comune
+ridefinisce solo il metodo. **Contro:** un'operazione in più in quattro
+classificatori.
+
+**Da chiarire prima:** il comportamento con un `Superset` dentro un altro
+`Superset`, se è ammesso.
+
+**Alternative scartate:**
+
+- Visitor dedicato: una classe nuova con metodi quasi tutti vuoti.
+- Propagazione nella UI: il server deve comunque controllare la regola e
+  cambiano PT-09 e il mockup.
+- Serie bloccate nel superset: annulla la decisione (a).
 
 ## Dopo i diagrammi
 
 Fuori da Gaphor, da fare quando il modello è aggiornato:
 
-- [ ] Controllo del `.gaphor` rispetto a questa spec.
-- [ ] PT-09 (`PT-09-personalizzazioneScheda.tex`): Nota 5 sui superset e flusso
+- [x] Controllo del `.gaphor` rispetto a questa spec.
+- [x] PT-09 (`PT-09-personalizzazioneScheda.tex`): Nota 5 sui superset e flusso
   7a.
-- [ ] `main.tex`: testo della sequenza PT-09, figura nuova e descrizione di
+- [x] `main.tex`: testo della sequenza PT-09, figura nuova e descrizione di
   `TrainingPlan`.
-- [ ] Prototipo `Mockups/PT-09/`: oggi nel superset blocca il numero di serie e
+- [x] Prototipo `Mockups/PT-09/`: oggi nel superset blocca il numero di serie e
   il recupero degli esercizi non ultimi.

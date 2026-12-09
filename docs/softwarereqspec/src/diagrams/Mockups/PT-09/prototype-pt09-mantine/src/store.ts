@@ -2,7 +2,9 @@
 import { createContext, useContext } from "react";
 import { notifications } from "@mantine/notifications";
 import { type Assignment, type Athlete, athlete, fullName } from "./domain";
-import { type Custom, type Draft, type Values, ROWS, baseValues, customOf, draftFrom, initialCustoms, isEditable, key, row, validate, valuesFrom } from "./training";
+import {
+  type Custom, type Draft, type Values, ROWS, baseValues, changeSets, customOf, draftFrom, initialCustoms, isEditable, key, row, sameReps, supersetMates, validate, valuesFrom,
+} from "./training";
 
 // Stessi nomi di PT-05 e PT-08: aView per la pagina, bTab per la tab del dettaglio atleta.
 export type Ui = { aView: "list" | "detail" | "assignment" | "week" | "form"; selected: string | null; bTab: string; highlight: string | null };
@@ -51,6 +53,25 @@ export function isDirty() {
   const d = S.draft!;
   return Object.keys(validate(d)).length > 0 || Object.keys(customOf(values(S.week, d.ex), valuesFrom(d))).length > 0;
 }
+/** Week.propagateSets (Nota 5): porta gli altri esercizi del superset allo stesso numero di serie. Restituisce i nomi degli esercizi cambiati. */
+function propagateSets(w: number, ex: string): string[] {
+  const sets = values(w, ex).reps.length;
+  const changed: string[] = [];
+  for (const m of supersetMates(ex)) {
+    const cur = values(w, m.id).reps;
+    if (cur.length === sets) continue;
+    const base = baseValues(w, m.id).reps;
+    const reps = changeSets(cur, base, sets);
+    const c: Custom = { ...custom(w, m.id) };
+    if (sameReps(reps, base)) delete c.reps; else c.reps = reps;
+    const k = key(S.assignmentId!, w, m.id);
+    if (Object.keys(c).length) S.customs[k] = c; else delete S.customs[k];
+    changed.push(m.name);
+  }
+  return changed;
+}
+const matesNote = (names: string[], ex: string) =>
+  names.length ? ` Serie aggiornate anche per ${names.join(", ")} (superset ${row(ex).superset}).` : "";
 const toWeek = (ex: string) => { S.draft = null; S.ui.highlight = ex; S.ui.aView = "week"; };
 // Passi 9-11.
 export function save() {
@@ -61,17 +82,20 @@ export function save() {
   const k = key(S.assignmentId!, S.week, d.ex);
   if (Object.keys(c).length) S.customs[k] = c;
   else delete S.customs[k];
+  const mates = propagateSets(S.week, d.ex);
   const a = currentAthlete();
   S.lastMail = `${a.email} · ${row(d.ex).name}, week ${S.week}`;
   toWeek(d.ex);
-  notifications.show({ title: "Modifica salvata", message: `${row(d.ex).name}, week ${S.week}. Abbiamo avvisato ${fullName(a)} con un'email.`, color: "green" });
+  notifications.show({ title: "Modifica salvata", message: `${row(d.ex).name}, week ${S.week}.${matesNote(mates, d.ex)} Abbiamo avvisato ${fullName(a)} con un'email.`, color: "green" });
 }
-// Flusso 7a: cancella le personalizzazioni e torna al passo 5. Il flusso non passa dal passo 11, quindi niente email.
+// Flusso 7a: cancella le personalizzazioni e torna al passo 5. Nel superset riporta i compagni al numero di serie base (Nota 5).
+// Il flusso non passa dal passo 11, quindi niente email.
 export function restore() {
   const d = S.draft!;
   delete S.customs[key(S.assignmentId!, S.week, d.ex)];
+  const mates = propagateSets(S.week, d.ex);
   toWeek(d.ex);
-  notifications.show({ title: "Valori base ripristinati", message: `${row(d.ex).name}, week ${S.week}.`, color: "green" });
+  notifications.show({ title: "Valori base ripristinati", message: `${row(d.ex).name}, week ${S.week}.${matesNote(mates, d.ex)}`, color: "green" });
 }
 
 const out = (title: string, message: string) => notifications.show({ title, message, color: "gray" });

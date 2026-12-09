@@ -44,6 +44,8 @@
         \item tempo di recupero tra una serie e l'altra (in
           secondi).
       \end{itemize}
+      Se l'esercizio fa parte di un superset, valgono le regole della
+      Nota 5.
     \item Il PT modifica i valori che vuole cambiare.
     \item Il PT preme il pulsante "Salva".
     \item Il sistema registra la personalizzazione per la settimana
@@ -70,6 +72,10 @@
     Nota 1): il peso torna al carico inserito in PT-05, le
     serie/ripetizioni e il tempo di recupero tornano a quelli della
     scheda. \newline
+    - Se l'esercizio fa parte di un superset, il sistema riporta
+    anche gli altri esercizi del superset al numero di serie della
+    scheda. Il peso, le ripetizioni e il tempo di recupero degli
+    altri esercizi non cambiano (vedi Nota 5). \newline
     - Il flusso riprende dal passo 5. \newline
     \textbf{9a. Dati non validi} \newline
     - Il sistema mostra un messaggio di errore ("Controllare i dati
@@ -113,7 +119,28 @@
     composizione delle sessioni, cambiare la durata della scheda.
     Questi elementi sono parte della scheda e valgono per tutti gli
     atleti che la seguono. Per interventi di questo tipo, il PT deve
-    duplicare la scheda (caso d'uso PT-16) e assegnare la copia.
+    duplicare la scheda (caso d'uso PT-16) e assegnare la copia.\newline
+    \textbf{Nota 5:} gli esercizi di un superset hanno lo stesso
+    numero di serie, cioè il numero di giri. Se il PT cambia il numero
+    di serie di un esercizio del superset, il sistema applica lo
+    stesso numero di serie agli altri esercizi del superset, nella
+    stessa settimana. Il peso, le ripetizioni e il tempo di recupero
+    degli altri esercizi non cambiano. Il sistema aggiorna le serie
+    degli altri esercizi in questo modo:
+    \begin{itemize}
+      \item se il numero di serie diminuisce, il sistema toglie le
+        ultime serie;
+      \item se il numero di serie aumenta, ogni serie nuova ha le
+        ripetizioni della scheda nella stessa posizione. Se la scheda
+        non ha una serie in quella posizione, la serie nuova ha le
+        ripetizioni dell'ultima serie.
+    \end{itemize}
+    Il PT può cambiare il tempo di recupero di ogni esercizio del
+    superset. Per l'ultimo esercizio, il tempo di recupero è il
+    recupero tra un giro e l'altro. Per gli altri esercizi, il tempo
+    di recupero è il passaggio all'esercizio successivo. In PT-04 il
+    PT inserisce solo il recupero del superset: per questo il valore
+    base del passaggio è 0 secondi.
   } \\ \hline
 \end{xltabular}
 \end{document}

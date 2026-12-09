@@ -2,8 +2,8 @@
 import { type Assignment, TODAY, addDays, endOf } from "./domain";
 
 export type Reps = { type: "fixed"; n: number } | { type: "range"; min: number; max: number } | { type: "failure" };
-/** lockedRest: negli esercizi di un superset il recupero sta solo sull'ultimo (PT-04). */
-export type Row = { id: string; name: string; reps: Reps[]; rest: number; drop?: number; superset?: string; lockedRest?: boolean };
+/** Nota 5: nel superset il recupero degli esercizi non ultimi è il passaggio al successivo. In PT-04 si inserisce solo il recupero del superset, quindi il base del passaggio è 0 s. */
+export type Row = { id: string; name: string; reps: Reps[]; rest: number; drop?: number; superset?: string };
 export type Session = { id: string; name: string; focus: string; rows: Row[] };
 /** Valori prescritti di un esercizio in una settimana. */
 export type Values = { weight: number; reps: Reps[]; rest: number };
@@ -15,7 +15,7 @@ export const SESSIONS: Session[] = [
   { id: "s1", name: "Sessione 1", focus: "Spinta e gambe", rows: [
     { id: "squat", name: "Squat", reps: F(5, 5), rest: 180 },
     { id: "panca", name: "Panca piana", reps: F(4, 6), rest: 150, drop: 0.7 },
-    { id: "rematore", name: "Rematore con bilanciere", reps: F(3, 10), rest: 0, superset: "A", lockedRest: true },
+    { id: "rematore", name: "Rematore con bilanciere", reps: F(3, 10), rest: 0, superset: "A" },
     { id: "lento", name: "Lento avanti", reps: F(3, 10), rest: 90, superset: "A" },
   ] },
   { id: "s2", name: "Sessione 2", focus: "Tirata", rows: [
@@ -27,6 +27,15 @@ const BASE_LOAD: Record<string, number> = { squat: 100, panca: 80, rematore: 60,
 export const ROWS = SESSIONS.flatMap((s) => s.rows);
 export const row = (id: string) => ROWS.find((r) => r.id === id)!;
 export const sessionOf = (id: string) => SESSIONS.find((s) => s.rows.some((r) => r.id === id))!;
+/** TrainingSession.getExercisesPerformedWith: gli altri esercizi dello stesso superset, vuoto fuori dal superset. */
+export const supersetMates = (id: string) => {
+  const r = row(id);
+  return r.superset ? sessionOf(id).rows.filter((x) => x.superset === r.superset && x.id !== id) : [];
+};
+const isLastOfSuperset = (r: Row) => { const g = sessionOf(r.id).rows.filter((x) => x.superset === r.superset); return g[g.length - 1].id === r.id; };
+/** Nota 5: che cosa significa il recupero di un esercizio. */
+export const restLabelOf = (r: Row) =>
+  !r.superset ? "Recupero tra le serie" : isLastOfSuperset(r) ? "Recupero tra i giri" : "Passaggio al successivo";
 
 // ---------- Settimane ----------
 /** Nel prototipo tutti i blocchi durano 4 settimane, come in PT-05. */
@@ -45,7 +54,7 @@ export const isFinished = (a: Assignment) => TODAY > endOf(a);
 
 // ---------- Valori base e personalizzazioni ----------
 export const baseValues = (w: number, ex: string): Values => ({ weight: BASE_LOAD[ex] + Math.floor((w - 1) / 2) * 2.5, reps: row(ex).reps, rest: row(ex).rest });
-const sameReps = (a: Reps[], b: Reps[]) => JSON.stringify(a) === JSON.stringify(b);
+export const sameReps = (a: Reps[], b: Reps[]) => JSON.stringify(a) === JSON.stringify(b);
 /** AssignedExercise.customize: tiene solo i valori diversi dal valore base. */
 export function customOf(base: Values, v: Values): Custom {
   const c: Custom = {};
@@ -53,6 +62,14 @@ export function customOf(base: Values, v: Values): Custom {
   if (!sameReps(v.reps, base.reps)) c.reps = v.reps;
   if (v.rest !== base.rest) c.rest = v.rest;
   return c;
+}
+/** AssignedExercise.changeSets (Nota 5): toglie le ultime serie o ne aggiunge. Una serie aggiunta ha le ripetizioni base nella stessa posizione, altrimenti quelle dell'ultima serie. */
+export function changeSets(reps: Reps[], base: Reps[], sets: number): Reps[] {
+  if (reps.length === sets) return reps;
+  if (reps.length > sets) return reps.slice(0, sets);
+  const out = [...reps];
+  while (out.length < sets) out.push({ ...(base[out.length] ?? out[out.length - 1]) });
+  return out;
 }
 export const key = (a: number, w: number, ex: string) => `${a}|${w}|${ex}`;
 export const initialCustoms = (): Record<string, Custom> => ({
@@ -69,7 +86,7 @@ export const kgLabel = (v: number) => `${num(v)} kg`;
 const repLabel = (r: Reps) => (r.type === "fixed" ? String(r.n) : r.type === "range" ? `${r.min}–${r.max}` : "cedimento");
 const uniform = (reps: Reps[]) => reps.every((r) => repLabel(r) === repLabel(reps[0]));
 export const setsLabel = (reps: Reps[]) => (uniform(reps) ? `${reps.length} × ${repLabel(reps[0])}` : `${reps.length} serie: ${reps.map(repLabel).join(" · ")}`);
-export const restLabel = (r: Row, rest: number) => (r.lockedRest ? "—" : `${rest} s`);
+export const restLabel = (rest: number) => `${rest} s`;
 /** Nota 2 di PT-05: la discesa del drop-set segue il carico, anche quando è personalizzato. */
 export const dropWeight = (w: number, drop: number) => Math.round(w * drop * 2) / 2;
 export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
