@@ -1,6 +1,6 @@
 # Elenco dei mockup dell'interfaccia
 
-Stato verificato il 2026-12-01.
+Stato verificato il 2026-12-13.
 
 Legenda:
 
@@ -16,7 +16,7 @@ Stile per i nuovi mockup: prototipo Mantine nello stile di PT-05 (variante A, de
 | ID | Maschera | Casi d'uso | Stato | Dove |
 |----|----------|------------|-------|------|
 | M-01 | Login | U-01 | presente | `Mockups/U-01/screens/u01-01…02` |
-| M-02 | Recupero password | U-02 | mancante | — |
+| M-02 | Recupero password | U-02 | presente | `Mockups/U-02/screens/u02-01…07` |
 | M-03 | Elenco atleti | PT-08 | presente | `Mockups/PT-08/screens/pt08-01…02` |
 | M-04 | Dettaglio atleta | PT-08, PT-17 | presente (PT-17 parziale) | `Mockups/PT-05/screens/pt05-01-dettaglio-atleta.png` |
 | M-05 | Wizard, passo 1: scelta della scheda | PT-05 | presente | `Mockups/PT-05/screens/pt05-02-scelta-scheda.png` |
@@ -24,13 +24,13 @@ Stile per i nuovi mockup: prototipo Mantine nello stile di PT-05 (variante A, de
 | M-07 | Wizard, passo 3: carichi | PT-05 | presente | `Mockups/PT-05/screens/pt05-04-form-carichi.png`, `pt05-05-carichi-mancanti.png` |
 | M-08 | Conferma dell'assegnazione | PT-05 | presente | `Mockups/PT-05/screens/pt05-06-conferma.png` |
 | M-09 | Configurazione della scheda | PT-04 | **presente** (la lista originale lo dava per mancante) | `Mockups/PT-04/screens/pt04-01…07` |
-| M-10 | Personalizzazione di una scheda assegnata | PT-09 | mancante | — |
+| M-10 | Personalizzazione di una scheda assegnata | PT-09 | presente | `Mockups/PT-09/screens/pt09-01…08` |
 | M-11 | Richieste e appuntamenti del PT | PT-06, PT-07 | mancante | — |
 | M-12 | Completamento e modifica del profilo | A-01, A-04 | mancante | — |
 | M-13 | Schede assegnate all'atleta | A-03 | mancante | — |
 | M-14 | Richiesta di appuntamento | A-02 | mancante | — |
 
-**Presenti:** M-01, M-03…M-09 (8). **Parziali:** nessuno. **Da fare:** M-02, M-10, M-11, M-12, M-13, M-14 (6).
+**Presenti:** M-01…M-10 (10). **Parziali:** nessuno. **Da fare:** M-11, M-12, M-13, M-14 (4).
 
 ---
 
@@ -40,7 +40,9 @@ Stile per i nuovi mockup: prototipo Mantine nello stile di PT-05 (variante A, de
   - Presente: `Mockups/U-01/screens/u01-01-login.png` (passi 1-4) e `u01-02-credenziali-non-valide.png` (flusso alternativo 5a), nella SRS come figure `fig:mockupU01Login` e `fig:mockupU01Errore`, dal prototipo `Mockups/U-01/prototype-u01-mantine/`.
   - Form con email e password, pulsante "Accedi" e link "Password dimenticata?".
   - Dalla SRS: un solo messaggio di errore "Email o password non validi" (flusso 5a). Al primo accesso l'atleta va ad A-01 (flusso 6a, vedi M-12).
-- [ ] **M-02: Recupero password (`U-02`)**
+- [x] **M-02: Recupero password (`U-02`)**
+  - Presente: `Mockups/U-02/screens/u02-01…07` (SRS, figure `fig:mockupU02Richiesta` … `fig:mockupU02LinkNonValido`), dal prototipo `Mockups/U-02/prototype-u02-mantine/`. Screenshot fatti con `.scratch/mockup/screenshot-u02-pt09.mjs`.
+  - Da rifare dopo il merge di `worktree-standard-requisiti-non-funzionali`: `u02-04` e `u02-05` mostrano la regola della password di `main` (maiuscola, minuscola, numero), non quella di RNF-SIC-02. Basta rilanciare lo script con `u02`.
   - Form dell'email con pulsante "Invia" e messaggio di conferma dell'invio, sempre uguale anche se l'email non è registrata (flusso 4a).
   - Form della nuova password (inserimento e conferma) con pulsante "Reimposta Password".
   - Dalla SRS: errore "Link non valido o scaduto" (flusso 6a, il link vale un'ora). Errore "Controllare i dati inseriti" con i requisiti della password (flusso 9a).
@@ -83,7 +85,8 @@ Esistono anche versioni più vecchie di PT-05, non usate nella SRS: i mockup Pla
     - `pt04-05-rimozione-superset.png`: rimozione in un superset (flusso alternativo 5c);
     - `pt04-06-nuovo-blocco.png`: durata di un nuovo blocco (flusso alternativo 2a);
     - `pt04-07-sola-lettura.png`: scheda assegnata in sola lettura (flusso alternativo 1a).
-- [ ] **M-10: Personalizzazione di una scheda assegnata (`PT-09`)**
+- [x] **M-10: Personalizzazione di una scheda assegnata (`PT-09`)**
+  - Presente: `Mockups/PT-09/screens/pt09-01…08` (SRS, figure `fig:mockupPT09Assegnazione` … `fig:mockupPT09Terminata`), dal prototipo `Mockups/PT-09/prototype-pt09-mantine/`: passi 3-11, flussi 4a, 7a e 9a, Note 1, 2 e 5.
   - Dettaglio dell'assegnazione con l'elenco delle settimane. La settimana corrente è evidenziata e le settimane con personalizzazioni sono segnalate.
   - Sessioni della settimana scelta. Sono modificabili solo la settimana corrente e le successive (Nota 2).
   - Form dell'esercizio: peso, serie/ripetizioni, recupero (s), pulsante "Salva". Se l'esercizio è personalizzato, c'è il pulsante "Ripristina" (flusso 7a; la SRS lo chiama "Ripristina", non "Ripristina valori base").
