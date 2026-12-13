@@ -239,6 +239,105 @@ svuota il campo della password.
   \label{fig:mockupU01Errore}
 \end{figure}
 
+\subsubsection{U-02: Recupero Password}
+Le figure seguenti mostrano il flusso principale del caso d'uso U-02
+e i flussi alternativi 4a, 6a, 9a e 9b. Le pagine sono uguali per il
+PT e per l'atleta. L'utente non è autenticato, quindi l'intestazione
+non contiene il menu.
+
+La figura \ref{fig:mockupU02Richiesta} mostra il form di inserimento
+dell'email (passi 2 e 3). L'utente apre il form con il link
+\enquote{Password dimenticata?} della pagina di login (passo 1).
+L'utente inserisce la propria email e preme il pulsante
+\enquote{Invia}. Il link \enquote{Torna al login} riporta l'utente al
+caso d'uso U-01.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{diagrams/Mockups/U-02/screens/u02-01-richiesta.png}
+  \caption{Mockup del form di inserimento dell'email (U-02, passi 2 e 3)}
+  \label{fig:mockupU02Richiesta}
+\end{figure}
+
+La figura \ref{fig:mockupU02Invio} mostra il messaggio che conferma
+l'invio dell'email (passo 5). Il messaggio indica che il link vale
+un'ora. Il messaggio è lo stesso quando l'email non è registrata
+(flusso alternativo 4a). Così il messaggio non indica quali email
+sono registrate nel sistema.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{diagrams/Mockups/U-02/screens/u02-02-invio.png}
+  \caption{Mockup della conferma dell'invio dell'email (U-02, passo 5, flusso alternativo 4a)}
+  \label{fig:mockupU02Invio}
+\end{figure}
+
+La figura \ref{fig:mockupU02Email} mostra l'email che l'utente riceve
+(passo 6). L'email non è una pagina dell'applicazione. L'email
+contiene il link di reimpostazione e indica l'ora di scadenza del
+link. Dopo l'uso il link non è più valido.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{diagrams/Mockups/U-02/screens/u02-03-email.png}
+  \caption{Mockup dell'email con il link di reimpostazione (U-02, passo 6)}
+  \label{fig:mockupU02Email}
+\end{figure}
+
+La figura \ref{fig:mockupU02NuovaPassword} mostra il form di
+inserimento della nuova password (passi 7 e 8). Sotto il campo della
+nuova password il sistema indica i requisiti della password. L'utente
+inserisce la nuova password due volte e preme il pulsante
+\enquote{Reimposta Password}. L'icona nei campi mostra o nasconde la
+password.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{diagrams/Mockups/U-02/screens/u02-04-nuova-password.png}
+  \caption{Mockup del form della nuova password (U-02, passi 7 e 8)}
+  \label{fig:mockupU02NuovaPassword}
+\end{figure}
+
+La figura \ref{fig:mockupU02NonValida} mostra il form quando la nuova
+password non è valida (flusso alternativo 9a). Il sistema mostra il
+messaggio \enquote{Controllare i dati inseriti} ed elenca i requisiti
+non rispettati. Se le due password sono diverse, il sistema lo indica
+nello stesso messaggio. Il sistema segnala i campi non validi.
+L'utente corregge i dati nello stesso form (passo 7).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{diagrams/Mockups/U-02/screens/u02-05-password-non-valida.png}
+  \caption{Mockup della nuova password non valida (U-02, flusso alternativo 9a)}
+  \label{fig:mockupU02NonValida}
+\end{figure}
+
+La figura \ref{fig:mockupU02Reimpostata} mostra la pagina di login
+dopo la reimpostazione (passo 10). Il sistema mostra il messaggio
+\enquote{Password reimpostata}. L'utente accede con la nuova password
+(caso d'uso U-01).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{diagrams/Mockups/U-02/screens/u02-06-password-reimpostata.png}
+  \caption{Mockup della pagina di login dopo la reimpostazione (U-02, passo 10)}
+  \label{fig:mockupU02Reimpostata}
+\end{figure}
+
+La figura \ref{fig:mockupU02LinkNonValido} mostra la pagina del link
+non valido (flussi alternativi 6a e 9b). Il sistema mostra questa
+pagina quando il link è scaduto o è già stato usato. Il sistema la
+mostra anche quando il link scade dopo il passo 7. Il pulsante
+\enquote{Torna al login} apre la pagina di login. Da lì il link
+\enquote{Password dimenticata?} riprende il caso d'uso dal passo 1.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{diagrams/Mockups/U-02/screens/u02-07-link-non-valido.png}
+  \caption{Mockup del link non valido o scaduto (U-02, flussi alternativi 6a e 9b)}
+  \label{fig:mockupU02LinkNonValido}
+\end{figure}
+
 \subsubsection{PT-04: Configurazione Sessioni di Allenamento in una Scheda}
 Le figure seguenti mostrano il flusso principale del caso d'uso PT-04
 e alcuni flussi alternativi. Ogni passo ha una pagina. In alto il
@@ -505,6 +604,129 @@ dell'atleta. Tutti i dati sono in sola lettura (Nota 1).
   \includegraphics[width=\textwidth]{diagrams/Mockups/PT-08/screens/pt08-05-dettaglio-profilo.png}
   \caption{Mockup del profilo nel dettaglio di un atleta (PT-08, passo 4)}
   \label{fig:mockupPT08Profilo}
+\end{figure}
+
+\subsubsection{PT-09: Personalizzazione di una Scheda Assegnata}
+Le figure seguenti mostrano il flusso principale del caso d'uso PT-09
+e i flussi alternativi 4a, 7a e 9a. Le figure usano anche le schede
+di esempio \enquote{Mantenimento}, in corso, e \enquote{Forza base},
+terminata. I passi 1 e 2 sono nella figura
+\ref{fig:mockupPT08Schede}: nel tab Schede il PT preme su una scheda
+confermata.
+
+La figura \ref{fig:mockupPT09Assegnazione} mostra il dettaglio
+dell'assegnazione (passo 3). In alto il sistema mostra il nome della
+scheda, lo stato e il periodo di validità. Il sistema elenca le
+settimane di allenamento, divise per blocco mensile. Il sistema
+evidenzia la settimana corrente e segnala le settimane trascorse. Per
+ogni settimana con personalizzazioni il sistema indica il numero di
+esercizi personalizzati. Il PT preme su una settimana (passo 4).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{diagrams/Mockups/PT-09/screens/pt09-01-assegnazione.png}
+  \caption{Mockup del dettaglio di un'assegnazione (PT-09, passo 3)}
+  \label{fig:mockupPT09Assegnazione}
+\end{figure}
+
+La figura \ref{fig:mockupPT09Settimana} mostra le sessioni di
+allenamento della settimana scelta (passo 5). Per ogni esercizio il
+sistema mostra le serie e le ripetizioni, il tempo di recupero e il
+peso previsti per l'atleta. Per un valore personalizzato il sistema
+mostra la personalizzazione e, sotto, il valore base (Nota 1). Il
+sistema indica gli esercizi di un superset. Il peso del drop-set
+dipende dal peso dell'esercizio. I pulsanti in basso aprono la
+settimana precedente e la settimana successiva. Il PT preme su un
+esercizio (passo 6).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{diagrams/Mockups/PT-09/screens/pt09-02-settimana.png}
+  \caption{Mockup delle sessioni di allenamento di una settimana (PT-09, passi 4 e 5)}
+  \label{fig:mockupPT09Settimana}
+\end{figure}
+
+La figura \ref{fig:mockupPT09Form} mostra il form di un esercizio
+personalizzato (passo 7). In alto il sistema mostra i valori base
+dell'esercizio. Sotto ogni campo il sistema indica il valore base. Il
+PT può cambiare il peso, il numero di serie, il tempo di recupero e le
+ripetizioni di ogni serie. Il pulsante \enquote{Salva} è disattivato
+finché il PT non cambia un valore. L'esercizio è personalizzato,
+quindi il sistema mostra il pulsante \enquote{Ripristina} (flusso
+alternativo 7a). Il pulsante cancella le personalizzazioni
+dell'esercizio e lo riporta ai valori base.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{diagrams/Mockups/PT-09/screens/pt09-03-form-personalizzato.png}
+  \caption{Mockup del form di un esercizio personalizzato (PT-09, passi 6 e 7, flusso alternativo 7a)}
+  \label{fig:mockupPT09Form}
+\end{figure}
+
+La figura \ref{fig:mockupPT09Superset} mostra il form di un esercizio
+di un superset (passo 8). Il PT cambia il numero di serie da 3 a 4. Il
+sistema avvisa che il numero di serie vale anche per gli altri
+esercizi del superset (Nota 5). L'esercizio non è l'ultimo del
+superset: il tempo di recupero è il passaggio all'esercizio
+successivo, con valore base 0 secondi.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{diagrams/Mockups/PT-09/screens/pt09-04-form-superset.png}
+  \caption{Mockup del form di un esercizio di un superset (PT-09, passo 8, Nota 5)}
+  \label{fig:mockupPT09Superset}
+\end{figure}
+
+La figura \ref{fig:mockupPT09Salvataggio} mostra la settimana dopo il
+salvataggio (passi 9, 10 e 11). Il sistema registra la
+personalizzazione, mostra di nuovo la settimana ed evidenzia
+l'esercizio modificato. Il sistema applica lo stesso numero di serie
+all'altro esercizio del superset (Nota 5). Una notifica conferma il
+salvataggio e l'invio dell'email all'atleta.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{diagrams/Mockups/PT-09/screens/pt09-05-salvataggio.png}
+  \caption{Mockup della settimana dopo il salvataggio (PT-09, passi 9, 10 e 11, Nota 5)}
+  \label{fig:mockupPT09Salvataggio}
+\end{figure}
+
+La figura \ref{fig:mockupPT09NonValidi} mostra il form quando i dati
+non sono validi (flusso alternativo 9a). Il PT cancella il peso e
+preme il pulsante \enquote{Salva}. Il sistema mostra il messaggio
+\enquote{Controllare i dati inseriti} e segnala il campo non valido.
+Il sistema non salva la personalizzazione.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{diagrams/Mockups/PT-09/screens/pt09-06-dati-non-validi.png}
+  \caption{Mockup del form con dati non validi (PT-09, flusso alternativo 9a)}
+  \label{fig:mockupPT09NonValidi}
+\end{figure}
+
+La figura \ref{fig:mockupPT09Trascorsa} mostra una settimana
+trascorsa (Nota 2). Il sistema mostra i valori della settimana, ma il
+PT non può aprire il form degli esercizi. Un messaggio indica che il
+PT può modificare solo la settimana corrente e le settimane
+successive.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{diagrams/Mockups/PT-09/screens/pt09-07-settimana-trascorsa.png}
+  \caption{Mockup di una settimana trascorsa in sola lettura (PT-09, Nota 2)}
+  \label{fig:mockupPT09Trascorsa}
+\end{figure}
+
+La figura \ref{fig:mockupPT09Terminata} mostra il dettaglio di una
+scheda terminata (flusso alternativo 4a). Tutte le settimane sono
+trascorse. Il sistema mostra il messaggio \enquote{Scheda terminata:
+non ci sono settimane modificabili}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{diagrams/Mockups/PT-09/screens/pt09-08-scheda-terminata.png}
+  \caption{Mockup del dettaglio di una scheda terminata (PT-09, flusso alternativo 4a)}
+  \label{fig:mockupPT09Terminata}
 \end{figure}
 
 \newpage
