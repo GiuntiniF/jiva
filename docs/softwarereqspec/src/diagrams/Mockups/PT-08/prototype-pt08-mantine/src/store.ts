@@ -33,6 +33,6 @@ export const resumeDraft = (a: Athlete, s: Assignment) =>
 // Lo scarto di una bozza è il flusso 2b di PT-05: nel prototipo PT-05 funziona davvero.
 export const discardDraft = (a: Athlete, s: Assignment) =>
   out("Scarta la bozza", `"${s.plan}" di ${fullName(a)}: il flusso continua dal flusso alternativo 2b del caso d'uso PT-05.`);
-// 5c: il flusso continua dal passo 3 di PT-17 (la richiesta di conferma).
+// 5c: il flusso continua dal passo 3 di PT-16 (la richiesta di conferma).
 export const terminate = (a: Athlete) =>
-  out("Termina Rapporto", `Con ${fullName(a)} il flusso continua dal passo 3 del caso d'uso PT-17: il sistema chiede conferma.`);
+  out("Termina Rapporto", `Con ${fullName(a)} il flusso continua dal passo 3 del caso d'uso PT-16: il sistema chiede conferma.`);

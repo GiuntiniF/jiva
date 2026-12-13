@@ -109,4 +109,4 @@ export const resumeDraft = (a: Athlete, s: Assignment) =>
 export const discardDraft = (a: Athlete, s: Assignment) =>
   out("Scarta la bozza", `"${s.plan}" di ${fullName(a)}: il flusso continua dal flusso alternativo 2b del caso d'uso PT-05.`);
 export const terminate = (a: Athlete) =>
-  out("Termina Rapporto", `Con ${fullName(a)} il flusso continua dal passo 3 del caso d'uso PT-17: il sistema chiede conferma.`);
+  out("Termina Rapporto", `Con ${fullName(a)} il flusso continua dal passo 3 del caso d'uso PT-16: il sistema chiede conferma.`);

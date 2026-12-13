@@ -27,7 +27,7 @@ export function AthleteDetail({ hooks, onNew }: { hooks: FlowHooks; onNew: () =>
             <Menu.Dropdown>
               {/* PT-08, flusso 5c. */}
               <Menu.Item color="red" leftSection={<IconUserMinus size={16} />}
-                onClick={() => notifyOutOfScope("Termina Rapporto", `Con ${ATHLETE.name} il flusso continua dal passo 3 del caso d'uso PT-17: il sistema chiede conferma.`)}>Termina Rapporto</Menu.Item>
+                onClick={() => notifyOutOfScope("Termina Rapporto", `Con ${ATHLETE.name} il flusso continua dal passo 3 del caso d'uso PT-16: il sistema chiede conferma.`)}>Termina Rapporto</Menu.Item>
             </Menu.Dropdown>
           </Menu>
         </Group>

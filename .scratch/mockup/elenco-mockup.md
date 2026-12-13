@@ -18,7 +18,7 @@ Stile per i nuovi mockup: prototipo Mantine nello stile di PT-05 (variante A, de
 | M-01 | Login | U-01 | presente | `Mockups/U-01/screens/u01-01…02` |
 | M-02 | Recupero password | U-02 | presente | `Mockups/U-02/screens/u02-01…07` |
 | M-03 | Elenco atleti | PT-08 | presente | `Mockups/PT-08/screens/pt08-01…02` |
-| M-04 | Dettaglio atleta | PT-08, PT-17 | presente (PT-17 parziale) | `Mockups/PT-05/screens/pt05-01-dettaglio-atleta.png` |
+| M-04 | Dettaglio atleta | PT-08, PT-16 | presente (PT-16 parziale) | `Mockups/PT-05/screens/pt05-01-dettaglio-atleta.png` |
 | M-05 | Wizard, passo 1: scelta della scheda | PT-05 | presente | `Mockups/PT-05/screens/pt05-02-scelta-scheda.png` |
 | M-06 | Wizard, passo 2: date | PT-05 | presente | `Mockups/PT-05/screens/pt05-03-date-sovrapposizione.png` |
 | M-07 | Wizard, passo 3: carichi | PT-05 | presente | `Mockups/PT-05/screens/pt05-04-form-carichi.png`, `pt05-05-carichi-mancanti.png` |
@@ -55,11 +55,11 @@ Stile per i nuovi mockup: prototipo Mantine nello stile di PT-05 (variante A, de
 
 - [x] **M-03: Elenco atleti (`PT-08`)**
   - Presente: `Mockups/PT-08/screens/pt08-01-elenco-atleti.png` e `pt08-02-nessun-atleta.png` (SRS, figure `fig:mockupPT08Elenco` e `fig:mockupPT08Vuoto`), dal prototipo `Mockups/PT-08/prototype-pt08-mantine/`. È una tabella con cognome, nome ed email in ordine per cognome. Ha anche lo stato vuoto "Nessun atleta registrato".
-  - Da decidere: la lista originale chiede barra di ricerca, ordinamento per email e per stato del rapporto e pulsante "+ Registra Nuovo Atleta" (`PT-02`). La SRS non li prevede. PT-08 ordina solo per cognome. Per PT-17 un atleta con rapporto terminato non è più nell'elenco, quindi una colonna "stato del rapporto" non serve. Il pulsante per PT-02 va aggiunto solo se si fa anche il mockup di PT-02.
-- [x] **M-04: Dettaglio atleta (`PT-08`, `PT-17`)**
+  - Da decidere: la lista originale chiede barra di ricerca, ordinamento per email e per stato del rapporto e pulsante "+ Registra Nuovo Atleta" (`PT-02`). La SRS non li prevede. PT-08 ordina solo per cognome. Per PT-16 un atleta con rapporto terminato non è più nell'elenco, quindi una colonna "stato del rapporto" non serve. Il pulsante per PT-02 va aggiunto solo se si fa anche il mockup di PT-02.
+- [x] **M-04: Dettaglio atleta (`PT-08`, `PT-16`)**
   - Presente: `Mockups/PT-05/screens/pt05-01-dettaglio-atleta.png` (SRS, figura `fig:mockupPT05Dettaglio`). Nella SRS ci sono anche le tre tab del prototipo PT-08: `Mockups/PT-08/screens/pt08-03…05` (passo 4).
   - Contenuto: dati anagrafici e fisici, schede assegnate con bozze ("Riprendi" / "Scarta la bozza"), "Assegna nuova Scheda", "Termina Rapporto".
-  - Parziale per PT-17: il pulsante "Termina Rapporto" c'è, ma la finestra di conferma (passo 3, con l'avviso che l'operazione non è reversibile, e i pulsanti "Conferma" / "Annulla") non ha un mockup.
+  - Parziale per PT-16: il pulsante "Termina Rapporto" c'è, ma la finestra di conferma (passo 3, con l'avviso che l'operazione non è reversibile, e i pulsanti "Conferma" / "Annulla") non ha un mockup.
 
 ### Wizard di assegnazione della scheda (`PT-05`)
 
@@ -117,7 +117,7 @@ Esistono anche versioni più vecchie di PT-05, non usate nella SRS: i mockup Pla
   - Si parte dalla pagina degli appuntamenti dell'atleta (A-05) con il pulsante "Richiedi Appuntamento".
   - Form: palestra (solo quelle a cui l'atleta è iscritto, preselezionata se è una sola), data, ora, motivazione, pulsante "Invia Richiesta".
   - Errore "C'è già una richiesta di appuntamento in attesa di risposta." (flusso 6a).
-  - Senza PT (rapporto terminato con PT-17) il pulsante non c'è.
+  - Senza PT (rapporto terminato con PT-16) il pulsante non c'è.
 
 ---
 
@@ -126,6 +126,6 @@ Esistono anche versioni più vecchie di PT-05, non usate nella SRS: i mockup Pla
 La lista non copre questi casi d'uso della SRS. Sono elencati per decidere se servono:
 
 - PT-01 Registrazione PT, PT-02 Registrazione nuovo atleta (nella lista c'è solo il pulsante in M-03);
-- PT-03 Creazione nuova scheda, PT-10 Modifica scheda, PT-11 Cancellazione scheda, PT-16 Duplicazione scheda;
+- PT-03 Creazione nuova scheda, PT-10 Modifica scheda, PT-11 Cancellazione scheda;
 - PT-12 Registrazione palestra, PT-13 Associazione a una palestra, PT-14 Visualizzazione palestre, PT-15 Cessazione rapporto con una palestra;
 - A-05 Visualizzazione appuntamenti (è la pagina di partenza di M-14), A-06 Visualizzazione palestre.

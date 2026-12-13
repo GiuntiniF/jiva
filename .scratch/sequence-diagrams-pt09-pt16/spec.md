@@ -2,6 +2,10 @@
 
 Status: ready-for-human
 
+> **Nota (2026-12-13):** PT-16 (Duplicazione Scheda) è stato rimosso dalla SRS
+> e da Gaphor (vedi `.scratch/rimozione-pt16/spec.md`). Le sezioni D6 e D7
+> sono solo storico. Oggi PT-16 è la Cessazione Rapporto con un Atleta (ex PT-17).
+
 Specifica testuale dei sequence diagram di PT-09 e PT-16 da disegnare in
 Gaphor. Seguono le **convenzioni comuni** di
 `.scratch/sequence-diagrams/spec.md` (lifeline, `ptId`, ritorni, `«create»`,

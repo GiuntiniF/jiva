@@ -109,13 +109,6 @@ coppie PT-07/A-05 e PT-14/A-06 hanno rispettivamente lo stesso scopo,
 ma mostrano a ciascun attore solo gli appuntamenti o le palestre che
 lo riguardano.
 
-Il caso d'uso PT-16 (Duplicazione Scheda) è un'estensione da valutare
-in una fase successiva del progetto. Per questo motivo il diagramma non
-mostra PT-16. Il documento contiene il template di PT-16, e la Business
-Logic contiene il metodo \texttt{duplicatePlan} di
-\texttt{TrainingPlanService}. Il Domain Model e i diagrammi di sequenza
-non rappresentano ancora la copia della scheda.
-
 Le sezioni seguenti descrivono ciascun caso d'uso con un template. Il
 codice del caso d'uso indica l'attore primario: U per i casi d'uso
 comuni, PT per il Personal Trainer, A per l'Atleta.
@@ -173,11 +166,8 @@ comuni, PT per il Personal Trainer, A per l'Atleta.
 \subsubsection{PT-15: Cessazione Rapporto con una Palestra}
 \subfile{../diagrams/useCaseTemplates/pt/src/PT-15-cessazioneRapportoPalestra}
 
-\subsubsection{PT-16: Duplicazione Scheda}
-\subfile{../diagrams/useCaseTemplates/pt/src/PT-16-duplicazioneScheda}
-
-\subsubsection{PT-17: Cessazione Rapporto con un Atleta}
-\subfile{../diagrams/useCaseTemplates/pt/src/PT-17-cessazioneRapportoAtleta}
+\subsubsection{PT-16: Cessazione Rapporto con un Atleta}
+\subfile{../diagrams/useCaseTemplates/pt/src/PT-16-cessazioneRapportoAtleta}
 
 \subsection{Template dei casi d'uso dell'Atleta}
 \subsubsection{A-01: Completamento Profilo}
@@ -440,9 +430,8 @@ numero di settimane.
 
 La figura \ref{fig:mockupPT04SolaLettura} mostra una scheda con
 almeno un'assegnazione (flusso alternativo 1a). Il sistema mostra la
-scheda in sola lettura, con un messaggio e il pulsante
-\enquote{Duplica Scheda}. La pagina non contiene i pulsanti di
-modifica.
+scheda in sola lettura, con un messaggio che dice che la scheda non è
+modificabile. La pagina non contiene i pulsanti di modifica.
 
 \begin{figure}[H]
   \centering
@@ -981,7 +970,7 @@ gestisce l'accesso al sistema, il recupero della password e la
 registrazione del PT e dell'atleta. Il service gestisce anche il
 profilo e i dati anagrafici dell'atleta. Il metodo
 \texttt{terminatePTAssignment} termina il rapporto tra il PT e
-l'atleta (PT-17). Il metodo imposta la data di fine del
+l'atleta (PT-16). Il metodo imposta la data di fine del
 \texttt{PTAssignment} attivo alla data odierna. Il recupero della password
 usa un \texttt{PasswordResetToken}. Il service usa \texttt{UserDAO},
 \texttt{PTAssignmentDAO} e \texttt{PasswordResetTokenDAO}.
@@ -1228,8 +1217,7 @@ un metodo:
 \begin{itemize}
   \item i form vuoti;
   \item le pagine che mostrano solo dati già restituiti dalla richiesta
-    precedente. Per esempio, i form precompilati di PT-10, PT-16 e
-    A-04;
+    precedente. Per esempio, i form precompilati di PT-10 e A-04;
   \item le richieste di conferma, come \enquote{Conferma Eliminazione}
     o \enquote{Annulla}.
 \end{itemize}
@@ -1241,7 +1229,7 @@ l'esito all'attore. Fanno eccezione le azioni dopo cui il flusso
 continua sull'entità appena creata. Questi metodi restituiscono
 l'entità:
 \begin{itemize}
-  \item \texttt{addPlan} e \texttt{duplicatePlan} restituiscono il
+  \item \texttt{addPlan} restituisce il
     \texttt{TrainingPlan}. Il PT continua con la configurazione della
     scheda (PT-04);
   \item \texttt{assignPlan} restituisce il \texttt{PlanAssignment}. Il
@@ -1299,7 +1287,7 @@ contenitore \texttt{AthleteDetail}. Il controller gestisce l'accesso al
 sistema e il recupero della password (U-01, U-02). Gestisce anche la
 registrazione del PT e dell'atleta (PT-01, PT-02), la visualizzazione
 degli atleti (PT-08) e la cessazione del rapporto con un atleta
-(PT-17). Per l'atleta, il controller gestisce il profilo e i dati
+(PT-16). Per l'atleta, il controller gestisce il profilo e i dati
 anagrafici (A-01, A-04). Il controller usa \texttt{UserService} per
 quasi tutti i metodi. Usa \texttt{GymService} per le palestre del form
 di registrazione dell'atleta.
@@ -1362,8 +1350,8 @@ Il sottopackage contiene due controller e la classe contenitore
 \texttt{PlanConfiguration}.
 
 La classe \texttt{TrainingPlanController} gestisce le schede e la loro
-struttura. Il controller crea, modifica, cancella e duplica le schede
-(PT-03, PT-10, PT-11, PT-16). Il controller configura anche le sessioni
+struttura. Il controller crea, modifica e cancella le schede
+(PT-03, PT-10, PT-11). Il controller configura anche le sessioni
 di allenamento della scheda (PT-04). Il controller usa
 \texttt{TrainingPlanService}. Usa anche \texttt{ExerciseService} per
 il catalogo degli esercizi. Il metodo \texttt{addPlan} usa

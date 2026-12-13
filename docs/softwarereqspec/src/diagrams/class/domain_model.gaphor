@@ -1942,12 +1942,12 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 </presentation>
 <supplierDependency>
 <reflist>
-<ref refid="23ea3e9a-da91-11f1-a87d-a0b339ffe565"/>
 <ref refid="9707335a-da97-11f1-a87d-a0b339ffe565"/>
 <ref refid="04707776-da98-11f1-a87d-a0b339ffe565"/>
 <ref refid="c8aa3578-e82b-11f1-80bb-a0b339ffe565"/>
 <ref refid="b9c40ce4-e82d-11f1-80bb-a0b339ffe565"/>
 <ref refid="a83b2834-e8ed-11f1-b496-a0b339ffe565"/>
+<ref refid="33272eb4-f70f-11f1-88a6-a0b339ffe565"/>
 </reflist>
 </supplierDependency>
 </UML:Class>
@@ -6090,6 +6090,18 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <ref refid="cc4a2dcc-b366-11f1-ba41-a0b339ffe565"/>
 <ref refid="f647a56e-b366-11f1-ba41-a0b339ffe565"/>
 <ref refid="00b510c6-d7ad-11f1-a26e-a0b339ffe565"/>
+<ref refid="9d61cd56-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d63f64e-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d66ce00-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d67cb20-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d6eb976-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d6f205a-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d6f8478-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d74a7d2-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d751546-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d7bf03c-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="9d7f191a-a869-11f1-9a14-a0b339ffe565"/>
+<ref refid="5cf4b530-ade6-11f1-90ad-a0b339ffe565"/>
 <ref refid="9d698488-a869-11f1-9a14-a0b339ffe565"/>
 <ref refid="9d6cbf4a-a869-11f1-9a14-a0b339ffe565"/>
 <ref refid="9d6fe990-a869-11f1-9a14-a0b339ffe565"/>
@@ -6104,18 +6116,6 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <ref refid="28b4773a-bc1c-11f1-81f4-a0b339ffe565"/>
 <ref refid="61ac10ca-bc1c-11f1-81f4-a0b339ffe565"/>
 <ref refid="756f63c8-bc1c-11f1-81f4-a0b339ffe565"/>
-<ref refid="9d61cd56-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d63f64e-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d66ce00-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d67cb20-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d6eb976-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d6f205a-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d6f8478-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d74a7d2-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d751546-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d7bf03c-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="9d7f191a-a869-11f1-9a14-a0b339ffe565"/>
-<ref refid="5cf4b530-ade6-11f1-90ad-a0b339ffe565"/>
 <ref refid="c2408570-bc1b-11f1-81f4-a0b339ffe565"/>
 <ref refid="9d7a6816-a869-11f1-9a14-a0b339ffe565"/>
 <ref refid="1fa1f8aa-d7ad-11f1-a26e-a0b339ffe565"/>
@@ -7525,7 +7525,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <val>(1.0, 0.0, 0.0, 1.0, -101.36672637122939, 295.84369436656283)</val>
 </matrix>
 <points>
-<val>[(-42.50751317972234, -26.951648438276948), (215.8667263712294, -26.951648438276948)]</val>
+<val>[(-42.50751317972234, -26.951648438276948), (215.8667263712294, -26.951648438277005)]</val>
 </points>
 <head-connection>
 <ref refid="34d6912c-a913-11f1-8ab6-a0b339ffe565"/>
@@ -10104,7 +10104,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <val>(1.0, 0.0, 0.0, 1.0, 730.6866970018881, 223.97855955640267)</val>
 </matrix>
 <points>
-<val>[(-11.922616688150129, 6.074346358053475), (-67.26835293926416, 0.0), (-67.26835293926416, 69.12897938070489), (-118.8343957858026, 69.12897938070489)]</val>
+<val>[(-11.922616688150129, 0.0), (-67.26835293926416, 0.0), (-67.26835293926416, 69.12897938070489), (-118.8343957858026, 69.12897938070489)]</val>
 </points>
 <head-connection>
 <ref refid="a67fee56-b2b2-11f1-a613-a0b339ffe565"/>
@@ -10408,7 +10408,7 @@ interaction:not([name="alt"]):not([name="loop"]):not([name="opt"]) {
 <val>(1.0, 0.0, 0.0, 1.0, 939.5432229763328, 219.89313910128396)</val>
 </matrix>
 <points>
-<val>[(-0.7791426625948361, 10.159766813172126), (52.98030121958067, 4.085420455118651), (52.98030121958067, 73.21439983582354), (189.53735732837026, 73.21439983582354)]</val>
+<val>[(-0.7791426625948361, 4.085420455118708), (52.98030121958067, 4.085420455118651), (52.98030121958067, 73.21439983582354), (189.53735732837026, 73.21439983582354)]</val>
 </points>
 <head-connection>
 <ref refid="a67fee56-b2b2-11f1-a613-a0b339ffe565"/>
@@ -12829,7 +12829,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <val>(1.0, 0.0, 0.0, 1.0, 113.49865797703467, 352.7011312941188)</val>
 </matrix>
 <points>
-<val>[(-0.5409175491620886, -3.4836556605697524), (-264.21722608388467, 4.016344339430191)]</val>
+<val>[(-0.5409175491620886, 4.016344339430191), (-264.21722608388467, 4.016344339430191)]</val>
 </points>
 <head-connection>
 <ref refid="b58de98a-a86b-11f1-9a14-a0b339ffe565"/>
@@ -13970,7 +13970,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 </UML:UseCaseItem>
 <UML:UseCase id="6fdfcc6c-b50b-11f1-9d21-a0b339ffe565">
 <name>
-<val>PT-17: Cessazione Rapporto con un Atleta</val>
+<val>PT-16: Cessazione Rapporto con un Atleta</val>
 </name>
 <owningPackage>
 <ref refid="bd6b9260-b509-11f1-8287-a0b339ffe565"/>
@@ -16438,14 +16438,14 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <ref refid="e1492bfe-da91-11f1-a87d-a0b339ffe565"/>
 <ref refid="e54e8f78-da91-11f1-a87d-a0b339ffe565"/>
 <ref refid="a0a86490-da99-11f1-a87d-a0b339ffe565"/>
-<ref refid="c8d06930-b6c8-11f1-86a5-a0b339ffe565"/>
-<ref refid="65eb1206-b6c9-11f1-86a5-a0b339ffe565"/>
 <ref refid="cc968662-b6cd-11f1-9c43-a0b339ffe565"/>
-<ref refid="4fee91f6-b6cb-11f1-9c43-a0b339ffe565"/>
 <ref refid="a2919c4e-b6cd-11f1-9c43-a0b339ffe565"/>
 <ref refid="aaea5552-b6cd-11f1-9c43-a0b339ffe565"/>
 <ref refid="6d9558de-d877-11f1-a8a8-a0b339ffe565"/>
 <ref refid="94614e5a-d877-11f1-a8a8-a0b339ffe565"/>
+<ref refid="c8d06930-b6c8-11f1-86a5-a0b339ffe565"/>
+<ref refid="65eb1206-b6c9-11f1-86a5-a0b339ffe565"/>
+<ref refid="4fee91f6-b6cb-11f1-9c43-a0b339ffe565"/>
 <ref refid="7bdcbe02-b6ce-11f1-9c43-a0b339ffe565"/>
 <ref refid="6a84cab8-b76a-11f1-85be-a0b339ffe565"/>
 <ref refid="79ed2464-b76a-11f1-85be-a0b339ffe565"/>
@@ -16503,7 +16503,6 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <ref refid="defa3b6e-b8e4-11f1-a1cc-a0b339ffe565"/>
 <ref refid="804c873e-b8e4-11f1-a1cc-a0b339ffe565"/>
 <ref refid="4a319e04-c8a3-11f1-bfae-a0b339ffe565"/>
-<ref refid="5776a6cc-c8a3-11f1-bfae-a0b339ffe565"/>
 </reflist>
 </ownedOperation>
 <owningPackage>
@@ -17213,10 +17212,10 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <val>(1.0, 0.0, 0.0, 1.0, -250.1758472345156, -436.56458570751386)</val>
 </matrix>
 <top-left>
-<val>(-299.28586506233154, -215.7257724205449)</val>
+<val>(-304.50958929392607, -215.7257724205449)</val>
 </top-left>
 <width>
-<val>2122.7027522219164</val>
+<val>2127.926476453511</val>
 </width>
 <height>
 <val>892.4381082049379</val>
@@ -17230,6 +17229,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <ref refid="e437465e-d873-11f1-a8a8-a0b339ffe565"/>
 <ref refid="ac3256ac-d875-11f1-a8a8-a0b339ffe565"/>
 <ref refid="cc968662-b6cd-11f1-9c43-a0b339ffe565"/>
+<ref refid="a20addee-b6c8-11f1-86a5-a0b339ffe565"/>
 </reflist>
 </children>
 <diagram>
@@ -17241,7 +17241,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 </UML:PackageItem>
 <UML:CommentItem id="a20addee-b6c8-11f1-86a5-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, -350.1901604571296, -311.06832871418237)</val>
+<val>(1.0, 0.0, 0.0, 1.0, -100.01431322261399, 125.49625699333149)</val>
 </matrix>
 <top-left>
 <val>(-184.4952760713121, 48.472748094868734)</val>
@@ -17255,13 +17255,16 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <diagram>
 <ref refid="01678458-b698-11f1-a653-a0b339ffe565"/>
 </diagram>
+<parent>
+<ref refid="aa761498-b6c9-11f1-86a5-a0b339ffe565"/>
+</parent>
 <subject>
 <ref refid="a20ad24a-b6c8-11f1-86a5-a0b339ffe565"/>
 </subject>
 </UML:CommentItem>
 <UML:Comment id="a20ad24a-b6c8-11f1-86a5-a0b339ffe565">
 <body>
-<val>Le operazioni che modificano la struttura della scheda (addMonthlyBlock, editMonthlyBlock, deleteMonthlyBlock, addTrainingSession, deleteTrainingSession, addActivityToSession, editActivityOfSession, removeActivityFromSession) e deletePlan sono permesse solo se isStructureEditable(planId) è vero, cioè se la scheda non ha nessun PlanAssignment, in qualunque stato. editPlan e duplicatePlan sono sempre permesse. Il controllo passa da PlanAssignmentDAO perché nel Domain Model non si naviga da TrainingPlan a PlanAssignment.</val>
+<val>Le operazioni che modificano la struttura della scheda (addMonthlyBlock, editMonthlyBlock, deleteMonthlyBlock, addTrainingSession, deleteTrainingSession, addActivityToSession, editActivityOfSession, removeActivityFromSession) e deletePlan sono permesse solo se isStructureEditable(planId) è vero, cioè se la scheda non ha nessun PlanAssignment, in qualunque stato. editPlan è sempre permessa. Il controllo passa da PlanAssignmentDAO perché nel Domain Model non si naviga da TrainingPlan a PlanAssignment.</val>
 </body>
 <presentation>
 <reflist>
@@ -22023,44 +22026,6 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <val>UUID</val>
 </typeValue>
 </UML:Parameter>
-<UML:Operation id="5776a6cc-c8a3-11f1-bfae-a0b339ffe565">
-<class_>
-<ref refid="165ad70c-b698-11f1-a653-a0b339ffe565"/>
-</class_>
-<name>
-<val>duplicatePlan</val>
-</name>
-<ownedParameter>
-<reflist>
-<ref refid="577dd26c-c8a3-11f1-bfae-a0b339ffe565"/>
-<ref refid="57837c4e-c8a3-11f1-bfae-a0b339ffe565"/>
-<ref refid="082d623e-d606-11f1-b54d-a0b339ffe565"/>
-<ref refid="9864b366-da89-11f1-a87d-a0b339ffe565"/>
-</reflist>
-</ownedParameter>
-</UML:Operation>
-<UML:Parameter id="577dd26c-c8a3-11f1-bfae-a0b339ffe565">
-<direction>
-<val>return</val>
-</direction>
-<ownerFormalParam>
-<ref refid="5776a6cc-c8a3-11f1-bfae-a0b339ffe565"/>
-</ownerFormalParam>
-<typeValue>
-<val>TrainingPlan</val>
-</typeValue>
-</UML:Parameter>
-<UML:Parameter id="57837c4e-c8a3-11f1-bfae-a0b339ffe565">
-<name>
-<val>planId</val>
-</name>
-<ownerFormalParam>
-<ref refid="5776a6cc-c8a3-11f1-bfae-a0b339ffe565"/>
-</ownerFormalParam>
-<typeValue>
-<val>UUID</val>
-</typeValue>
-</UML:Parameter>
 <UML:Dependency id="6608631a-c8a3-11f1-bfae-a0b339ffe565">
 <client>
 <reflist>
@@ -22698,17 +22663,6 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <val>UUID</val>
 </typeValue>
 </UML:Parameter>
-<UML:Parameter id="082d623e-d606-11f1-b54d-a0b339ffe565">
-<name>
-<val>ptId</val>
-</name>
-<ownerFormalParam>
-<ref refid="5776a6cc-c8a3-11f1-bfae-a0b339ffe565"/>
-</ownerFormalParam>
-<typeValue>
-<val>UUID</val>
-</typeValue>
-</UML:Parameter>
 <UML:Package id="bba5aed4-d60b-11f1-b54d-a0b339ffe565">
 <clientDependency>
 <reflist>
@@ -22746,7 +22700,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <ref refid="88be56b4-d7a1-11f1-a26e-a0b339ffe565"/>
 <ref refid="2fb11bd2-da8b-11f1-a87d-a0b339ffe565"/>
 <ref refid="b6cd642a-da8d-11f1-a87d-a0b339ffe565"/>
-<ref refid="23ea3e9a-da91-11f1-a87d-a0b339ffe565"/>
+<ref refid="33272eb4-f70f-11f1-88a6-a0b339ffe565"/>
 </reflist>
 </packagedElement>
 <presentation>
@@ -22807,7 +22761,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <ref refid="91d0da9c-d7a1-11f1-a26e-a0b339ffe565"/>
 <ref refid="2fb11bd2-da8b-11f1-a87d-a0b339ffe565"/>
 <ref refid="b6cd642a-da8d-11f1-a87d-a0b339ffe565"/>
-<ref refid="23ea3e9a-da91-11f1-a87d-a0b339ffe565"/>
+<ref refid="33272eb4-f70f-11f1-88a6-a0b339ffe565"/>
 </reflist>
 </clientDependency>
 <name>
@@ -23744,7 +23698,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <val>(1.0, 0.0, 0.0, 1.0, 387.51374009454827, 297.9007370549439)</val>
 </matrix>
 <points>
-<val>[(-343.02959980610666, -68.03187287148808), (4.736214129084544, -67.53187287148808)]</val>
+<val>[(-343.02959980610666, -68.03187287148808), (4.736214129084544, -67.53187287148805)]</val>
 </points>
 <head-connection>
 <ref refid="47524e06-d7a1-11f1-a26e-a0b339ffe565"/>
@@ -23796,7 +23750,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <val>(1.0, 0.0, 0.0, 1.0, 574.4081614454246, 213.03474914268557)</val>
 </matrix>
 <points>
-<val>[(-353.4850592830308, -28.611160289835084), (-5.71924534783966, -27.529113625456873)]</val>
+<val>[(-353.4850592830308, -28.611160289835084), (-5.71924534783966, -27.511047618148197)]</val>
 </points>
 <head-connection>
 <ref refid="53e0bc66-d7a1-11f1-a26e-a0b339ffe565"/>
@@ -23839,13 +23793,13 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <ref refid="d3318532-d60b-11f1-b54d-a0b339ffe565"/>
 </parent>
 <subject>
-<ref refid="23ea3e9a-da91-11f1-a87d-a0b339ffe565"/>
+<ref refid="33272eb4-f70f-11f1-88a6-a0b339ffe565"/>
 </subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 133.0360766551605, 241.10423761121433)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 137.58758925591553, 255.1535601127635)</val>
 </matrix>
 <points>
-<val>[(-344.4581558491408, 8.977905020949606), (-10.692341913949576, 1.310978058017298)]</val>
+<val>[(-349.0096684498958, -5.071417480599564), (-15.243854514704594, -5.071417480599564)]</val>
 </points>
 <head-connection>
 <ref refid="5d152ac4-d7a1-11f1-a26e-a0b339ffe565"/>
@@ -25172,7 +25126,7 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 </UML:Dependency>
 <UML:Comment id="892f1cac-d86c-11f1-a8a8-a0b339ffe565">
 <body>
-<val>Ogni metodo controlla che la scheda appartenga al PT ptId. Il nome di una scheda è unico tra le schede dello stesso PT (PT-03 5a, PT-10 7a, PT-16 6a).</val>
+<val>Ogni metodo controlla che la scheda appartenga al PT ptId. Il nome di una scheda è unico tra le schede dello stesso PT (PT-03 5a, PT-10 7a).</val>
 </body>
 <presentation>
 <reflist>
@@ -27005,17 +26959,6 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 <val>AssignedActivityVisitor</val>
 </typeValue>
 </UML:Parameter>
-<UML:Parameter id="9864b366-da89-11f1-a87d-a0b339ffe565">
-<name>
-<val>name</val>
-</name>
-<ownerFormalParam>
-<ref refid="5776a6cc-c8a3-11f1-bfae-a0b339ffe565"/>
-</ownerFormalParam>
-<typeValue>
-<val>string</val>
-</typeValue>
-</UML:Parameter>
 <UML:PackageItem id="0f1d2290-da8a-11f1-a87d-a0b339ffe565">
 <matrix>
 <val>(1.0, 0.0, 0.0, 1.0, 1312.3897649302853, 49.08716325215772)</val>
@@ -27446,7 +27389,7 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 </UML:ClassItem>
 <UML:ClassItem id="2272d258-da8b-11f1-a87d-a0b339ffe565">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 92.92310216239379, 288.21769221374643)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 92.92310216239379, 301.56322322705734)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -27490,7 +27433,7 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 <val>(1.0, 0.0, 0.0, 1.0, 392.9730804061277, 422.00675380549774)</val>
 </matrix>
 <points>
-<val>[(-320.48894011768607, 0.5), (-0.723126182494866, 0.5)]</val>
+<val>[(-320.48894011768607, 13.845531013310847), (-0.723126182494866, 12.702499021713663)]</val>
 </points>
 <head-connection>
 <ref refid="2272d258-da8b-11f1-a87d-a0b339ffe565"/>
@@ -28503,7 +28446,7 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 <val>(1.0, 0.0, 0.0, 1.0, 1109.4522618209362, 402.0709882824792)</val>
 </matrix>
 <points>
-<val>[(265.34723269307506, 85.81180099788082), (153.74893129260016, 85.81180099788082), (153.74893129260022, 1.0), (1.7976924026966117, 1.5000000000000284)]</val>
+<val>[(265.34723269307506, 85.81180099788082), (153.74893129260016, 85.81180099788082), (153.74893129260016, 1.5000000000000568), (1.7976924026966117, 1.5000000000000284)]</val>
 </points>
 <head-connection>
 <ref refid="a0cfd2a2-da8d-11f1-a87d-a0b339ffe565"/>
@@ -28820,26 +28763,6 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 <val>UUID</val>
 </typeValue>
 </UML:Parameter>
-<UML:Dependency id="23ea3e9a-da91-11f1-a87d-a0b339ffe565">
-<client>
-<reflist>
-<ref refid="ce92bbc2-d60b-11f1-b54d-a0b339ffe565"/>
-</reflist>
-</client>
-<owningPackage>
-<ref refid="bba5aed4-d60b-11f1-b54d-a0b339ffe565"/>
-</owningPackage>
-<presentation>
-<reflist>
-<ref refid="9cbcb96c-d7a1-11f1-a26e-a0b339ffe565"/>
-</reflist>
-</presentation>
-<supplier>
-<reflist>
-<ref refid="5e2a623e-38ec-11f1-904b-a0b339ffe565"/>
-</reflist>
-</supplier>
-</UML:Dependency>
 <UML:LiteralInteger id="7e69abf8-da91-11f1-a87d-a0b339ffe565">
 <name>
 <val>1</val>
@@ -29065,10 +28988,10 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 <val>(0.0, 19.0)</val>
 </top-left>
 <width>
-<val>114.0</val>
+<val>100.0</val>
 </width>
 <height>
-<val>66.0</val>
+<val>50.0</val>
 </height>
 <diagram>
 <ref refid="be85e95a-da8b-11f1-a87d-a0b339ffe565"/>
@@ -29129,7 +29052,7 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 <val>(1.0, 0.0, 0.0, 1.0, 407.2904377353721, 409.574849761421)</val>
 </matrix>
 <points>
-<val>[(-254.05743515475996, 149.06175290733324), (16.874138165583418, 140.40175290733328), (16.374138165583418, 16.808123489607738)]</val>
+<val>[(-268.05743515475996, 140.90175290733328), (16.374138165583418, 140.90175290733328), (16.374138165583418, 16.808123489607738)]</val>
 </points>
 <head-connection>
 <ref refid="062907c2-da93-11f1-a87d-a0b339ffe565"/>
@@ -30589,10 +30512,10 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 <val>(0.0, 0.0)</val>
 </top-left>
 <width>
-<val>114.0</val>
+<val>100.0</val>
 </width>
 <height>
-<val>66.0</val>
+<val>50.0</val>
 </height>
 <diagram>
 <ref refid="b4b49586-da93-11f1-a87d-a0b339ffe565"/>
@@ -30676,7 +30599,7 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 <val>(1.0, 0.0, 0.0, 1.0, 68.73645245478157, 278.2207638615973)</val>
 </matrix>
 <points>
-<val>[(-193.5525161454803, 117.87915184076039), (-90.04985200151197, 109.26463252794258), (-90.04985200151197, 8.693197748622026), (-16.071563019273206, 8.693197748622083)]</val>
+<val>[(-207.5525161454803, 109.73017746189547), (-90.04985200151197, 109.7301774618955), (-90.04985200151197, 8.693197748622026), (-16.071563019273206, 8.693197748622083)]</val>
 </points>
 <head-connection>
 <ref refid="7caff050-da97-11f1-a87d-a0b339ffe565"/>
@@ -51877,13 +51800,6 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="7331eda8-e59b-11f1-828b-a0b339ffe565"/>
 <ref refid="ef89e118-f3f5-11f1-9958-a0b339ffe565"/>
 <ref refid="f2aa9ec8-f3f5-11f1-9958-a0b339ffe565"/>
-<ref refid="8b88f692-e598-11f1-828b-a0b339ffe565"/>
-<ref refid="ad25802c-e598-11f1-828b-a0b339ffe565"/>
-<ref refid="d7a1d8b4-e598-11f1-828b-a0b339ffe565"/>
-<ref refid="b7bbac0a-e598-11f1-828b-a0b339ffe565"/>
-<ref refid="9f127a12-e598-11f1-828b-a0b339ffe565"/>
-<ref refid="64eb2724-f3f5-11f1-9958-a0b339ffe565"/>
-<ref refid="01060d06-f3f4-11f1-9958-a0b339ffe565"/>
 <ref refid="d87f2414-e596-11f1-828b-a0b339ffe565"/>
 <ref refid="f249e9c4-e596-11f1-828b-a0b339ffe565"/>
 <ref refid="1036eb44-e597-11f1-828b-a0b339ffe565"/>
@@ -51895,11 +51811,18 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="9f7fff20-e597-11f1-828b-a0b339ffe565"/>
 <ref refid="c19cb21a-e597-11f1-828b-a0b339ffe565"/>
 <ref refid="da4740a0-e597-11f1-828b-a0b339ffe565"/>
+<ref refid="8b88f692-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="9f127a12-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="ad25802c-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="b7bbac0a-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="d7a1d8b4-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="64eb2724-f3f5-11f1-9958-a0b339ffe565"/>
 <ref refid="fa0b7604-e597-11f1-828b-a0b339ffe565"/>
 <ref refid="064a9e7c-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="0ee2fc0a-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="55a01146-e598-11f1-828b-a0b339ffe565"/>
 <ref refid="fa3911e4-e598-11f1-828b-a0b339ffe565"/>
+<ref refid="01060d06-f3f4-11f1-9958-a0b339ffe565"/>
 <ref refid="02bbb914-f3f6-11f1-9958-a0b339ffe565"/>
 </reflist>
 </ownedPresentation>
@@ -56595,7 +56518,6 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="2c2a405e-e825-11f1-85cf-a0b339ffe565"/>
 <ref refid="2c2a59f4-e825-11f1-85cf-a0b339ffe565"/>
 <ref refid="2c2a7704-e825-11f1-85cf-a0b339ffe565"/>
-<ref refid="2c2a85b4-e825-11f1-85cf-a0b339ffe565"/>
 <ref refid="2c2aa27e-e825-11f1-85cf-a0b339ffe565"/>
 <ref refid="2c2ab746-e825-11f1-85cf-a0b339ffe565"/>
 <ref refid="2c2acd62-e825-11f1-85cf-a0b339ffe565"/>
@@ -56791,54 +56713,6 @@ Confirmed e la ricerca non la trova</val>
 </ownerFormalParam>
 <typeValue>
 <val>UUID</val>
-</typeValue>
-</UML:Parameter>
-<UML:Operation id="2c2a85b4-e825-11f1-85cf-a0b339ffe565">
-<class_>
-<ref refid="2c2a1886-e825-11f1-85cf-a0b339ffe565"/>
-</class_>
-<name>
-<val>duplicatePlan</val>
-</name>
-<ownedParameter>
-<reflist>
-<ref refid="2c2a8e06-e825-11f1-85cf-a0b339ffe565"/>
-<ref refid="2c2a9518-e825-11f1-85cf-a0b339ffe565"/>
-<ref refid="2c2a9c20-e825-11f1-85cf-a0b339ffe565"/>
-</reflist>
-</ownedParameter>
-</UML:Operation>
-<UML:Parameter id="2c2a8e06-e825-11f1-85cf-a0b339ffe565">
-<direction>
-<val>return</val>
-</direction>
-<ownerFormalParam>
-<ref refid="2c2a85b4-e825-11f1-85cf-a0b339ffe565"/>
-</ownerFormalParam>
-<typeValue>
-<val>TrainingPlan</val>
-</typeValue>
-</UML:Parameter>
-<UML:Parameter id="2c2a9518-e825-11f1-85cf-a0b339ffe565">
-<name>
-<val>planId</val>
-</name>
-<ownerFormalParam>
-<ref refid="2c2a85b4-e825-11f1-85cf-a0b339ffe565"/>
-</ownerFormalParam>
-<typeValue>
-<val>UUID</val>
-</typeValue>
-</UML:Parameter>
-<UML:Parameter id="2c2a9c20-e825-11f1-85cf-a0b339ffe565">
-<name>
-<val>name</val>
-</name>
-<ownerFormalParam>
-<ref refid="2c2a85b4-e825-11f1-85cf-a0b339ffe565"/>
-</ownerFormalParam>
-<typeValue>
-<val>string</val>
 </typeValue>
 </UML:Parameter>
 <UML:Operation id="2c2aa27e-e825-11f1-85cf-a0b339ffe565">
@@ -60003,7 +59877,7 @@ Confirmed e la ricerca non la trova</val>
 <val>(1.0, 0.0, 0.0, 1.0, 649.875214832721, 368.35139621242485)</val>
 </matrix>
 <points>
-<val>[(261.89840159852133, 60.094531381475065), (255.90732665388478, 91.5917573055205), (135.72747026356944, 91.5917573055205), (135.72747026356944, 15.016247756030566), (2.2394816828060016, 15.016247756030566)]</val>
+<val>[(261.89840159852133, 60.094531381475065), (261.89840159852133, 91.5917573055205), (135.72747026356944, 91.5917573055205), (135.72747026356944, 15.016247756030566), (2.2394816828060016, 15.016247756030566)]</val>
 </points>
 <head-connection>
 <ref refid="49a2cfc4-e82b-11f1-80bb-a0b339ffe565"/>
@@ -63783,11 +63657,11 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="ad127b36-f3f7-11f1-9958-a0b339ffe565"/>
 <ref refid="8b30e7a0-f3f7-11f1-9958-a0b339ffe565"/>
 <ref refid="a06baf56-f3f7-11f1-9958-a0b339ffe565"/>
-<ref refid="0a7f02ea-f3f7-11f1-9958-a0b339ffe565"/>
 <ref refid="6f834a80-f3f6-11f1-9958-a0b339ffe565"/>
 <ref refid="750c03b6-f3f6-11f1-9958-a0b339ffe565"/>
 <ref refid="925f6afc-f3f6-11f1-9958-a0b339ffe565"/>
 <ref refid="9ff1c598-f3f6-11f1-9958-a0b339ffe565"/>
+<ref refid="0a7f02ea-f3f7-11f1-9958-a0b339ffe565"/>
 <ref refid="da5a2e00-f3f6-11f1-9958-a0b339ffe565"/>
 <ref refid="e0f6a662-f3f6-11f1-9958-a0b339ffe565"/>
 <ref refid="72d5295a-f3f7-11f1-9958-a0b339ffe565"/>
@@ -64399,7 +64273,7 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="b42be8fe-f3f6-11f1-9958-a0b339ffe565"/>
 </subject>
 <lifetime-y>
-<val>635.6086490317098</val>
+<val>584.4172588446247</val>
 </lifetime-y>
 </UML:LifelineItem>
 <UML:Interaction id="c509d6ae-f3f6-11f1-9958-a0b339ffe565">
@@ -64899,5 +64773,25 @@ esegue.</val>
 <ref refid="d416b5d6-e596-11f1-828b-a0b339ffe565"/>
 </execution>
 </UML:ExecutionOccurrenceSpecification>
+<UML:Dependency id="33272eb4-f70f-11f1-88a6-a0b339ffe565">
+<client>
+<reflist>
+<ref refid="ce92bbc2-d60b-11f1-b54d-a0b339ffe565"/>
+</reflist>
+</client>
+<owningPackage>
+<ref refid="bba5aed4-d60b-11f1-b54d-a0b339ffe565"/>
+</owningPackage>
+<presentation>
+<reflist>
+<ref refid="9cbcb96c-d7a1-11f1-a26e-a0b339ffe565"/>
+</reflist>
+</presentation>
+<supplier>
+<reflist>
+<ref refid="5e2a623e-38ec-11f1-904b-a0b339ffe565"/>
+</reflist>
+</supplier>
+</UML:Dependency>
 </model>
 </gaphor>

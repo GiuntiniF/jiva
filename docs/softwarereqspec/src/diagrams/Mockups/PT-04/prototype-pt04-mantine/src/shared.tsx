@@ -7,7 +7,7 @@ import {
 import { useMediaQuery } from "@mantine/hooks";
 import { modals } from "@mantine/modals";
 import {
-  IconAlertTriangle, IconArrowsExchange, IconCalendarWeek, IconCheck, IconChevronRight, IconCopy, IconCornerDownRight, IconDots,
+  IconAlertTriangle, IconArrowsExchange, IconCalendarWeek, IconCheck, IconChevronRight, IconCornerDownRight, IconDots,
   IconInfoCircle, IconLock, IconPencil, IconPlus, IconSearch, IconStack2, IconTrash, IconX,
 } from "@tabler/icons-react";
 import {
@@ -15,7 +15,7 @@ import {
   generated, num, planSub, resizeReps, sessionExerciseIds, sessionsLabel, setsLabel, unconfigured, validate, weeksLabel,
 } from "./domain";
 import {
-  type FlowHooks, type Update, S, addBlock, askDeleteBlock, blockIndex, cancelForm, commit, notifyOutOfScope, openPlan, plan, session,
+  type FlowHooks, type Update, S, addBlock, askDeleteBlock, blockIndex, cancelForm, commit, openPlan, plan, session,
   setWeeks, useUpdate,
 } from "./store";
 
@@ -71,9 +71,7 @@ export function ReadOnlyAlert() {
   if (!p.assignedTo.length) return null;
   return (
     <Alert variant="light" color="blue" icon={<IconLock />} title="Scheda in sola lettura">
-      <Text size="sm">La scheda è assegnata ad almeno un atleta: per modificarla, duplicala.</Text>
-      <Button mt="sm" size="xs" variant="default" leftSection={<IconCopy size={14} />}
-        onClick={() => notifyOutOfScope("Duplica Scheda", "Il flusso continua dal passo 4 di PT-16. Non fa parte di questo prototipo.")}>Duplica Scheda</Button>
+      <Text size="sm">La scheda è assegnata ad almeno un atleta: non è possibile modificarla.</Text>
     </Alert>
   );
 }
