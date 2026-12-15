@@ -1297,7 +1297,7 @@ contenitore: \texttt{AthleteDetail} (PT-08) e
 \texttt{PlanConfiguration} (PT-04). Una classe contenitore referenzia
 gli oggetti di dominio e non copia i loro campi. Nei diagrammi la
 dipendenza dal controller alla classe contenitore ha il nome
-{\fontencoding{T1}\selectfont\texttt{«create»}}.
+\texttt{«create»}.
 
 \subsubsection{User}
 Il sottopackage contiene la classe \texttt{UserController} e la classe
@@ -1390,8 +1390,7 @@ l'atleta. I diagrammi di sequenza della sezione
 
 \begin{figure}[H]
   \centering
-  % Diagramma molto largo: ruotato di 90°, come quello di PT-09.
-  \includegraphics[width=0.9\textheight,angle=90]{diagrams/Controllers/TrainingPlan.pdf}
+  \includegraphics[width=\textwidth]{diagrams/Controllers/TrainingPlan.pdf}
   \caption{Diagramma delle classi dei Controllers del package TrainingPlan}
   \label{fig:trainingPlanControllers}
 \end{figure}
@@ -1414,8 +1413,7 @@ seguono le convenzioni seguenti:
     diagramma mostra il ritorno solo se un passo successivo usa il
     valore restituito. Il diagramma non mostra i ritorni dei metodi
     \texttt{void};
-    % T1 locale: in OT1 i guillemet escono come i simboli matematici ≪ ≫.
-  \item il messaggio {\fontencoding{T1}\selectfont\texttt{«create»}}
+  \item il messaggio \texttt{«create»}
     crea un oggetto. La lifeline
     dell'oggetto inizia all'altezza del messaggio;
   \item i frammenti \texttt{alt} rappresentano i casi di errore. Nel
@@ -1609,9 +1607,7 @@ nella settimana precedente (Nota 1 di PT-05). Il PT invia i carichi con il pulsa
 
 \begin{figure}[H]
   \centering
-  % Diagramma molto largo: ruotato di 90°. height prima di angle, così
-  % dopo la rotazione la larghezza è \textwidth.
-  \includegraphics[height=\textwidth,angle=90]{diagrams/Sequence_Diagrams/PT_05_Form_Carichi.pdf}
+  \includegraphics[width=\textwidth]{diagrams/Sequence_Diagrams/PT_05_Form_Carichi.pdf}
   \caption{Diagramma di sequenza del form dei carichi (PT-05)}
   \label{fig:sdPT05FormCarichi}
 \end{figure}
@@ -1668,8 +1664,7 @@ modello non rappresenta ancora l'invio delle notifiche.
 
 \begin{figure}[H]
   \centering
-  % Diagramma largo: ruotato di 90° come il form dei carichi.
-  \includegraphics[height=\textwidth,angle=90]{diagrams/Sequence_Diagrams/PT_05_Conferma.pdf}
+  \includegraphics[width=\textwidth]{diagrams/Sequence_Diagrams/PT_05_Conferma.pdf}
   \caption{Diagramma di sequenza della conferma dell'assegnazione (PT-05)}
   \label{fig:sdPT05Conferma}
 \end{figure}
@@ -1738,9 +1733,7 @@ ancora l'invio delle notifiche.
 
 \begin{figure}[H]
   \centering
-  % Diagramma molto largo: ruotato di 90°. Il lato lungo è la larghezza
-  % prima della rotazione, quindi width è riferito a \textheight.
-  \includegraphics[width=0.9\textheight,angle=90]{diagrams/Sequence_Diagrams/PT_09_Personalizzazione.pdf}
+  \includegraphics[width=\textwidth]{diagrams/Sequence_Diagrams/PT_09_Personalizzazione.pdf}
   \caption{Diagramma di sequenza della personalizzazione di un
   esercizio (PT-09)}
   \label{fig:sdPT09Personalizzazione}

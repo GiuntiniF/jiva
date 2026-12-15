@@ -18,9 +18,10 @@
 
 \tcbuselibrary{skins,breakable,listings}
 
-% T1 serve a Fira Mono per i simboli < > | _. OT1 resta l'encoding
-% di default perche' e' l'ultima opzione.
-\usepackage[T1,OT1]{fontenc}
+% T1 serve a Fira Mono per i simboli < > | _ e alle virgolette « » di
+% \enquote, che in OT1 escono come i simboli matematici ≪ ≫. T1 e'
+% l'encoding di default perche' e' l'ultima opzione.
+\usepackage[OT1,T1]{fontenc}
 
 % Fira Mono cambia \ttdefault: si salva il valore originale (Courier)
 % e lo si ripristina, cosi' \texttt nel resto del documento non cambia.
