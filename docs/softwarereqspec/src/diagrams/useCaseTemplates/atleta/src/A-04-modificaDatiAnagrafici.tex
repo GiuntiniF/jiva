@@ -9,26 +9,27 @@
   \ucid{A-04} \\ \hline
   \ucname{Modifica Dati Anagrafici} \\ \hline
   \ucactor{Atleta} \\ \hline
-  \ucdescription{L'atleta modifica i propri dati anagrafici
-    (altezza, peso, data di nascita).} \\ \hline
+  \ucdescription{L'atleta modifica i propri dati anagrafici e fisici
+    (data di nascita, altezza, peso).} \\ \hline
   \ucprecond{L'atleta deve essere autenticato.} \\ \hline
-  \ucpostcond{I dati anagrafici dell'atleta vengono
-    aggiornati nel sistema.} \\ \hline
+  \ucpostcond{Il sistema aggiorna i dati anagrafici e fisici
+    dell'atleta.} \\ \hline
   \ucmainflow{
     \item L'atleta apre la pagina del proprio profilo.
-    \item Il sistema mostra i dati anagrafici correnti.
+    \item Il sistema mostra i dati anagrafici e fisici correnti.
     \item L'atleta preme il pulsante "Modifica Dati".
     \item Il sistema mostra il form di modifica dati (data di nascita,
       altezza, peso).
-    \item L'atleta modifica i dati desiderati.
+    \item L'atleta modifica i dati che vuole cambiare.
     \item L'atleta preme il pulsante "Salva Modifiche".
     \item Il sistema verifica e salva i dati nel database.
     \item Il sistema mostra un messaggio di conferma.
   } \\ \hline
   \ucaltflow{
     \textbf{7a. Dati non validi} \newline
-    - Il sistema mostra un messaggio di errore ("Dati inseriti non
-    validi"). \newline
+    - Il sistema mostra un messaggio di errore ("Controllare i dati
+    inseriti") e indica i campi non validi: data di nascita futura,
+    altezza o peso non positivi. \newline
     - Il flusso riprende dal passo 4.
   } \\ \hline
 \end{xltabular}

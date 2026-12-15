@@ -9,17 +9,18 @@
   \ucid{PT-03} \\ \hline
   \ucname{Creazione nuova Scheda} \\ \hline
   \ucactor{PT} \\ \hline
-  \ucdescription{Il PT crea una nuova scheda. Il contenuto della
-  scheda potrà essere assegnato a uno o più atleti.} \\ \hline
+  \ucdescription{Il PT crea una nuova scheda. In seguito il PT può
+  assegnare la scheda a uno o più atleti.} \\ \hline
   \ucprecond{Il PT deve essere autenticato.} \\ \hline
-  \ucpostcond{Il sistema crea una nuova Scheda.} \\ \hline
+  \ucpostcond{Il sistema crea una nuova scheda.} \\ \hline
   \ucmainflow{
-  \item Il PT apre la pagina di creazione nuova Scheda.
+  \item Il PT apre la pagina di creazione di una nuova scheda.
   \item Il sistema mostra il form di inserimento dati della scheda
     (nome e descrizione).
   \item Il PT inserisce i dati della scheda.
   \item Il PT preme il pulsante "Continua".
-  \item Il sistema verifica il nome nel database.
+  \item Il sistema verifica che il PT non abbia già una scheda con lo
+    stesso nome.
   \item Il sistema mostra una pagina di conferma creazione.
   \item Il sistema reindirizza il PT alla configurazione delle
     sessioni di allenamento.

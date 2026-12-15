@@ -14,7 +14,7 @@
     \hline
   \ucprecond{L'atleta deve essere autenticato. Un PT deve seguire
     l'atleta (vedi Nota 2).} \\ \hline
-  \ucpostcond{Il sistema crea un appuntamento in attesa
+  \ucpostcond{Il sistema crea una richiesta di appuntamento in attesa
     di conferma dal PT. Il PT riceve un'email di notifica.} \\ \hline
   \ucmainflow{
     \item L'atleta apre la pagina dei propri appuntamenti.
@@ -25,9 +25,10 @@
       vuole allenarsi, la data e l'ora dell'appuntamento e la
       motivazione.
     \item L'atleta preme il pulsante "Invia Richiesta".
-    \item Il sistema verifica i dati nel database.
+    \item Il sistema verifica i dati. Il sistema controlla che
+      l'atleta non abbia già una richiesta in attesa.
     \item Il sistema salva nel database la richiesta di appuntamento.
-    \item Il sistema invia al PT un'email per informarlo
+    \item Il sistema invia al PT un'email. L'email informa il PT
       della nuova richiesta.
   } \\ \hline
   \ucaltflow{
@@ -37,9 +38,10 @@
     - Il flusso riprende dal passo 1. \newline
   } \\ \hline
   \ucnote{
-    \textbf{Nota 1:} se l'atleta è iscritto a una sola palestra, il
-    sistema la preseleziona e l'atleta può comunque confermarla o
-    cambiarla, se iscritto a più di una (vedi caso d'uso A-06).
+    \textbf{Nota 1:} l'elenco contiene le palestre a cui l'atleta è
+    iscritto (vedi caso d'uso A-06). Se l'atleta è iscritto a una sola
+    palestra, il sistema la preseleziona. Se l'atleta è iscritto a più
+    palestre, l'atleta sceglie una palestra dall'elenco.
     \newline
     \textbf{Nota 2:} se il PT ha terminato il rapporto con l'atleta
     (caso d'uso PT-16), nessun PT segue l'atleta. In questo caso il

@@ -16,25 +16,26 @@
   \ucprecond{Il PT deve essere autenticato. Il PT deve conoscere
     l'email dell'atleta da registrare. Il PT deve essere associato ad
     almeno una palestra (vedi Nota 2).} \\ \hline
-  \ucpostcond{L'atleta ha un account nell'applicativo, iscritto ad
-    almeno una palestra. Il sistema lo ha invitato ad accedervi. Il
+  \ucpostcond{L'atleta ha un account nell'applicativo ed è iscritto ad
+    almeno una palestra. Il sistema ha invitato l'atleta ad accedere. Il
     profilo dell'atleta resta incompleto finché l'atleta non esegue il
     caso d'uso A-01.} \\ \hline
   \ucmainflow{
     \item Il PT apre la pagina di creazione nuovo atleta.
     \item Il sistema mostra il form di inserimento dati dell'atleta
-      (nome, cognome ed email) e l'elenco delle palestre a cui il PT è
-      attualmente associato, con una casella di selezione per
-      ciascuna.
+      (nome, cognome ed email). Il form contiene anche l'elenco delle
+      palestre a cui il PT è associato, con una casella di selezione
+      per ogni palestra.
     \item Il PT inserisce i dati e seleziona una o più palestre in cui
       l'atleta si allena.
     \item Il PT preme il pulsante "Crea atleta".
-    \item Il sistema verifica che l'email sia valida, non sia già
-      presente nel database e che sia selezionata almeno una
-      palestra.
-    \item Il sistema crea l'account dell'atleta, lo associa al PT,
-      crea l'iscrizione dell'atleta a ciascuna palestra selezionata
-      (vedi Nota 3) e genera una password temporanea.
+    \item Il sistema verifica tre condizioni: l'email è valida,
+      l'email non è già presente nel database e il PT ha selezionato
+      almeno una palestra.
+    \item Il sistema crea l'account dell'atleta e il rapporto
+      PT-Atleta. Il sistema crea l'iscrizione dell'atleta a ogni
+      palestra selezionata (vedi Nota 3). Il sistema genera una
+      password temporanea.
     \item Il sistema mostra una pagina di conferma creazione.
     \item Il sistema invia un'email all'atleta con l'invito ad
       accedere all'applicativo, la password temporanea e le
@@ -56,25 +57,23 @@
   } \\ \hline
   \ucnote{
     \textbf{Nota 1:} il PT non sceglie la password dell'atleta: la
-    genera il sistema. Il PT non la vede mai, perché l'email è
-    inviata direttamente all'atleta. \newline
-    La password temporanea serve solo al primo accesso. Con il caso
-    d'uso U-01 l'atleta entra, e il sistema lo porta subito al caso
-    d'uso A-01, dove sceglie una propria password e completa il
-    profilo. Finché non l'ha fatto, l'account resta inutilizzabile
-    per qualsiasi altra funzione. \newline
+    genera il sistema. Il PT non vede mai la password, perché il
+    sistema invia l'email direttamente all'atleta. \newline
+    La password temporanea serve solo al primo accesso. L'atleta
+    accede con il caso d'uso U-01. Il sistema porta subito l'atleta al
+    caso d'uso A-01. In A-01 l'atleta sceglie una propria password e
+    completa il profilo. Prima di A-01 l'atleta non può usare
+    nessun'altra funzione. \newline
     \textbf{Nota 2:} se il PT non è associato a nessuna palestra, il
     sistema non mostra questo caso d'uso: il PT deve prima associarsi
     a una palestra con il caso d'uso PT-13. \newline
     \textbf{Nota 3:} l'iscrizione dell'atleta a una palestra (passo 6)
-    è indipendente dal rapporto tra il PT e quella palestra: se in
-    seguito il PT termina la propria associazione con la palestra
-    (PT-15), l'iscrizione dell'atleta non viene toccata. Le iscrizioni
-    a una palestra si creano solo in questo caso d'uso, al momento
-    della registrazione dell'atleta: la specifica non prevede né un
+    è indipendente dall'associazione PT-Palestra. Se il PT termina
+    l'associazione con la palestra (PT-15), l'iscrizione dell'atleta
+    non cambia. Il sistema crea le iscrizioni solo in questo caso
+    d'uso, quando il PT registra l'atleta. La specifica non prevede un
     caso d'uso per aggiungere un'iscrizione a un atleta già
-    registrato, né un modo per l'atleta di gestire da sé le proprie
-    iscrizioni.
+    registrato. L'atleta non gestisce da sé le proprie iscrizioni.
   } \\ \hline
 \end{xltabular}
 \end{document}

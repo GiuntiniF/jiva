@@ -104,10 +104,10 @@ gli attori che li eseguono.
 \end{figure}
 
 Il diagramma raggruppa i casi d'uso per attore primario. I casi d'uso
-U-01 (Login) e U-02 (Recupero Password) sono comuni ai due attori. Le
-coppie PT-07/A-05 e PT-14/A-06 hanno rispettivamente lo stesso scopo,
-ma mostrano a ciascun attore solo gli appuntamenti o le palestre che
-lo riguardano.
+U-01 (Login) e U-02 (Recupero Password) sono comuni ai due attori. I
+casi d'uso PT-07 e A-05 hanno lo stesso scopo, come i casi d'uso PT-14
+e A-06. Ogni caso d'uso mostra all'attore solo gli appuntamenti o le
+palestre che lo riguardano.
 
 Le sezioni seguenti descrivono ciascun caso d'uso con un template. Il
 codice del caso d'uso indica l'attore primario: U per i casi d'uso
@@ -133,7 +133,7 @@ comuni, PT per il Personal Trainer, A per l'Atleta.
 \subsubsection{PT-04: Configurazione Sessioni di Allenamento in una Scheda}
 \subfile{../diagrams/useCaseTemplates/pt/src/PT-04-configurazioneSessioni}
 
-\subsubsection{PT-05: Assegnazione Scheda ad un Atleta}
+\subsubsection{PT-05: Assegnazione Scheda a un Atleta}
 \subfile{../diagrams/useCaseTemplates/pt/src/PT-05-assegnazioneScheda}
 
 \subsubsection{PT-06: Gestione Richiesta di Appuntamento}
@@ -163,7 +163,7 @@ comuni, PT per il Personal Trainer, A per l'Atleta.
 \subsubsection{PT-14: Visualizzazione Palestre}
 \subfile{../diagrams/useCaseTemplates/pt/src/PT-14-visualizzazionePalestre}
 
-\subsubsection{PT-15: Cessazione Rapporto con una Palestra}
+\subsubsection{PT-15: Cessazione Associazione con una Palestra}
 \subfile{../diagrams/useCaseTemplates/pt/src/PT-15-cessazioneRapportoPalestra}
 
 \subsubsection{PT-16: Cessazione Rapporto con un Atleta}
@@ -225,7 +225,8 @@ svuota il campo della password.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{diagrams/Mockups/U-01/screens/u01-02-credenziali-non-valide.png}
-  \caption{Mockup del login con credenziali non valide (U-01, flusso alternativo 5a)}
+  \caption{Mockup del login con credenziali non valide (U-01, flusso
+  alternativo 5a)}
   \label{fig:mockupU01Errore}
 \end{figure}
 
@@ -258,7 +259,8 @@ sono registrate nel sistema.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{diagrams/Mockups/U-02/screens/u02-02-invio.png}
-  \caption{Mockup della conferma dell'invio dell'email (U-02, passo 5, flusso alternativo 4a)}
+  \caption{Mockup della conferma dell'invio dell'email (U-02, passo
+  5, flusso alternativo 4a)}
   \label{fig:mockupU02Invio}
 \end{figure}
 
@@ -324,7 +326,8 @@ mostra anche quando il link scade dopo il passo 7. Il pulsante
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{diagrams/Mockups/U-02/screens/u02-07-link-non-valido.png}
-  \caption{Mockup del link non valido o scaduto (U-02, flussi alternativi 6a e 9b)}
+  \caption{Mockup del link non valido o scaduto (U-02, flussi
+  alternativi 6a e 9b)}
   \label{fig:mockupU02LinkNonValido}
 \end{figure}
 
@@ -368,7 +371,8 @@ alternativo 5b).
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{diagrams/Mockups/PT-04/screens/pt04-02-sessione.png}
-  \caption{Mockup del dettaglio di una sessione di allenamento (PT-04, passi 3 e 4)}
+  \caption{Mockup del dettaglio di una sessione di allenamento
+  (PT-04, passi 3 e 4)}
   \label{fig:mockupPT04Sessione}
 \end{figure}
 
@@ -400,7 +404,8 @@ il rest-pause chiede la pausa tra le miniserie.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{diagrams/Mockups/PT-04/screens/pt04-04-form-superset.png}
-  \caption{Mockup del form dei dettagli dell'esercizio con un superset (PT-04, passi 8, 9 e 10, variazione 9a)}
+  \caption{Mockup del form dei dettagli dell'esercizio con un
+  superset (PT-04, passi 8, 9 e 10, variazione 9a)}
   \label{fig:mockupPT04Form}
 \end{figure}
 
@@ -412,7 +417,8 @@ l'altro esercizio del superset.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{diagrams/Mockups/PT-04/screens/pt04-05-rimozione-superset.png}
-  \caption{Mockup della rimozione di un esercizio in un superset (PT-04, flusso alternativo 5c)}
+  \caption{Mockup della rimozione di un esercizio in un superset
+  (PT-04, flusso alternativo 5c)}
   \label{fig:mockupPT04Rimozione}
 \end{figure}
 
@@ -424,7 +430,8 @@ numero di settimane.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{diagrams/Mockups/PT-04/screens/pt04-06-nuovo-blocco.png}
-  \caption{Mockup del form della durata di un nuovo blocco mensile (PT-04, flusso alternativo 2a)}
+  \caption{Mockup del form della durata di un nuovo blocco mensile
+  (PT-04, flusso alternativo 2a)}
   \label{fig:mockupPT04Blocco}
 \end{figure}
 
@@ -436,11 +443,12 @@ modificabile. La pagina non contiene i pulsanti di modifica.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{diagrams/Mockups/PT-04/screens/pt04-07-sola-lettura.png}
-  \caption{Mockup di una scheda assegnata in sola lettura (PT-04, flusso alternativo 1a)}
+  \caption{Mockup di una scheda assegnata in sola lettura (PT-04,
+  flusso alternativo 1a)}
   \label{fig:mockupPT04SolaLettura}
 \end{figure}
 
-\subsubsection{PT-05: Assegnazione Scheda ad un Atleta}
+\subsubsection{PT-05: Assegnazione Scheda a un Atleta}
 Le figure seguenti mostrano il flusso principale del caso d'uso PT-05
 e alcuni flussi alternativi. L'assegnazione ha tre passi: scelta della
 scheda, date e carichi. Un indicatore in alto mostra il passo corrente.
@@ -468,7 +476,8 @@ permette di sceglierla e mostra un messaggio (flusso alternativo 4b).
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{diagrams/Mockups/PT-05/screens/pt05-02-scelta-scheda.png}
-  \caption{Mockup della scelta della scheda (PT-05, passi 3 e 4, flusso alternativo 4b)}
+  \caption{Mockup della scelta della scheda (PT-05, passi 3 e 4,
+  flusso alternativo 4b)}
   \label{fig:mockupPT05Schede}
 \end{figure}
 
@@ -481,7 +490,8 @@ periodo della scheda in conflitto (flusso alternativo 6a).
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{diagrams/Mockups/PT-05/screens/pt05-03-date-sovrapposizione.png}
-  \caption{Mockup del form delle date con una sovrapposizione (PT-05, passi 5 e 6, flusso alternativo 6a)}
+  \caption{Mockup del form delle date con una sovrapposizione (PT-05,
+  passi 5 e 6, flusso alternativo 6a)}
   \label{fig:mockupPT05Date}
 \end{figure}
 
@@ -511,7 +521,8 @@ non conferma l'assegnazione, che resta in bozza.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{diagrams/Mockups/PT-05/screens/pt05-05-carichi-mancanti.png}
-  \caption{Mockup dei carichi incompleti alla conferma (PT-05, flusso alternativo 9a)}
+  \caption{Mockup dei carichi incompleti alla conferma (PT-05, flusso
+  alternativo 9a)}
   \label{fig:mockupPT05Mancanti}
 \end{figure}
 
@@ -580,7 +591,8 @@ appuntamento dell'atleta con la data, l'ora e lo stato.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{diagrams/Mockups/PT-08/screens/pt08-04-dettaglio-appuntamenti.png}
-  \caption{Mockup degli appuntamenti nel dettaglio di un atleta (PT-08, passo 4)}
+  \caption{Mockup degli appuntamenti nel dettaglio di un atleta
+  (PT-08, passo 4)}
   \label{fig:mockupPT08Appuntamenti}
 \end{figure}
 
@@ -631,7 +643,8 @@ esercizio (passo 6).
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{diagrams/Mockups/PT-09/screens/pt09-02-settimana.png}
-  \caption{Mockup delle sessioni di allenamento di una settimana (PT-09, passi 4 e 5)}
+  \caption{Mockup delle sessioni di allenamento di una settimana
+  (PT-09, passi 4 e 5)}
   \label{fig:mockupPT09Settimana}
 \end{figure}
 
@@ -648,7 +661,8 @@ dell'esercizio e lo riporta ai valori base.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{diagrams/Mockups/PT-09/screens/pt09-03-form-personalizzato.png}
-  \caption{Mockup del form di un esercizio personalizzato (PT-09, passi 6 e 7, flusso alternativo 7a)}
+  \caption{Mockup del form di un esercizio personalizzato (PT-09,
+  passi 6 e 7, flusso alternativo 7a)}
   \label{fig:mockupPT09Form}
 \end{figure}
 
@@ -662,7 +676,8 @@ successivo, con valore base 0 secondi.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{diagrams/Mockups/PT-09/screens/pt09-04-form-superset.png}
-  \caption{Mockup del form di un esercizio di un superset (PT-09, passo 8, Nota 5)}
+  \caption{Mockup del form di un esercizio di un superset (PT-09,
+  passo 8, Nota 5)}
   \label{fig:mockupPT09Superset}
 \end{figure}
 
@@ -676,7 +691,8 @@ salvataggio e l'invio dell'email all'atleta.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{diagrams/Mockups/PT-09/screens/pt09-05-salvataggio.png}
-  \caption{Mockup della settimana dopo il salvataggio (PT-09, passi 9, 10 e 11, Nota 5)}
+  \caption{Mockup della settimana dopo il salvataggio (PT-09, passi
+  9, 10 e 11, Nota 5)}
   \label{fig:mockupPT09Salvataggio}
 \end{figure}
 
@@ -714,7 +730,8 @@ non ci sono settimane modificabili}.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{diagrams/Mockups/PT-09/screens/pt09-08-scheda-terminata.png}
-  \caption{Mockup del dettaglio di una scheda terminata (PT-09, flusso alternativo 4a)}
+  \caption{Mockup del dettaglio di una scheda terminata (PT-09,
+  flusso alternativo 4a)}
   \label{fig:mockupPT09Terminata}
 \end{figure}
 
@@ -752,7 +769,8 @@ Dipende dal package \texttt{Domain Model} per costruire gli oggetti di
 dominio a partire dai dati letti. Comunica con il database (\texttt{DB}) per
 leggere e scrivere i dati.
 
-% \sloppy manda a capo i nomi lunghi in \texttt, che altrimenti escono dal margine.
+% \sloppy manda a capo i nomi lunghi in \texttt, che altrimenti
+% escono dal margine.
 \sloppy
 \subsection{Domain Model}
 \label{sec:domainModel}
@@ -771,7 +789,7 @@ sottopackage.
 \end{figure}
 
 Le sezioni seguenti descrivono i sottopackage nello stesso ordine della
-Business Logic e del DAO. Ogni sezione mostra il diagramma delle classi
+Business Logic. Ogni sezione mostra il diagramma delle classi
 del sottopackage. I diagrammi non mostrano i metodi get e set degli
 attributi e delle associazioni.
 
@@ -779,8 +797,7 @@ attributi e delle associazioni.
 Il sottopackage contiene gli utenti del sistema. La classe astratta
 \texttt{User} definisce i dati anagrafici e le credenziali comuni.
 Le classi \texttt{PT} e \texttt{Athlete} specializzano \texttt{User}.
-La classe \texttt{PTAssignment} rappresenta il legame di coaching tra
-un PT e un atleta. La classe \texttt{PasswordResetToken} rappresenta
+La classe \texttt{PTAssignment} rappresenta il rapporto PT-Atleta. La classe \texttt{PasswordResetToken} rappresenta
 il token che l'utente usa per recuperare la password.
 
 \begin{figure}[H]
@@ -832,9 +849,9 @@ permette di raggruppare più esercizi in un superset
 (\texttt{Superset}). Gli \texttt{Exercise} di un \texttt{Superset}
 hanno lo stesso numero di serie, cioè il numero di giri. Il pattern
 Decorator permette di applicare
-varianti di esecuzione, come il dropset
+varianti di esecuzione, come il drop-set
 (\texttt{DropSetDecorator}) o il rest-pause
-(\texttt{RestPauseDecorator}). Un dropset ha una sola discesa: per
+(\texttt{RestPauseDecorator}). Un drop-set ha una sola discesa: per
 avere più discese si annidano più \texttt{DropSetDecorator}.
 L'interfaccia \texttt{Reps} definisce le modalità con cui sono
 espresse le ripetizioni di una serie: un numero fisso, un intervallo
@@ -1060,7 +1077,8 @@ Ogni \texttt{AssignedSessionView} contiene l'id e il numero della
 settimana (\texttt{weekId} e \texttt{weekNumber}). Il metodo
 \texttt{getLoadForm} restituisce le sessioni di tutte le settimane per
 il form dei carichi. Il metodo \texttt{getAssignmentWeek} restituisce
-le sessioni di una sola settimana. La classe \texttt{AssignedActivityVisitor} costruisce queste classi
+le sessioni di una sola settimana. La classe
+\texttt{AssignedActivityVisitor} costruisce queste classi
 con il pattern Visitor. I due service usano \texttt{TrainingPlanDAO}
 e \texttt{PlanAssignmentDAO}.
 
@@ -1396,13 +1414,14 @@ seguono le convenzioni seguenti:
     diagramma mostra il ritorno solo se un passo successivo usa il
     valore restituito. Il diagramma non mostra i ritorni dei metodi
     \texttt{void};
-  % T1 locale: in OT1 i guillemet escono come i simboli matematici ≪ ≫.
+    % T1 locale: in OT1 i guillemet escono come i simboli matematici ≪ ≫.
   \item il messaggio {\fontencoding{T1}\selectfont\texttt{«create»}}
     crea un oggetto. La lifeline
     dell'oggetto inizia all'altezza del messaggio;
   \item i frammenti \texttt{alt} rappresentano i casi di errore. Nel
     ramo di errore il service restituisce al controller un messaggio
-    che inizia con \texttt{errore:}. Dopo il frammento il controller mostra l'esito
+    che inizia con \texttt{errore:}. Dopo il frammento il controller
+    mostra l'esito
     al PT con un solo messaggio di ritorno;
   \item il frammento \texttt{ref} richiama un altro diagramma di
     sequenza;
@@ -1442,7 +1461,7 @@ controller.
   \label{fig:sdControlloPT}
 \end{figure}
 
-\subsubsection{PT-05: Assegnazione Scheda ad un Atleta}
+\subsubsection{PT-05: Assegnazione Scheda a un Atleta}
 Il diagramma della figura \ref{fig:sdPT05Assegnazione} mostra i passi
 4--6 del caso d'uso PT-05 e i flussi alternativi 4b e 6a. Il PT invia
 l'atleta, la scheda e la data di inizio.
@@ -1477,7 +1496,8 @@ solo livello.
 
 Alla fine il controller mostra l'esito al PT. Se il service crea
 l'assegnazione, il controller mostra il form dei carichi del passo 7
-(figura \ref{fig:sdPT05FormCarichi}). Altrimenti il controller mostra il messaggio di errore. Nel flusso 4b
+(figura \ref{fig:sdPT05FormCarichi}). Altrimenti il controller mostra
+il messaggio di errore. Nel flusso 4b
 il PT riprende dal passo 3, nel flusso 6a dal passo 5.
 
 \begin{figure}[H]
@@ -1583,8 +1603,8 @@ Il PT può modificare un carico nel form. In questo caso la UI
 aggiorna il carico della discesa con il campo
 \texttt{weightMultiplier} della view. Il server calcola di nuovo i
 carichi delle discese (\texttt{dropWeights}) a ogni caricamento del
-form. La UI precompila ogni sessione con i carichi della sessione
-precedente (Nota 1 di PT-05). Il PT invia i carichi con il pulsante
+form. La UI precompila ogni sessione con i carichi della stessa sessione
+nella settimana precedente (Nota 1 di PT-05). Il PT invia i carichi con il pulsante
 \enquote{Assegna Scheda} (figura \ref{fig:sdPT05Conferma}).
 
 \begin{figure}[H]
@@ -1638,7 +1658,8 @@ casi l'assegnazione resta in bozza con i carichi inseriti. Così il PT
 non perde i carichi già inseriti.
 
 Alla fine il controller mostra l'esito al PT. Nel flusso 9a il
-controller mostra le sessioni incomplete. Il controller legge la
+controller segnala le settimane incomplete e gli esercizi senza
+carico. Il controller legge la
 sessione di ogni \texttt{AssignedExercise} senza carico con
 \texttt{getSession}. Nel flusso 9b il controller mostra il nome e
 l'intervallo di date della scheda in conflitto, come nel flusso 6a. Il
@@ -1720,7 +1741,8 @@ ancora l'invio delle notifiche.
   % Diagramma molto largo: ruotato di 90°. Il lato lungo è la larghezza
   % prima della rotazione, quindi width è riferito a \textheight.
   \includegraphics[width=0.9\textheight,angle=90]{diagrams/Sequence_Diagrams/PT_09_Personalizzazione.pdf}
-  \caption{Diagramma di sequenza della personalizzazione di un esercizio (PT-09)}
+  \caption{Diagramma di sequenza della personalizzazione di un
+  esercizio (PT-09)}
   \label{fig:sdPT09Personalizzazione}
 \end{figure}
 
@@ -1755,7 +1777,8 @@ peso e il tempo di recupero non cambiano.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{diagrams/Sequence_Diagrams/PT_09_Propagazione_Serie.pdf}
-  \caption{Diagramma di sequenza della propagazione del numero di serie in un superset (PT-09)}
+  \caption{Diagramma di sequenza della propagazione del numero di
+  serie in un superset (PT-09)}
   \label{fig:sdPT09PropagazioneSerie}
 \end{figure}
 \fussy
@@ -1763,11 +1786,10 @@ peso e il tempo di recupero non cambiano.
 \newpage
 \section{Utilizzo dell'IA nel progetto}
 Questo progetto usa Claude Code, un agente di intelligenza
-artificiale a riga di comando. Claude Code aiuta con l'impaginazione
-questo documento e lo riformula in Italiano Tecnico Semplificato. Claude Code
-controlla inoltre il documento per individuare eventuali errori. Dopo
-aver applicato le modifiche il documento viene
-sottoposto a revisione manuale da parte mia. Una volta scritti i
-template dei casi d'uso, si è interrogato Claude durante la
-progettazione della Business Logic per far trovare al modello
-tutte le casistiche da implementare come metodi della Business Logic.
+artificiale a riga di comando. Claude Code aiuta a impaginare questo
+documento e lo riformula in Italiano Tecnico Semplificato. Claude Code
+controlla anche il documento per trovare errori. L'autore rivede a
+mano ogni modifica di Claude Code. Durante la progettazione della
+Business Logic, dopo la scrittura dei template dei casi d'uso,
+l'autore ha usato Claude per trovare tutti i casi da implementare come
+metodi della Business Logic.

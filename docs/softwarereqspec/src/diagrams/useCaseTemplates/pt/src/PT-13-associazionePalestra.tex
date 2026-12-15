@@ -9,8 +9,8 @@
   \ucid{PT-13} \\ \hline
   \ucname{Associazione a una Palestra} \\ \hline
   \ucactor{PT} \\ \hline
-  \ucdescription{Il PT si associa a una palestra in cui lavora,
-    indicando la data di inizio del rapporto.} \\ \hline
+  \ucdescription{Il PT si associa a una palestra in cui lavora. Il PT
+    indica la data di inizio dell'associazione.} \\ \hline
   \ucprecond{Il PT deve essere autenticato. La palestra a cui il PT si
     vuole associare deve essere già registrata (vedi caso d'uso
     PT-12).} \\ \hline
@@ -38,8 +38,8 @@
     - Il sistema mostra un messaggio ("Nessuna palestra trovata") e il
     pulsante "Registra nuova Palestra". \newline
     - Se il PT preme il pulsante, il flusso continua dal passo 3 del
-    caso d'uso PT-12; al termine, il flusso riprende dal passo 6 con la
-    palestra appena creata. \newline
+    caso d'uso PT-12. Dopo la registrazione, il flusso riprende dal
+    passo 6 con la nuova palestra. \newline
     \textbf{8a. Associazione già attiva} \newline
     - Il sistema mostra un messaggio di errore ("Sei già associato a
     questa palestra") e non crea l'associazione. \newline
@@ -51,7 +51,8 @@
   } \\ \hline
   \ucnote{
     \textbf{Nota 1:} l'associazione resta attiva finché il PT non la
-    termina con il caso d'uso PT-15, che ne imposta la data di fine.
+    termina con il caso d'uso PT-15. PT-15 imposta la data di fine
+    dell'associazione.
     \newline
     Il PT può essere associato a più palestre contemporaneamente: ogni
     associazione è indipendente dalle altre.

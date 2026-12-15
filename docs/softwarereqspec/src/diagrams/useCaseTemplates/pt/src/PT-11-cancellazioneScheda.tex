@@ -12,8 +12,7 @@
   \ucdescription{Il PT elimina una scheda che ha creato e che non ha
     assegnazioni.} \\ \hline
   \ucprecond{Il PT deve essere autenticato. Deve esistere almeno una
-    scheda da eliminare. La scheda non deve avere assegnazioni, in
-    nessuno stato (vedi Nota).} \\ \hline
+    scheda del PT.} \\ \hline
   \ucpostcond{Il sistema elimina la scheda con tutti i blocchi
     mensili, le sessioni di allenamento e gli esercizi che
     contiene.} \\ \hline
@@ -22,8 +21,8 @@
     \item Il sistema mostra l'elenco delle schede create dal PT.
     \item Il PT preme il pulsante "Elimina" su una scheda
       dell'elenco.
-    \item Il sistema chiede conferma dell'eliminazione, avvisando
-      che l'operazione non è reversibile.
+    \item Il sistema chiede conferma dell'eliminazione e avvisa che
+      l'operazione non è reversibile.
     \item Il PT preme il pulsante "Conferma Eliminazione".
     \item Il sistema verifica che la scheda non abbia assegnazioni.
     \item Il sistema elimina la scheda.
@@ -39,16 +38,15 @@
     \textbf{6a. Scheda con assegnazioni} \newline
     - Il sistema mostra un messaggio di errore ("Impossibile
     eliminare: la scheda è assegnata ad almeno un atleta") e non
-    elimina la scheda. \newline
+    elimina la scheda (vedi Nota). \newline
     - Il flusso termina.
   } \\ \hline
   \ucnote{
-    Una scheda con assegnazioni non può essere eliminata, perché
-    gli atleti consultano le assegnazioni anche dopo la loro fine
-    (caso d'uso A-03). Se l'unica assegnazione è una bozza, il PT può
-    prima scartarla (caso d'uso PT-05, flusso 2b). Questa
-    restrizione è la stessa già usata in PT-04 per la modifica delle
-    sessioni di allenamento.
+    Il PT non può eliminare una scheda con assegnazioni, perché gli
+    atleti consultano le assegnazioni anche dopo la loro fine (caso
+    d'uso A-03). Se l'unica assegnazione è una bozza, il PT può prima
+    scartarla (caso d'uso PT-05, flusso 2b). PT-04 usa la stessa
+    regola per la modifica delle sessioni di allenamento.
   } \\ \hline
 \end{xltabular}
 \end{document}

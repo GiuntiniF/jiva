@@ -13646,7 +13646,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 </UML:UseCaseItem>
 <UML:UseCase id="fa34b202-b50a-11f1-9d21-a0b339ffe565">
 <name>
-<val>PT-05: Assegnazione Scheda ad un Atleta</val>
+<val> PT-05: Assegnazione Scheda a un Atleta</val>
 </name>
 <owningPackage>
 <ref refid="bd6b9260-b509-11f1-8287-a0b339ffe565"/>
@@ -14006,7 +14006,7 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 </UML:UseCaseItem>
 <UML:UseCase id="7daee8be-b50b-11f1-9d21-a0b339ffe565">
 <name>
-<val>PT-15: Cessazione Rapporto con una Palestra</val>
+<val>PT-15: Cessazione Associazione con una Palestra</val>
 </name>
 <owningPackage>
 <ref refid="bd6b9260-b509-11f1-8287-a0b339ffe565"/>
@@ -16409,11 +16409,11 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <ref refid="aa761498-b6c9-11f1-86a5-a0b339ffe565"/>
 <ref refid="165b24e6-b698-11f1-a653-a0b339ffe565"/>
 <ref refid="685e955e-b6a0-11f1-a653-a0b339ffe565"/>
+<ref refid="a20addee-b6c8-11f1-86a5-a0b339ffe565"/>
 <ref refid="c3448c20-ceed-11f1-9831-a0b339ffe565"/>
 <ref refid="5e8e8384-d871-11f1-a8a8-a0b339ffe565"/>
 <ref refid="e437465e-d873-11f1-a8a8-a0b339ffe565"/>
 <ref refid="ac3256ac-d875-11f1-a8a8-a0b339ffe565"/>
-<ref refid="a20addee-b6c8-11f1-86a5-a0b339ffe565"/>
 <ref refid="4fc12d58-b6c9-11f1-86a5-a0b339ffe565"/>
 <ref refid="86064770-b6cb-11f1-9c43-a0b339ffe565"/>
 <ref refid="ce37eab2-b6cb-11f1-9c43-a0b339ffe565"/>
@@ -16438,14 +16438,14 @@ Ogni Reps appartiene ad un Exercise o ad un AssignedExercise</val>
 <ref refid="e1492bfe-da91-11f1-a87d-a0b339ffe565"/>
 <ref refid="e54e8f78-da91-11f1-a87d-a0b339ffe565"/>
 <ref refid="a0a86490-da99-11f1-a87d-a0b339ffe565"/>
+<ref refid="c8d06930-b6c8-11f1-86a5-a0b339ffe565"/>
+<ref refid="65eb1206-b6c9-11f1-86a5-a0b339ffe565"/>
 <ref refid="cc968662-b6cd-11f1-9c43-a0b339ffe565"/>
+<ref refid="4fee91f6-b6cb-11f1-9c43-a0b339ffe565"/>
 <ref refid="a2919c4e-b6cd-11f1-9c43-a0b339ffe565"/>
 <ref refid="aaea5552-b6cd-11f1-9c43-a0b339ffe565"/>
 <ref refid="6d9558de-d877-11f1-a8a8-a0b339ffe565"/>
 <ref refid="94614e5a-d877-11f1-a8a8-a0b339ffe565"/>
-<ref refid="c8d06930-b6c8-11f1-86a5-a0b339ffe565"/>
-<ref refid="65eb1206-b6c9-11f1-86a5-a0b339ffe565"/>
-<ref refid="4fee91f6-b6cb-11f1-9c43-a0b339ffe565"/>
 <ref refid="7bdcbe02-b6ce-11f1-9c43-a0b339ffe565"/>
 <ref refid="6a84cab8-b76a-11f1-85be-a0b339ffe565"/>
 <ref refid="79ed2464-b76a-11f1-85be-a0b339ffe565"/>

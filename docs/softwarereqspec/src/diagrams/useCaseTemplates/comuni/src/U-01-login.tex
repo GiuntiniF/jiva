@@ -20,9 +20,9 @@
       password.
     \item L'utente inserisce la propria email e la propria password.
     \item L'utente preme il pulsante "Accedi".
-    \item Il sistema verifica le credenziali confrontando l'email con
-      il database e la password con il valore memorizzato (vedi le
-      Note).
+    \item Il sistema verifica le credenziali. Il sistema cerca l'email
+      nel database e confronta l'impronta della password con
+      l'impronta memorizzata (vedi le Note).
     \item Il sistema autentica l'utente e lo indirizza alla propria
       area.
   } \\ \hline
@@ -33,25 +33,25 @@
     password non validi"), senza distinguere i due casi (vedi le
     Note). \newline
     - Il flusso riprende dal passo 2. \newline
-    \textbf{6a. Primo accesso dell'Atleta:} \newline
-    - L'utente autenticato è un Atleta che sta accedendo con la
-    password temporanea generata dal sistema in PT-02, e non ha
-    ancora scelto una propria password né inserito i propri dati
-    anagrafici e fisici. \newline
-    - Il sistema lo indirizza al caso d'uso A-01 (Completamento
-    Profilo) prima di dargli accesso alle altre funzioni.
+    \textbf{6a. Primo accesso dell'atleta:} \newline
+    - L'utente autenticato è un atleta e accede con la password
+    temporanea che il sistema ha generato in PT-02. L'atleta non ha
+    ancora scelto una propria password e non ha inserito i propri
+    dati anagrafici e fisici. \newline
+    - Il sistema indirizza l'atleta al caso d'uso A-01 (Completamento
+    Profilo). L'atleta non può usare le altre funzioni prima di
+    completare il profilo.
   } \\ \hline
   \ucnote{
     Il sistema non memorizza la password in chiaro, ma solo la sua
     impronta calcolata con una funzione di hash. La verifica del
     passo 5 confronta le impronte, non le password. \newline
-    Il messaggio di errore del flusso 5a è volutamente unico: se il
-    sistema distinguesse "email non registrata" da "password errata",
-    permetterebbe a chiunque di scoprire quali indirizzi email sono
-    registrati nel sistema. \newline
-    L'autenticazione è uguale per entrambi gli attori. Ciò che
-    cambia, dopo il login, sono le funzioni a cui l'utente ha
-    accesso.
+    Il messaggio di errore del flusso 5a è unico per scelta. Due
+    messaggi diversi per "email non registrata" e "password errata"
+    permettono a chiunque di scoprire quali email sono registrate nel
+    sistema. \newline
+    L'autenticazione è uguale per i due attori. Dopo il login cambiano
+    solo le funzioni a cui l'utente ha accesso.
   } \\ \hline
 \end{xltabular}
 \end{document}

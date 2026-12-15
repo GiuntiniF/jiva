@@ -27,14 +27,15 @@
   \ucaltflow{
     \textbf{2a. Nessuna palestra associata} \newline
     - Il sistema mostra un messaggio ("Non sei associato a nessuna
-    palestra") e il pulsante per associarsi a una nuova palestra. Il
-    flusso continua eventualmente dal caso d'uso PT-13. \newline
-    - Il flusso termina.
+    palestra") e il pulsante per associarsi a una nuova palestra.
+    \newline
+    - Se il PT preme il pulsante, il flusso continua dal passo 1 del
+    caso d'uso PT-13. Altrimenti il flusso termina.
   } \\ \hline
   \ucnote{
     Tutte le informazioni di questo caso d'uso sono in sola lettura.
-    Per associarsi a una nuova palestra il PT usa il caso d'uso PT-13;
-    per terminare un'associazione attiva usa il caso d'uso PT-15.
+    Per associarsi a una nuova palestra il PT usa il caso d'uso PT-13.
+    Per terminare un'associazione attiva il PT usa il caso d'uso PT-15.
   } \\ \hline
 \end{xltabular}
 \end{document}

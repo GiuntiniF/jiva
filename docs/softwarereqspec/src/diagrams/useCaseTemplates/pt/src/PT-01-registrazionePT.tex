@@ -12,9 +12,8 @@
   \ucdescription{Il PT crea da solo il proprio account per usare
     l'applicativo.} \\ \hline
   \ucprecond{L'utente non ha un account nel sistema.} \\ \hline
-  \ucpostcond{Il PT ha un account nell'applicativo. Può accedere
-    tramite il caso d'uso U-01. Non ha ancora nessun atleta
-    associato.} \\ \hline
+  \ucpostcond{Il PT ha un account nell'applicativo. Il PT accede con
+    il caso d'uso U-01. Il PT non segue ancora nessun atleta.} \\ \hline
   \ucmainflow{
     \item L'utente apre la pagina di registrazione.
     \item Il sistema mostra il form di inserimento dati (nome,
@@ -23,8 +22,8 @@
     \item L'utente preme il pulsante "Registrati".
     \item Il sistema verifica che i dati siano validi e che l'email
       non sia già presente nel database.
-    \item Il sistema crea l'account del PT, memorizzando l'impronta
-      della password e non la password stessa.
+    \item Il sistema crea l'account del PT. Il sistema memorizza
+      l'impronta della password e non la password.
     \item Il sistema mostra una pagina di conferma e indirizza
       l'utente al caso d'uso U-01 (Login).
   } \\ \hline
@@ -45,15 +44,14 @@
     Il PT sceglie la propria password al momento della
     registrazione. Il sistema non la memorizza in chiaro, ma solo la
     sua impronta calcolata con una funzione di hash. \newline
-    Al termine della registrazione il sistema non autentica l'utente,
-    ma lo indirizza al login: le credenziali appena create vanno
-    usate tramite il caso d'uso U-01. \newline
+    Al termine della registrazione il sistema non autentica l'utente.
+    Il sistema indirizza l'utente al login: l'utente accede con le
+    nuove credenziali nel caso d'uso U-01. \newline
     Il messaggio di errore del flusso 5a è lo stesso in due casi:
-    quando l'email appartiene già a un altro PT, e quando appartiene
-    a un atleta già registrato dal proprio PT. Il campo
-    \texttt{email} di \texttt{User} è infatti univoco su tutta la
-    gerarchia degli utenti. Per questo motivo, uno stesso utente non
-    può avere sia il ruolo di PT sia quello di Atleta.
+    l'email appartiene a un altro PT, oppure l'email appartiene a un
+    atleta. Il campo \texttt{email} di \texttt{User} è univoco su
+    tutta la gerarchia degli utenti. Per questo motivo un utente non
+    può avere sia il ruolo di PT sia il ruolo di Atleta.
   } \\ \hline
 \end{xltabular}
 \end{document}

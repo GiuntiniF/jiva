@@ -13,8 +13,8 @@
   \ucdescription{Il PT inserisce, modifica o elimina i blocchi mensili,
   le sessioni di allenamento e gli esercizi presenti in una scheda.} \\ \hline
   \ucprecond{Il PT deve essere autenticato. Deve esistere almeno una
-    scheda da modificare. La scheda non deve avere assegnazioni, in
-  nessuno stato.} \\ \hline
+    scheda del PT. Se la scheda ha assegnazioni, il PT può solo
+    consultarla (flusso alternativo 1a).} \\ \hline
   \ucpostcond{Il sistema configura i blocchi mensili e le sessioni
   di allenamento della scheda.} \\ \hline
   \ucmainflow{
@@ -27,20 +27,20 @@
   \item Il sistema mostra il dettaglio della sessione di allenamento
     corrente.
   \item Il PT preme il pulsante "Aggiungi Esercizio".
-  \item Il sistema mostra una lista di esercizi.
+  \item Il sistema mostra il catalogo degli esercizi (vedi Nota 4).
   \item Il PT sceglie un esercizio dalla lista.
   \item Il sistema mostra il form di inserimento dettagli esercizio.
-  \item Il PT configura l'esercizio inserendo:
+  \item Il PT configura l'esercizio. Il PT inserisce:
     \begin{itemize}
       \item numero di serie/ripetizioni;
       \item tempo di recupero tra una serie e l'altra (in secondi);
-      \item variante di esecuzione, se presente (superserie,
-        dropset, rest-pause, ecc.);
+      \item variante di esecuzione, se presente (superset, drop-set
+        o rest-pause);
       \item altre note esecutive.
     \end{itemize}
-    Il carico non viene chiesto qui: è specifico dell'atleta e
-    viene inserito al momento dell'assegnazione, nel caso d'uso
-    PT-05 (vedi le Note).
+    Il sistema non chiede il carico in questo passo. Il carico è
+    specifico dell'atleta e il PT lo inserisce al momento
+    dell'assegnazione, nel caso d'uso PT-05 (vedi Nota 1).
   \item Il PT preme il pulsante "Aggiungi Esercizio".
   \item Il sistema aggiunge l'esercizio alla sessione.
   \item Il flusso riprende dal passo 4.
@@ -96,9 +96,10 @@
     \textbf{2e. Eliminazione di un blocco mensile} \newline
     - Il PT preme il pulsante "Elimina Blocco" su uno dei blocchi
     mensili dell'elenco. \newline
-    - Il sistema chiede conferma, avvisando che il blocco sarà
-    eliminato con tutte le sessioni di allenamento e gli esercizi
-    che contiene, e che l'operazione non è reversibile. \newline
+    - Il sistema chiede conferma. Il sistema avvisa che elimina il
+    blocco con tutte le sessioni di allenamento e gli esercizi che
+    contiene. Il sistema avvisa anche che l'operazione non è
+    reversibile. \newline
     - Il PT preme il pulsante "Conferma Eliminazione". Se preme
     "Annulla", il sistema non elimina nulla. \newline
     - Il sistema elimina il blocco. I blocchi successivi scalano di
@@ -117,9 +118,9 @@
     \newline
     - Il PT preme il pulsante "Elimina Sessione" nel dettaglio della
     sessione. \newline
-    - Il sistema chiede conferma, avvisando che la sessione sarà
-    eliminata con tutti gli esercizi che contiene, e che
-    l'operazione non è reversibile. \newline
+    - Il sistema chiede conferma. Il sistema avvisa che elimina la
+    sessione con tutti gli esercizi che contiene. Il sistema avvisa
+    anche che l'operazione non è reversibile. \newline
     - Il PT preme il pulsante "Conferma Eliminazione". Se preme
     "Annulla", il sistema non elimina nulla e il flusso riprende dal
     passo 4. \newline
@@ -131,17 +132,17 @@
     un esercizio già presente e lo modifica. \newline
     - Il flusso riprende dal passo 4. \newline
     \textbf{5b. Modifica sessione scelta} \newline
-    - Il PT decide di modificare un'altra sessione di
-    allenamento invece di quella corrente.\newline
-    - Il flusso riprende dal passo 1.
+    - Il PT sceglie un'altra sessione di allenamento del blocco
+    invece di quella corrente. \newline
+    - Il flusso riprende dal passo 4, con la sessione scelta.
     \newline
     \newline
     \textbf{5c. Rimozione di un esercizio} \newline
     - Invece di aggiungere un nuovo esercizio, il PT preme il
     pulsante "Rimuovi" su un esercizio già presente. \newline
-    - Il sistema chiede conferma. Se l'esercizio fa parte di una
-    superserie o ha una variante di esecuzione, il sistema avvisa
-    che saranno rimossi anche questi elementi. \newline
+    - Il sistema chiede conferma. Se l'esercizio fa parte di un
+    superset o ha una variante di esecuzione, il sistema avvisa che
+    rimuove anche questi elementi. \newline
     - Il PT preme il pulsante "Conferma". Se preme "Annulla", il
     sistema non rimuove nulla. \newline
     - Il sistema rimuove l'esercizio dalla sessione. \newline
@@ -149,30 +150,30 @@
   } \\ \hline
   \ucvariations{
     \textbf{9a. Selezione variante di esecuzione} \newline
-    - Se il PT seleziona una variante, il sistema può chiedere dati
-    aggiuntivi. Ad esempio: altri esercizi da eseguire in superserie,
-    oppure il tempo di recupero tra una miniserie e l'altra nel
-    rest-pause.
+    - Se il PT seleziona una variante, il sistema chiede i dati della
+    variante. Per il superset il sistema chiede gli altri esercizi
+    del superset. Per il drop-set chiede il moltiplicatore del carico.
+    Per il rest-pause chiede la pausa tra una miniserie e l'altra.
   } \\ \hline
   \ucnote{
-    \textbf{Nota 1:} la scheda definisce \emph{quali} esercizi si
-    svolgono e \emph{come} si svolgono (serie/ripetizioni, recupero,
-    variante), ma non con quale peso. Il peso è specifico dell'atleta
-    e viene inserito al momento dell'assegnazione, nel caso d'uso
-    PT-05. È questo che permette di assegnare la stessa scheda a più
-    atleti, come richiede lo statement.\newline
-    \textbf{Nota 2:} la scheda non contiene alcuna regola di
-    progressione del carico. Il carico può variare da una sessione
-    all'altra perché il PT lo inserisce sessione per sessione in
-    PT-05, non perché il sistema lo calcoli. Questo è coerente con lo
-    statement, che ammette che il peso e le serie/ripetizioni variino
-    da una sessione di allenamento all'altra senza indicare come.
+    \textbf{Nota 1:} la scheda definisce \emph{quali} esercizi
+    l'atleta esegue e \emph{come} li esegue (serie/ripetizioni,
+    recupero, variante). La scheda non definisce il carico. Il carico
+    è specifico dell'atleta e il PT lo inserisce al momento
+    dell'assegnazione, nel caso d'uso PT-05. Così il PT può assegnare
+    la stessa scheda a più atleti, come richiede lo statement.\newline
+    \textbf{Nota 2:} la scheda non contiene regole di progressione del
+    carico. Il carico varia da una sessione all'altra perché il PT lo
+    inserisce sessione per sessione in PT-05. Il sistema non calcola
+    il carico. Lo statement ammette che il carico e le
+    serie/ripetizioni varino da una sessione di allenamento all'altra,
+    ma non indica come.
     \newline
     \textbf{Nota 3:} le sessioni di allenamento configurate in un
     blocco mensile rappresentano un pattern settimanale: si ripetono
     per ogni settimana della durata del blocco. Per esempio, un
     blocco di 4 settimane con 3 sessioni configurate genera 12
-    sessioni di allenamento quando la scheda viene assegnata a un
+    sessioni di allenamento quando il PT assegna la scheda a un
     atleta (caso d'uso PT-05). Una sessione non è legata a un giorno
     della settimana: ha solo una posizione nel blocco. Un blocco
     contiene al massimo 7 sessioni, una per ogni giorno della

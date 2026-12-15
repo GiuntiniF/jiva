@@ -31,8 +31,7 @@
         \item l'elenco degli appuntamenti e delle richieste
           di appuntamento dell'atleta, con data, ora e stato.
       \end{itemize}
-    \item Il PT può premere il pulsante "Assegna nuova Scheda" per
-      assegnare una nuova scheda all'atleta.
+    \item Il PT preme il pulsante "Assegna nuova Scheda".
     \item Il flusso continua dal passo 3 del caso d'uso PT-05.
   } \\ \hline
   \ucaltflow{
@@ -41,12 +40,13 @@
     - Il flusso termina. \newline
     \textbf{5a. Personalizzazione di una scheda già assegnata} \newline
     - Invece di assegnare una nuova scheda, il PT preme su una scheda
-    confermata dell'elenco delle schede assegnate, per modificarne le
-    sessioni di allenamento limitatamente a quell'atleta. \newline
+    confermata dell'elenco delle schede assegnate. Il PT vuole
+    modificare le sessioni di allenamento solo per quell'atleta.
+    \newline
     - Il flusso continua dal passo 3 del caso d'uso PT-09. \newline
     \textbf{5b. Ripresa di un'assegnazione in bozza} \newline
-    - Il PT preme su un'assegnazione segnalata come bozza, per
-    completarne i carichi. \newline
+    - Il PT preme su un'assegnazione in bozza per completare i
+    carichi. \newline
     - Il flusso continua dal flusso alternativo 2a del caso
     d'uso PT-05. \newline
     \textbf{5c. Cessazione del rapporto con l'atleta} \newline
@@ -57,18 +57,18 @@
     \textbf{Nota 1:} tutte le informazioni della pagina di dettaglio
     sono in sola lettura. Lo statement assegna al PT solo la
     visualizzazione dei dettagli dei propri atleti. L'inserimento e
-    la modifica dei dati anagrafici spettano invece all'Atleta (caso
+    la modifica dei dati anagrafici spettano invece all'atleta (caso
     d'uso A-04).\newline
     \textbf{Nota 2:} gli elenchi di schede, appuntamenti e richieste
-    possono essere vuoti. In tal caso il sistema mostra la sezione
+    possono essere vuoti. In questo caso il sistema mostra la sezione
     vuota, senza cambiare il flusso.\newline
-    \textbf{Nota 3:} il dettaglio mostra l'elenco delle schede
-    assegnate anche per un altro motivo: permette al PT di
-    verificare, prima di assegnarne una nuova con PT-05, che gli
-    intervalli temporali delle schede dell'atleta non si
-    sovrappongano.\newline
+    \textbf{Nota 3:} l'elenco delle schede assegnate ha anche un altro
+    scopo. Prima di assegnare una nuova scheda con PT-05, il PT
+    controlla che gli intervalli di date delle schede dell'atleta non
+    si sovrappongano.\newline
     \textbf{Nota 4:} il PT vede solo i propri atleti. L'elenco
-    corrisponde agli atleti associati al PT autenticato.
+    contiene gli atleti che hanno un rapporto PT-Atleta attivo con il
+    PT autenticato.
   } \\ \hline
 \end{xltabular}
 \end{document}
