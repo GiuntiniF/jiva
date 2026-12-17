@@ -19,7 +19,8 @@
 \usepackage{listings}
 \usepackage{lineno}
 \usepackage{csquotes}
-\input{macros/terminalBox}
+% T1 serve alle virgolette « » di \enquote, che in OT1 escono come ≪ ≫.
+\usepackage[T1]{fontenc}
 \usepackage[italian]{babel}
 
 \input{macros/useCaseMacros}
@@ -34,7 +35,7 @@
   \fancyhf{}%
 }
 
-\title{[Nome Applicativo]}
+\title{Jiva}
 \author{Giuntini Francesco}
 
 \begin{document}
@@ -42,7 +43,7 @@
 
 \fancyhf{}
 \fancyhead[L]{Giuntini Francesco}
-\fancyhead[R]{[Nome Applicativo]}
+\fancyhead[R]{Jiva}
 \fancyfoot[R]{ \large \bf \thepage\ \centering}%
 
 \newpage

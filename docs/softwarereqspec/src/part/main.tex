@@ -2,7 +2,7 @@
 
 \section{Introduzione}
 \subsection{Scopo del documento}
-Questo documento specifica i requisiti di [Nome Applicativo], il backend di un
+Questo documento specifica i requisiti di Jiva, il backend di un
 applicativo per Personal Trainer. Il documento descrive gli attori del
 sistema, i concetti del dominio e i casi d'uso.
 
@@ -51,44 +51,118 @@ Il sistema ha due attori:
   \item[PT] Personal Trainer. È l'utente che offre il servizio e che
     usa l'applicativo per gestire i propri atleti.
   \item[Atleta] L'utente finale che riceve il servizio dal PT.
+  \item[Dati anagrafici] I dati personali di un utente: nome, cognome
+    ed email. Per l'atleta comprendono anche la data di nascita. Il
+    sistema calcola l'età dell'atleta dalla data di nascita.
+  \item[Dati fisici] L'altezza e il peso dell'atleta. Il PT usa questi
+    dati per stabilire i carichi.
   \item[Scheda] Il piano di allenamento. Raggruppa uno o più blocchi
-    mensili. Il PT può assegnare la stessa scheda a più atleti.
+    mensili. Il PT può assegnare la stessa scheda a più atleti. La
+    scheda non contiene i carichi.
+  \item[Scheda configurata] Una scheda che ha almeno un blocco
+    mensile. Ogni blocco ha almeno una sessione di allenamento. Ogni
+    sessione ha almeno un esercizio. Il PT può assegnare solo una
+    scheda configurata.
   \item[Blocco mensile] Il mese di allenamento di una scheda. Dura un
-    numero di settimane scelto dal PT, di norma quattro. Contiene le
-    sessioni di allenamento di quel mese.
+    numero di settimane scelto dal PT, di norma quattro. Contiene da
+    una a sette sessioni di allenamento. Le sessioni si ripetono in
+    ogni settimana del blocco.
   \item[Sessione di allenamento] L'insieme di esercizi che l'atleta
-    esegue in un giorno di allenamento.
+    esegue in un giorno di allenamento. La sessione non è legata a un
+    giorno della settimana: ha solo una posizione nel blocco mensile.
+  \item[Catalogo degli esercizi] L'elenco predefinito degli esercizi,
+    con il nome e il gruppo muscolare. Il PT sceglie da questo elenco
+    gli esercizi di una sessione. Il catalogo è in sola lettura.
   \item[Esercizio] Il singolo movimento che l'atleta esegue in una
-    sessione di allenamento. È descritto dal nome, dal gruppo
-    muscolare, dalle serie, dalle ripetizioni, dal tempo di recupero e
-    dalla variante di esecuzione.
+    sessione di allenamento. Il PT sceglie l'esercizio dal catalogo
+    degli esercizi. Il PT indica le serie, le ripetizioni, il tempo di
+    recupero e, se presente, la variante di esecuzione.
+  \item[Serie] Un gruppo di ripetizioni consecutive di un esercizio.
+    Tra una serie e l'altra l'atleta recupera.
+  \item[Ripetizioni] Il numero di volte in cui l'atleta esegue il
+    movimento in una serie. Il PT indica un numero fisso, un
+    intervallo oppure l'esecuzione al cedimento, cioè finché l'atleta
+    non riesce a eseguire un'altra ripetizione.
+  \item[Tempo di recupero] La pausa tra una serie e l'altra, in
+    secondi.
+  \item[Variante di esecuzione] Un modo particolare di eseguire un
+    esercizio: il superset, il drop-set o il rest-pause.
+  \item[Superset] Un gruppo di esercizi che l'atleta esegue uno dopo
+    l'altro. Un passaggio su tutti gli esercizi del gruppo è un giro.
+    Gli esercizi di un superset hanno lo stesso numero di serie, cioè
+    il numero di giri. Il tempo di recupero dell'ultimo esercizio è il
+    recupero tra un giro e l'altro.
+  \item[Drop-set] Una variante in cui l'atleta, alla fine di una
+    serie, riduce il carico e continua senza pausa. La parte della
+    serie con il carico ridotto è la discesa. Il sistema calcola il
+    carico della discesa con il moltiplicatore che il PT indica. Un
+    drop-set ha una sola discesa.
+  \item[Rest-pause] Una variante in cui l'atleta divide una serie in
+    miniserie. Tra una miniserie e l'altra l'atleta fa una breve
+    pausa. Il PT indica la durata della pausa.
   \item[Carico] Il peso che l'atleta solleva in un esercizio. Il PT lo
     inserisce per ciascun esercizio di ciascuna sessione, al momento
-    dell'assegnazione.
+    dell'assegnazione. Il carico non è il peso dell'atleta, che fa
+    parte dei dati fisici.
   \item[Assegnazione] Il legame tra una scheda e un atleta. Contiene la
     data di inizio, la data di fine e i carichi di quell'atleta.
+    L'assegnazione si articola in settimane. È in bozza oppure
+    confermata.
+  \item[Intervallo di date] Il periodo di un'assegnazione, dalla data
+    di inizio alla data di fine. Il sistema calcola la data di fine
+    dalla data di inizio e dalla durata dei blocchi mensili. Gli
+    intervalli di date di due assegnazioni confermate dello stesso
+    atleta non si sovrappongono.
+  \item[Settimana] Una settimana di allenamento di un'assegnazione.
+    Contiene le sessioni di allenamento del blocco mensile, con i
+    valori prescritti a quell'atleta. Ogni sessione e ogni esercizio
+    della scheda compaiono una volta in ogni settimana del blocco. Per
+    esempio, un blocco di 4 settimane con 3 sessioni dà 12 sessioni.
+    Per questo i termini sessione ed esercizio indicano sia
+    l'elemento della scheda sia la sua ripetizione in una settimana.
+    Rispetto alla data odierna, una settimana è trascorsa, corrente o
+    successiva.
   \item[Bozza] Lo stato di un'assegnazione che il PT non ha ancora
-    confermato. L'atleta non vede le assegnazioni in bozza.
-  \item[Personalizzazione] La modifica dei valori di un esercizio
-    limitata a una singola assegnazione.
+    confermato. L'atleta non vede le assegnazioni in bozza. Una bozza
+    può avere carichi mancanti.
+  \item[Assegnazione confermata] Un'assegnazione che il PT ha
+    confermato, con tutti i carichi. L'atleta vede solo le
+    assegnazioni confermate. Il PT personalizza solo le assegnazioni
+    confermate.
+  \item[Stato della scheda assegnata] Lo stato di un'assegnazione
+    rispetto alla data odierna: programmata, in corso o terminata. Il
+    sistema ricava lo stato dall'intervallo di date. Lo stato non
+    dipende dalla bozza o dalla conferma dell'assegnazione.
+  \item[Valore base] Il valore di un esercizio senza
+    personalizzazione. Il carico base è il carico che il PT inserisce
+    al momento dell'assegnazione. Le serie, le ripetizioni e il tempo
+    di recupero base sono quelli della scheda.
+  \item[Personalizzazione] La modifica del carico, delle serie, delle
+    ripetizioni o del tempo di recupero di un esercizio. Vale per una
+    sola settimana di un'assegnazione confermata. Non modifica la
+    scheda. Non ha effetto sugli altri atleti che seguono la stessa
+    scheda.
   \item[Richiesta di appuntamento] La richiesta con cui l'Atleta chiede
-    al PT un allenamento in comune. Contiene la data, l'ora e la
-    motivazione. Il PT la conferma o la rifiuta.
+    al PT un allenamento in comune. Contiene la palestra, la data,
+    l'ora e la motivazione. La richiesta è in attesa finché il PT non
+    la conferma o la rifiuta.
   \item[Appuntamento] L'allenamento in comune tra il PT e l'Atleta, in
-    una data e a un'ora stabilite. Nasce da una richiesta di
-    appuntamento confermata.
+    una palestra, in una data e a un'ora stabilite. Nasce da una
+    richiesta di appuntamento confermata.
   \item[Palestra] Il luogo fisico in cui il PT lavora e in cui
     l'Atleta si allena. Un PT può essere associato a più palestre e
     un Atleta può essere iscritto a più palestre.
   \item[Rapporto PT-Atleta] Il legame tra un PT e un atleta che il PT
     segue. Nasce con la registrazione dell'atleta. Contiene la data di
-    inizio e, se terminato, la data di fine.
+    inizio e, se terminato, la data di fine. Il rapporto è attivo
+    finché non ha una data di fine.
   \item[Associazione PT-Palestra] Il legame tra un PT e una palestra
     in cui lavora. Contiene la data di inizio e, se terminata, la
-    data di fine.
+    data di fine. L'associazione è attiva finché non ha una data di
+    fine.
   \item[Iscrizione] Il legame tra un Atleta e una palestra a cui è
     iscritto. Contiene la data di inizio e, se terminata, la data di
-    fine.
+    fine. L'iscrizione è attiva finché non ha una data di fine.
 \end{description}
 
 \newpage
@@ -456,7 +530,7 @@ scheda, date e carichi. Un indicatore in alto mostra il passo corrente.
 La figura \ref{fig:mockupPT05Dettaglio} mostra la pagina di dettaglio
 di un atleta (passi 1 e 2). La pagina divide i dati in tre tab:
 Schede, Appuntamenti e Profilo. Il tab Schede elenca le schede
-assegnate con il periodo e lo stato. Un'assegnazione in bozza ha il
+assegnate con l'intervallo di date e lo stato. Un'assegnazione in bozza ha il
 pulsante \enquote{Riprendi} (flusso alternativo 2a) e il pulsante per
 scartarla (flusso alternativo 2b). Il pulsante \enquote{Assegna nuova
 Scheda} avvia il caso d'uso.
@@ -485,7 +559,7 @@ La figura \ref{fig:mockupPT05Date} mostra il form delle date (passi 5
 e 6). Il PT inserisce la data di inizio. Il sistema calcola la data di
 fine dal numero di blocchi mensili (Nota 3). Nella figura l'intervallo
 si sovrappone a una scheda confermata. Il sistema mostra il nome e il
-periodo della scheda in conflitto (flusso alternativo 6a).
+intervallo di date della scheda in conflitto (flusso alternativo 6a).
 
 \begin{figure}[H]
   \centering
@@ -527,7 +601,7 @@ non conferma l'assegnazione, che resta in bozza.
 \end{figure}
 
 La figura \ref{fig:mockupPT05Conferma} mostra la conferma
-dell'assegnazione (passi 10 e 11). Il sistema mostra il periodo della
+dell'assegnazione (passi 10 e 11). Il sistema mostra l'intervallo di date della
 scheda e conferma l'invio dell'email all'atleta.
 
 \begin{figure}[H]
@@ -569,7 +643,7 @@ La figura \ref{fig:mockupPT08Schede} mostra la pagina di dettaglio di
 un atleta (passo 4). In alto il sistema mostra il nome, l'età,
 l'altezza, il peso e le palestre dell'atleta. La pagina divide gli
 altri dati in tre tab: Schede, Appuntamenti e Profilo. Il tab Schede
-elenca le schede assegnate con il nome, il periodo e lo stato. Il
+elenca le schede assegnate con il nome, l'intervallo di date e lo stato. Il
 sistema segnala le assegnazioni in bozza. Il pulsante \enquote{Assegna
 nuova Scheda} continua con il caso d'uso PT-05 (passi 5 e 6). Il PT
 preme su una scheda confermata per personalizzarla (flusso alternativo
@@ -617,7 +691,7 @@ confermata.
 
 La figura \ref{fig:mockupPT09Assegnazione} mostra il dettaglio
 dell'assegnazione (passo 3). In alto il sistema mostra il nome della
-scheda, lo stato e il periodo di validità. Il sistema elenca le
+scheda, lo stato e l'intervallo di date. Il sistema elenca le
 settimane di allenamento, divise per blocco mensile. Il sistema
 evidenzia la settimana corrente e segnala le settimane trascorse. Per
 ogni settimana con personalizzazioni il sistema indica il numero di
@@ -633,10 +707,10 @@ esercizi personalizzati. Il PT preme su una settimana (passo 4).
 La figura \ref{fig:mockupPT09Settimana} mostra le sessioni di
 allenamento della settimana scelta (passo 5). Per ogni esercizio il
 sistema mostra le serie e le ripetizioni, il tempo di recupero e il
-peso previsti per l'atleta. Per un valore personalizzato il sistema
+carico previsti per l'atleta. Per un valore personalizzato il sistema
 mostra la personalizzazione e, sotto, il valore base (Nota 1). Il
-sistema indica gli esercizi di un superset. Il peso del drop-set
-dipende dal peso dell'esercizio. I pulsanti in basso aprono la
+sistema indica gli esercizi di un superset. Il carico del drop-set
+dipende dal carico dell'esercizio. I pulsanti in basso aprono la
 settimana precedente e la settimana successiva. Il PT preme su un
 esercizio (passo 6).
 
@@ -651,7 +725,7 @@ esercizio (passo 6).
 La figura \ref{fig:mockupPT09Form} mostra il form di un esercizio
 personalizzato (passo 7). In alto il sistema mostra i valori base
 dell'esercizio. Sotto ogni campo il sistema indica il valore base. Il
-PT può cambiare il peso, il numero di serie, il tempo di recupero e le
+PT può cambiare il carico, il numero di serie, il tempo di recupero e le
 ripetizioni di ogni serie. Il pulsante \enquote{Salva} è disattivato
 finché il PT non cambia un valore. L'esercizio è personalizzato,
 quindi il sistema mostra il pulsante \enquote{Ripristina} (flusso
@@ -697,7 +771,7 @@ salvataggio e l'invio dell'email all'atleta.
 \end{figure}
 
 La figura \ref{fig:mockupPT09NonValidi} mostra il form quando i dati
-non sono validi (flusso alternativo 9a). Il PT cancella il peso e
+non sono validi (flusso alternativo 9a). Il PT cancella il carico e
 preme il pulsante \enquote{Salva}. Il sistema mostra il messaggio
 \enquote{Controllare i dati inseriti} e segnala il campo non valido.
 Il sistema non salva la personalizzazione.
@@ -757,7 +831,8 @@ sezione \ref{sec:controllers} lo descrive in dettaglio.
 
 Il package \texttt{Business Logic} contiene la logica applicativa. Implementa
 i casi d'uso del sistema. Dipende dal package \texttt{Domain Model} e dal
-package \texttt{DAO}.
+package \texttt{DAO}. La sezione \ref{sec:businessLogic} lo descrive
+in dettaglio.
 
 Il package \texttt{Domain Model} contiene le classi che rappresentano
 le entità del sistema e le regole di dominio.
@@ -767,7 +842,8 @@ descrive in dettaglio.
 Il package \texttt{DAO} (Data Access Object) gestisce l'accesso ai dati.
 Dipende dal package \texttt{Domain Model} per costruire gli oggetti di
 dominio a partire dai dati letti. Comunica con il database (\texttt{DB}) per
-leggere e scrivere i dati.
+leggere e scrivere i dati. La sezione \ref{sec:dao} lo descrive in
+dettaglio.
 
 % \sloppy manda a capo i nomi lunghi in \texttt, che altrimenti
 % escono dal margine.
@@ -788,16 +864,16 @@ sottopackage.
   \label{fig:packageDiagramDomainModel}
 \end{figure}
 
-Le sezioni seguenti descrivono i sottopackage nello stesso ordine della
-Business Logic. Ogni sezione mostra il diagramma delle classi
-del sottopackage. I diagrammi non mostrano i metodi get e set degli
+Le sezioni seguenti descrivono i sottopackage. Ogni sezione mostra il
+diagramma delle classi del sottopackage. I diagrammi non mostrano i metodi get e set degli
 attributi e delle associazioni.
 
 \subsubsection{User}
 Il sottopackage contiene gli utenti del sistema. La classe astratta
 \texttt{User} definisce i dati anagrafici e le credenziali comuni.
 Le classi \texttt{PT} e \texttt{Athlete} specializzano \texttt{User}.
-La classe \texttt{PTAssignment} rappresenta il rapporto PT-Atleta. La classe \texttt{PasswordResetToken} rappresenta
+La classe \texttt{PTAssignment} rappresenta il rapporto PT-Atleta. La
+classe \texttt{PasswordResetToken} rappresenta
 il token che l'utente usa per recuperare la password.
 
 \begin{figure}[H]
@@ -1602,7 +1678,8 @@ aggiorna il carico della discesa con il campo
 \texttt{weightMultiplier} della view. Il server calcola di nuovo i
 carichi delle discese (\texttt{dropWeights}) a ogni caricamento del
 form. La UI precompila ogni sessione con i carichi della stessa sessione
-nella settimana precedente (Nota 1 di PT-05). Il PT invia i carichi con il pulsante
+nella settimana precedente (Nota 1 di PT-05). Il PT invia i carichi
+con il pulsante
 \enquote{Assegna Scheda} (figura \ref{fig:sdPT05Conferma}).
 
 \begin{figure}[H]
@@ -1765,7 +1842,7 @@ serie nuove. Una serie nuova ha le ripetizioni base nella stessa
 posizione. Se la scheda non ha una serie in quella posizione, la serie
 nuova ha le ripetizioni dell'ultima serie. Il metodo salva una
 personalizzazione solo se il risultato è diverso dal valore base. Il
-peso e il tempo di recupero non cambiano.
+carico e il tempo di recupero non cambiano.
 
 \begin{figure}[H]
   \centering
@@ -1779,10 +1856,56 @@ peso e il tempo di recupero non cambiano.
 \newpage
 \section{Utilizzo dell'IA nel progetto}
 Questo progetto usa Claude Code, un agente di intelligenza
-artificiale a riga di comando. Claude Code aiuta a impaginare questo
-documento e lo riformula in Italiano Tecnico Semplificato. Claude Code
-controlla anche il documento per trovare errori. L'autore rivede a
-mano ogni modifica di Claude Code. Durante la progettazione della
-Business Logic, dopo la scrittura dei template dei casi d'uso,
-l'autore ha usato Claude per trovare tutti i casi da implementare come
-metodi della Business Logic.
+artificiale a riga di comando. L'autore rivede a mano ogni modifica di
+Claude Code. I paragrafi seguenti descrivono gli usi di Claude Code
+nell'ordine in cui sono comparsi nel progetto.
+
+\paragraph{Revisione del disegno dei diagrammi UML.} Claude Code
+legge il file del modello di Gaphor e le immagini esportate dei
+diagrammi. Claude Code controlla la notazione grafica e la leggibilità
+dei diagrammi, per esempio la direzione delle frecce e dei rombi, la
+posizione delle molteplicità, gli elementi sovrapposti e l'ortografia
+dei nomi. Claude Code scrive un elenco di ritocchi e l'autore li
+applica a mano in Gaphor. Alla fine Claude Code rilegge il file per
+controllare i ritocchi.
+
+\paragraph{Impaginazione e Italiano Tecnico Semplificato.} Claude Code
+aiuta a impaginare questo documento in \LaTeX{} e riformula il testo in
+Italiano Tecnico Semplificato. Claude Code controlla anche il documento
+per trovare errori, per esempio frasi ambigue, termini usati in modo
+diverso e riferimenti sbagliati tra le sezioni.
+
+\paragraph{Analisi della documentazione esistente.} Prima di ogni
+nuova fase del progetto, Claude Code legge la documentazione già
+scritta: i template dei casi d'uso, le sezioni di questo documento e
+il modello UML di Gaphor. Claude Code confronta questi documenti e
+trova le incoerenze tra di loro, per esempio un caso d'uso che non ha
+un metodo corrispondente nella Business Logic, oppure un termine che
+cambia da una sezione all'altra. Claude Code scrive i risultati in un
+piano, cioè un file Markdown con l'elenco delle modifiche da fare.
+L'autore legge il piano, prende le decisioni sui punti aperti e
+approva le modifiche. Claude Code non modifica il modello UML: l'autore
+applica a mano in Gaphor le modifiche al modello. In questo modo
+ogni fase parte da una documentazione coerente con le fasi
+precedenti.
+
+\paragraph{Script di supporto al documento.} Claude Code ha scritto
+uno script Python che esporta in PDF tutti i diagrammi del modello di
+Gaphor per questo documento. In seguito Claude Code ha scritto anche
+lo script che fa gli screenshot dei mockup.
+
+\paragraph{Mockup dell'interfaccia.} Claude Code ha generato i mockup
+della sezione \enquote{Mockup dell'interfaccia} a partire dai
+template dei casi d'uso. Per ogni caso d'uso, Claude Code scrive un
+prototipo HTML usa e getta con la libreria React Mantine. Il prototipo
+mostra ogni passo del flusso principale e i flussi alternativi del
+caso d'uso. Uno script Playwright apre i prototipi in un browser e
+fa gli screenshot che questo documento include.
+
+\paragraph{Coerenza dopo una modifica trasversale.} Quando una
+decisione cambia più documenti, Claude Code trova tutti i punti da
+aggiornare. Per esempio, alla rimozione del caso d'uso di
+duplicazione della scheda, Claude Code ha cercato i riferimenti nei
+template dei casi d'uso, in questo documento e nei prototipi, e ha
+rinumerato il caso d'uso successivo. L'autore ha tolto il caso d'uso
+dal modello di Gaphor.
