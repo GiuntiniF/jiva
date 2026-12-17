@@ -3,8 +3,8 @@
 Status: done
 
 Revisione del 2026-11-10: confronto tra le sezioni Architettura, Domain
-Model, Business Logic e DAO di `docs/softwarereqspec/src/part/main.tex` e il
-modello `docs/softwarereqspec/src/diagrams/class/domain_model.gaphor`.
+Model, Business Logic e DAO di `docs/srs/part/main.tex` e il
+modello `model/domain_model.gaphor`.
 
 Le modifiche al `.gaphor` le applichi tu in Gaphor. Le modifiche alla SRS
 vanno scritte in Italiano Tecnico Semplificato. I numeri di riga si

@@ -12,15 +12,15 @@
 
 # I PDF sono per lo più output di compilazione, quindi ignorati di
 # default. Fanno eccezione i PDF che sono sorgenti/risorse a tutti
-# gli effetti: i diagrammi esportati da Gaphor con export_diagrams.py
-# (una cartella per sezione: class/, BusinessLogic/, DAO/, ...; usati
+# gli effetti: i diagrammi esportati da Gaphor con model/export_diagrams.py
+# (in docs/srs/figure/, una cartella per sezione: class/, BusinessLogic/, DAO/, ...; usati
 # come figure nel documento) e la traccia del progetto.
 *.pdf
-!docs/softwarereqspec/src/diagrams/*/*.pdf
+!docs/srs/figure/*/*.pdf
 !docs/statement/*.pdf
 
-# Cache di Python (script di supporto come export_diagrams.py e
-# .scratch/controllers/genera_controllers.py).
+# Cache di Python (script di supporto come model/export_diagrams.py e
+# tools/genera_controllers.py).
 __pycache__/
 
 # Copie del modello scritte da genera_controllers.py e
@@ -28,3 +28,6 @@ __pycache__/
 # domain_model.gaphor, non vanno committate.
 *.controllers.gaphor
 *.pt09-superset.gaphor
+
+# Worktree di Claude Code.
+.claude/worktrees/
