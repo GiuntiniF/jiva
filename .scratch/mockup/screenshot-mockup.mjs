@@ -1,9 +1,12 @@
-// Screenshot dei mockup di U-02 e PT-09 per la SRS: 960 px di larghezza in scala 2, tema chiaro,
+// Screenshot dei mockup per la SRS: 960 px di larghezza in scala 2, tema chiaro,
 // senza la barra del prototipo (data-prototype-bar). Usa gli HTML a file singolo già generati.
 //
 // Uso, dalla radice del repo:
 //   npm i --prefix /tmp/pw playwright-core
-//   PLAYWRIGHT_DIR=/tmp/pw node .scratch/mockup/screenshot-u02-pt09.mjs [u02|pt09]
+//   PLAYWRIGHT_DIR=/tmp/pw node .scratch/mockup/screenshot-mockup.mjs [u01|u02|pt08|pt09]
+// PT-04 e PT-05 non sono coperti. Per le modali di PT-04 (pt04-05, pt04-06) serve una viewport alta 900,
+// perché la modale sta a 5dvh dall'alto, e il padding del body da ripristinare a 16 px: lo scroll lock lo azzera.
+// Il prototipo PT-05 è più avanti degli screenshot: ha il menu "…" accanto ad "Assegna nuova Scheda".
 // Il browser è il Chromium di sistema (CHROMIUM, predefinito /usr/bin/chromium).
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -18,17 +21,38 @@ const only = process.argv[2];
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM ?? "/usr/bin/chromium" });
 
-async function open(uc, html) {
+// pad: margine sotto il contenuto, in px CSS. I prototipi lasciano 96 px per la barra in basso
+// (padding-bottom del contenitore principale); gli screenshot di U-01, PT-04, PT-05 e PT-08 sono
+// ritagliati a 32 px sotto il contenuto, arrotondando per eccesso. Quelli di U-02 e PT-09 tengono i 96 px.
+async function open(uc, html, { pad = 96 } = {}) {
   const page = await browser.newPage({ viewport: { width: 960, height: 400 }, deviceScaleFactor: 2, colorScheme: "light", reducedMotion: "reduce" });
   await page.goto(pathToFileURL(path.join(MOCKUPS, uc, html)).href);
+  const clip = () => page.evaluate((pad) => {
+    const main = document.querySelector('[style*="padding-bottom: calc(6rem"]');
+    return { x: 0, y: 0, width: innerWidth, height: Math.ceil(main.getBoundingClientRect().bottom + scrollY - 96 + pad) };
+  }, pad);
   // Le notifiche restano aperte qualche secondo: si vedono solo negli screenshot che le chiedono.
   const shot = async (name, { toasts = false } = {}) => {
     await page.waitForTimeout(400);
     const hide = "[data-prototype-bar]" + (toasts ? "" : ", .mantine-Notifications-root");
-    await page.screenshot({ path: path.join(MOCKUPS, uc, "screens", name + ".png"), fullPage: true, animations: "disabled", style: `${hide}{display:none!important}` });
+    await page.screenshot({ path: path.join(MOCKUPS, uc, "screens", name + ".png"), fullPage: true, animations: "disabled", style: `${hide}{display:none!important}`, ...(pad === 96 ? {} : { clip: await clip() }) });
     console.log(`${uc}/screens/${name}.png`);
   };
   return { page, shot };
+}
+
+if (!only || only === "u01") {
+  const { page: p, shot } = await open("U-01", "prototype-u01-mantine.html", { pad: 32 });
+  // Il menu della barra compila il form senza dare il focus ai campi.
+  const fill = async (name) => {
+    await p.locator("[data-prototype-bar]").getByRole("button", { name: "Compila il form…" }).click();
+    await p.getByRole("menuitem", { name, exact: true }).click();
+  };
+  await fill("Atleta");
+  await shot("u01-01-login"); // passi 1, 2, 3 e 4
+  await fill("Password errata (5a)");
+  await p.getByRole("button", { name: "Accedi", exact: true }).click();
+  await shot("u01-02-credenziali-non-valide"); // flusso 5a
 }
 
 if (!only || only === "u02") {
@@ -57,6 +81,23 @@ if (!only || only === "u02") {
   await bar("Apri l'email");
   await p.getByRole("button", { name: "Reimposta la password" }).click();
   await shot("u02-07-link-non-valido"); // flussi 6a e 9b
+}
+
+if (!only || only === "pt08") {
+  const { page: p, shot } = await open("PT-08", "prototype-pt08-mantine.html", { pad: 32 });
+  const bar = (name) => p.locator("[data-prototype-bar]").getByRole("button", { name }).click();
+  await shot("pt08-01-elenco-atleti"); // passi 1 e 2
+  await bar("Nessun atleta");
+  await shot("pt08-02-nessun-atleta"); // flusso 2a
+  await bar("Con atleti");
+  await p.getByRole("row").filter({ hasText: "mario.rossi@mail.it" }).click();
+  await shot("pt08-03-dettaglio-schede"); // passo 4
+  // Il mouse si sposta dal tab, altrimenti il tab resta evidenziato dall'hover.
+  const tab = async (name) => { await p.getByRole("tab", { name }).click(); await p.mouse.move(0, 0); };
+  await tab("Appuntamenti");
+  await shot("pt08-04-dettaglio-appuntamenti"); // passo 4
+  await tab("Profilo");
+  await shot("pt08-05-dettaglio-profilo"); // passo 4
 }
 
 if (!only || only === "pt09") {
