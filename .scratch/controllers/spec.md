@@ -118,8 +118,8 @@ associazioni, e non scrive mai il file originale (Q24).
 1. In Gaphor salva il modello (o chiudi senza salvare se non ti serve), poi
    chiudilo.
 2. Dalla radice del repo:
-   `gaphor exec .scratch/controllers/genera_controllers.py`
-3. Apri in Gaphor `docs/softwarereqspec/src/diagrams/class/domain_model.controllers.gaphor`
+   `gaphor exec tools/genera_controllers.py`
+3. Apri in Gaphor `model/domain_model.controllers.gaphor`
    e controlla le classi nel browser del modello, sotto `Controllers`.
 4. Se va bene, chiudi Gaphor e sostituisci l'originale con il comando che
    lo script stampa (`mv … domain_model.gaphor`).

@@ -4,11 +4,11 @@ Stato verificato il 2026-12-13.
 
 Legenda:
 
-- `[x]` presente: gli screenshot sono nel repo e la SRS li include (`docs/softwarereqspec/src/part/main.tex`, sezione *Mockup dell'interfaccia*).
+- `[x]` presente: gli screenshot sono nel repo e la SRS li include (`docs/srs/part/main.tex`, sezione *Mockup dell'interfaccia*).
 - `[~]` parziale: esiste il prototipo Mantine, ma la SRS non ha gli screenshot, oppure il prototipo non copre tutta la voce.
 - `[ ]` mancante.
 
-Cartella dei mockup: `docs/softwarereqspec/src/diagrams/Mockups/<caso d'uso>/`.
+Cartella dei mockup: `mockup/<caso d'uso>/`.
 Stile per i nuovi mockup: prototipo Mantine nello stile di PT-05 (variante A, dettaglio atleta a tab), in una sola versione.
 
 ## Riepilogo
@@ -41,7 +41,7 @@ Stile per i nuovi mockup: prototipo Mantine nello stile di PT-05 (variante A, de
   - Form con email e password, pulsante "Accedi" e link "Password dimenticata?".
   - Dalla SRS: un solo messaggio di errore "Email o password non validi" (flusso 5a). Al primo accesso l'atleta va ad A-01 (flusso 6a, vedi M-12).
 - [x] **M-02: Recupero password (`U-02`)**
-  - Presente: `Mockups/U-02/screens/u02-01…07` (SRS, figure `fig:mockupU02Richiesta` … `fig:mockupU02LinkNonValido`), dal prototipo `Mockups/U-02/prototype-u02-mantine/`. Screenshot fatti con `.scratch/mockup/screenshot-u02-pt09.mjs`.
+  - Presente: `Mockups/U-02/screens/u02-01…07` (SRS, figure `fig:mockupU02Richiesta` … `fig:mockupU02LinkNonValido`), dal prototipo `Mockups/U-02/prototype-u02-mantine/`. Screenshot fatti con `tools/screenshot-mockup.mjs`.
   - Da rifare dopo il merge di `worktree-standard-requisiti-non-funzionali`: `u02-04` e `u02-05` mostrano la regola della password di `main` (maiuscola, minuscola, numero), non quella di RNF-SIC-02. Basta rilanciare lo script con `u02`.
   - Form dell'email con pulsante "Invia" e messaggio di conferma dell'invio, sempre uguale anche se l'email non è registrata (flusso 4a).
   - Form della nuova password (inserimento e conferma) con pulsante "Reimposta Password".

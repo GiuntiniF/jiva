@@ -20,7 +20,7 @@ che lo dice (unica modifica alle specifiche chiuse).
 
 ## 1. Gaphor — lo fa l'utente
 
-`docs/softwarereqspec/src/diagrams/class/domain_model.gaphor` ha già
+`model/domain_model.gaphor` ha già
 modifiche non committate (±63 righe), e nella stessa cartella c'è un
 `domain_model.gaphor.rotto.bak` non tracciato. Conviene sistemare queste due
 cose prima di iniziare.
@@ -36,7 +36,7 @@ cose prima di iniziare.
    PT-10 7a)».
 5. Use case diagram: rinomina «PT-17: Cessazione Rapporto con un Atleta» in
    «PT-16: Cessazione Rapporto con un Atleta».
-6. Esporta: `uv run docs/softwarereqspec/src/diagrams/export_diagrams.py`
+6. Esporta: `uv run model/export_diagrams.py`
    (rigenera BusinessLogic, Controllers e `Use_Case_Diagram.pdf`).
 
 Nessun sequence diagram e nessuna classe del Domain Model rappresentano

@@ -1,6 +1,6 @@
 # Fix del modello di dominio
 
-File da modificare: `docs/softwarereqspec/src/diagrams/class/domain_model.gaphor` (Gaphor 3.3.2).
+File da modificare: `model/domain_model.gaphor` (Gaphor 3.3.2).
 
 Analisi del 2026-09-11. Ogni punto è stato verificato sull'XML del file e sugli export PNG dei diagrammi. Le modifiche vanno applicate a mano in Gaphor. Alla fine il file va riletto per controllarle.
 
@@ -332,7 +332,7 @@ Il vincolo sulla `Superset` con almeno due attività è nella voce 1.1. I vincol
 - [ ] `_BusinessLogic` è vuoto: non inviarlo, oppure eliminalo.
 - [ ] `_Domain Model` (3323×1835 px, con linee lunghe tra i package) non si legge su una pagina A4. Valuta di ridurlo ai soli package e alle loro relazioni, e di mandare i dettagli con i diagrammi per package. Attenzione: in questo diagramma, trascinare una classe dentro o fuori da un riquadro ne cambia il package.
 - [ ] Esporta i diagrammi. Il PDF è vettoriale e resta nitido anche rimpicciolito, quindi è il formato migliore da inviare o da includere nella SRS:
-  `gaphor export -u -f pdf -o <cartella> docs/softwarereqspec/src/diagrams/class/domain_model.gaphor`
+  `gaphor export -u -f pdf -o <cartella> model/domain_model.gaphor`
   Per i PNG usa `-f png`.
 
 ## Verifica

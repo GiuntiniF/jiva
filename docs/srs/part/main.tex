@@ -1,0 +1,1788 @@
+\part{Software Requirements Specification}
+
+\section{Introduzione}
+\subsection{Scopo del documento}
+Questo documento specifica i requisiti di [Nome Applicativo], il backend di un
+applicativo per Personal Trainer. Il documento descrive gli attori del
+sistema, i concetti del dominio e i casi d'uso.
+
+\subsection{Descrizione del progetto}
+L'applicativo digitalizza la gestione degli atleti di un Personal
+Trainer, che opera in una o più palestre. Il PT crea le schede di
+allenamento e le assegna ai propri atleti. Il PT e i suoi atleti
+fissano inoltre gli appuntamenti di allenamento in comune, presso una
+delle palestre a cui l'atleta è iscritto.
+
+Il sistema ha due attori:
+\begin{itemize}
+  \item \textbf{PT}: offre il servizio. Si associa alle palestre in
+    cui lavora. Registra i propri atleti e li iscrive alle palestre.
+    Crea le schede e le assegna agli atleti. Gestisce le richieste di
+    appuntamento che riceve dagli atleti.
+  \item \textbf{Atleta}: riceve il servizio dal PT, presso una o più
+    palestre a cui è iscritto. Consulta le schede che il PT gli ha
+    assegnato. Richiede gli appuntamenti con il PT.
+\end{itemize}
+
+% \subsubsection{Struttura di una scheda}
+% Una scheda ha tre livelli:
+% \begin{itemize}
+%   \item la scheda contiene uno o più blocchi mensili;
+%   \item ogni blocco mensile contiene le sessioni di allenamento di
+%     quattro settimane;
+%   \item ogni sessione di allenamento contiene gli esercizi da eseguire.
+% \end{itemize}
+% La scheda definisce quali esercizi l'atleta esegue e come li esegue,
+% cioè le serie, le ripetizioni, il tempo di recupero e la variante di
+% esecuzione. La scheda non definisce i carichi.
+%
+% \subsubsection{Riuso di una scheda}
+% Il PT può assegnare la stessa scheda a più atleti. Il PT inserisce i
+% carichi al momento dell'assegnazione, perché il carico è specifico
+% dell'atleta. Il PT indica anche la data di inizio. Il sistema calcola
+% la data di fine dal numero di blocchi mensili della scheda.
+%
+% Il PT può modificare i valori prescritti a un singolo atleta con la
+% personalizzazione. La personalizzazione non modifica la scheda e non ha
+% effetto sugli altri atleti che seguono la stessa scheda.
+
+\subsection{Definizioni e abbreviazioni}
+\begin{description}
+  \item[PT] Personal Trainer. È l'utente che offre il servizio e che
+    usa l'applicativo per gestire i propri atleti.
+  \item[Atleta] L'utente finale che riceve il servizio dal PT.
+  \item[Scheda] Il piano di allenamento. Raggruppa uno o più blocchi
+    mensili. Il PT può assegnare la stessa scheda a più atleti.
+  \item[Blocco mensile] Il mese di allenamento di una scheda. Dura un
+    numero di settimane scelto dal PT, di norma quattro. Contiene le
+    sessioni di allenamento di quel mese.
+  \item[Sessione di allenamento] L'insieme di esercizi che l'atleta
+    esegue in un giorno di allenamento.
+  \item[Esercizio] Il singolo movimento che l'atleta esegue in una
+    sessione di allenamento. È descritto dal nome, dal gruppo
+    muscolare, dalle serie, dalle ripetizioni, dal tempo di recupero e
+    dalla variante di esecuzione.
+  \item[Carico] Il peso che l'atleta solleva in un esercizio. Il PT lo
+    inserisce per ciascun esercizio di ciascuna sessione, al momento
+    dell'assegnazione.
+  \item[Assegnazione] Il legame tra una scheda e un atleta. Contiene la
+    data di inizio, la data di fine e i carichi di quell'atleta.
+  \item[Bozza] Lo stato di un'assegnazione che il PT non ha ancora
+    confermato. L'atleta non vede le assegnazioni in bozza.
+  \item[Personalizzazione] La modifica dei valori di un esercizio
+    limitata a una singola assegnazione.
+  \item[Richiesta di appuntamento] La richiesta con cui l'Atleta chiede
+    al PT un allenamento in comune. Contiene la data, l'ora e la
+    motivazione. Il PT la conferma o la rifiuta.
+  \item[Appuntamento] L'allenamento in comune tra il PT e l'Atleta, in
+    una data e a un'ora stabilite. Nasce da una richiesta di
+    appuntamento confermata.
+  \item[Palestra] Il luogo fisico in cui il PT lavora e in cui
+    l'Atleta si allena. Un PT può essere associato a più palestre e
+    un Atleta può essere iscritto a più palestre.
+  \item[Rapporto PT-Atleta] Il legame tra un PT e un atleta che il PT
+    segue. Nasce con la registrazione dell'atleta. Contiene la data di
+    inizio e, se terminato, la data di fine.
+  \item[Associazione PT-Palestra] Il legame tra un PT e una palestra
+    in cui lavora. Contiene la data di inizio e, se terminata, la
+    data di fine.
+  \item[Iscrizione] Il legame tra un Atleta e una palestra a cui è
+    iscritto. Contiene la data di inizio e, se terminata, la data di
+    fine.
+\end{description}
+
+\newpage
+\section{Progettazione}
+\subsection{Diagramma dei casi d'uso}
+La figura \ref{fig:diagrammacasiduso} mostra i casi d'uso del sistema e
+gli attori che li eseguono.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{figure/Use_Case_Diagram.pdf}
+  \caption{Diagramma dei casi d'uso}
+  \label{fig:diagrammacasiduso}
+\end{figure}
+
+Il diagramma raggruppa i casi d'uso per attore primario. I casi d'uso
+U-01 (Login) e U-02 (Recupero Password) sono comuni ai due attori. I
+casi d'uso PT-07 e A-05 hanno lo stesso scopo, come i casi d'uso PT-14
+e A-06. Ogni caso d'uso mostra all'attore solo gli appuntamenti o le
+palestre che lo riguardano.
+
+Le sezioni seguenti descrivono ciascun caso d'uso con un template. Il
+codice del caso d'uso indica l'attore primario: U per i casi d'uso
+comuni, PT per il Personal Trainer, A per l'Atleta.
+
+\subsection{Template dei casi d'uso comuni}
+\subsubsection{U-01: Login}
+\subfile{../casi-d-uso/comuni/src/U-01-login}
+
+\subsubsection{U-02: Recupero Password}
+\subfile{../casi-d-uso/comuni/src/U-02-recuperoPassword}
+
+\subsection{Template dei casi d'uso del PT}
+\subsubsection{PT-01: Registrazione PT}
+\subfile{../casi-d-uso/pt/src/PT-01-registrazionePT}
+
+\subsubsection{PT-02: Registrazione nuovo Atleta}
+\subfile{../casi-d-uso/pt/src/PT-02-registrazioneAtleta}
+
+\subsubsection{PT-03: Creazione nuova Scheda}
+\subfile{../casi-d-uso/pt/src/PT-03-creazioneScheda}
+
+\subsubsection{PT-04: Configurazione Sessioni di Allenamento in una Scheda}
+\subfile{../casi-d-uso/pt/src/PT-04-configurazioneSessioni}
+
+\subsubsection{PT-05: Assegnazione Scheda a un Atleta}
+\subfile{../casi-d-uso/pt/src/PT-05-assegnazioneScheda}
+
+\subsubsection{PT-06: Gestione Richiesta di Appuntamento}
+\subfile{../casi-d-uso/pt/src/PT-06-gestioneRichiestaAppuntamento}
+
+\subsubsection{PT-07: Visualizzazione Appuntamenti}
+\subfile{../casi-d-uso/pt/src/PT-07-visualizzazioneAppuntamenti}
+
+\subsubsection{PT-08: Visualizzazione Atleti}
+\subfile{../casi-d-uso/pt/src/PT-08-visualizzazioneAtleti}
+
+\subsubsection{PT-09: Personalizzazione di una Scheda Assegnata}
+\subfile{../casi-d-uso/pt/src/PT-09-personalizzazioneScheda}
+
+\subsubsection{PT-10: Modifica Scheda}
+\subfile{../casi-d-uso/pt/src/PT-10-modificaScheda}
+
+\subsubsection{PT-11: Cancellazione Scheda}
+\subfile{../casi-d-uso/pt/src/PT-11-cancellazioneScheda}
+
+\subsubsection{PT-12: Registrazione Palestra}
+\subfile{../casi-d-uso/pt/src/PT-12-registrazionePalestra}
+
+\subsubsection{PT-13: Associazione a una Palestra}
+\subfile{../casi-d-uso/pt/src/PT-13-associazionePalestra}
+
+\subsubsection{PT-14: Visualizzazione Palestre}
+\subfile{../casi-d-uso/pt/src/PT-14-visualizzazionePalestre}
+
+\subsubsection{PT-15: Cessazione Associazione con una Palestra}
+\subfile{../casi-d-uso/pt/src/PT-15-cessazioneRapportoPalestra}
+
+\subsubsection{PT-16: Cessazione Rapporto con un Atleta}
+\subfile{../casi-d-uso/pt/src/PT-16-cessazioneRapportoAtleta}
+
+\subsection{Template dei casi d'uso dell'Atleta}
+\subsubsection{A-01: Completamento Profilo}
+\subfile{../casi-d-uso/atleta/src/A-01-completamentoProfilo}
+
+\subsubsection{A-02: Richiesta Appuntamento}
+\subfile{../casi-d-uso/atleta/src/A-02-richiestaAppuntamento}
+
+\subsubsection{A-03: Visualizzazione Schede Assegnate}
+\subfile{../casi-d-uso/atleta/src/A-03-visualizzazioneSchede}
+
+\subsubsection{A-04: Modifica Dati Anagrafici}
+\subfile{../casi-d-uso/atleta/src/A-04-modificaDatiAnagrafici}
+
+\subsubsection{A-05: Visualizzazione Appuntamenti}
+\subfile{../casi-d-uso/atleta/src/A-05-visualizzazioneAppuntamenti}
+
+\subsubsection{A-06: Visualizzazione Palestre}
+\subfile{../casi-d-uso/atleta/src/A-06-visualizzazionePalestre}
+
+\subsection{Mockup dell'interfaccia}
+Questa sezione mostra i mockup dell'interfaccia per alcuni casi d'uso.
+I mockup spiegano i passi dei casi d'uso. Non definiscono l'aspetto
+finale dell'applicazione. Le figure usano dati di esempio: l'atleta è
+Mario Rossi e la scheda è \enquote{Forza avanzata}.
+
+\subsubsection{U-01: Login}
+Le figure seguenti mostrano il flusso principale del caso d'uso U-01
+e il flusso alternativo 5a. La pagina è uguale per il PT e per
+l'atleta.
+
+La figura \ref{fig:mockupU01Login} mostra la pagina di login (passi
+1, 2 e 3). Il sistema mostra il form con l'email e la password.
+L'icona nel campo della password mostra o nasconde la password. Il
+pulsante \enquote{Accedi} invia le credenziali (passo 4). Se le
+credenziali sono valide, il sistema indirizza l'utente alla propria
+area (passo 6). Al primo accesso il sistema indirizza l'atleta al caso
+d'uso A-01 (flusso alternativo 6a). Il link \enquote{Password
+dimenticata?} continua con il caso d'uso U-02.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/U-01/screens/u01-01-login.png}
+  \caption{Mockup della pagina di login (U-01, passi 1, 2, 3 e 4)}
+  \label{fig:mockupU01Login}
+\end{figure}
+
+La figura \ref{fig:mockupU01Errore} mostra il form quando le
+credenziali non sono valide (flusso alternativo 5a). Il sistema mostra
+il messaggio \enquote{Email o password non validi} e segnala insieme i
+due campi. Il messaggio è lo stesso quando l'email non è registrata e
+quando la password non corrisponde. Il sistema mantiene l'email e
+svuota il campo della password.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/U-01/screens/u01-02-credenziali-non-valide.png}
+  \caption{Mockup del login con credenziali non valide (U-01, flusso
+  alternativo 5a)}
+  \label{fig:mockupU01Errore}
+\end{figure}
+
+\subsubsection{U-02: Recupero Password}
+Le figure seguenti mostrano il flusso principale del caso d'uso U-02
+e i flussi alternativi 4a, 6a, 9a e 9b. Le pagine sono uguali per il
+PT e per l'atleta. L'utente non è autenticato, quindi l'intestazione
+non contiene il menu.
+
+La figura \ref{fig:mockupU02Richiesta} mostra il form di inserimento
+dell'email (passi 2 e 3). L'utente apre il form con il link
+\enquote{Password dimenticata?} della pagina di login (passo 1).
+L'utente inserisce la propria email e preme il pulsante
+\enquote{Invia}. Il link \enquote{Torna al login} riporta l'utente al
+caso d'uso U-01.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/U-02/screens/u02-01-richiesta.png}
+  \caption{Mockup del form di inserimento dell'email (U-02, passi 2 e 3)}
+  \label{fig:mockupU02Richiesta}
+\end{figure}
+
+La figura \ref{fig:mockupU02Invio} mostra il messaggio che conferma
+l'invio dell'email (passo 5). Il messaggio indica che il link vale
+un'ora. Il messaggio è lo stesso quando l'email non è registrata
+(flusso alternativo 4a). Così il messaggio non indica quali email
+sono registrate nel sistema.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/U-02/screens/u02-02-invio.png}
+  \caption{Mockup della conferma dell'invio dell'email (U-02, passo
+  5, flusso alternativo 4a)}
+  \label{fig:mockupU02Invio}
+\end{figure}
+
+La figura \ref{fig:mockupU02Email} mostra l'email che l'utente riceve
+(passo 6). L'email non è una pagina dell'applicazione. L'email
+contiene il link di reimpostazione e indica l'ora di scadenza del
+link. Dopo l'uso il link non è più valido.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/U-02/screens/u02-03-email.png}
+  \caption{Mockup dell'email con il link di reimpostazione (U-02, passo 6)}
+  \label{fig:mockupU02Email}
+\end{figure}
+
+La figura \ref{fig:mockupU02NuovaPassword} mostra il form di
+inserimento della nuova password (passi 7 e 8). Sotto il campo della
+nuova password il sistema indica i requisiti della password. L'utente
+inserisce la nuova password due volte e preme il pulsante
+\enquote{Reimposta Password}. L'icona nei campi mostra o nasconde la
+password.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/U-02/screens/u02-04-nuova-password.png}
+  \caption{Mockup del form della nuova password (U-02, passi 7 e 8)}
+  \label{fig:mockupU02NuovaPassword}
+\end{figure}
+
+La figura \ref{fig:mockupU02NonValida} mostra il form quando la nuova
+password non è valida (flusso alternativo 9a). Il sistema mostra il
+messaggio \enquote{Controllare i dati inseriti} ed elenca i requisiti
+non rispettati. Se le due password sono diverse, il sistema lo indica
+nello stesso messaggio. Il sistema segnala i campi non validi.
+L'utente corregge i dati nello stesso form (passo 7).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/U-02/screens/u02-05-password-non-valida.png}
+  \caption{Mockup della nuova password non valida (U-02, flusso alternativo 9a)}
+  \label{fig:mockupU02NonValida}
+\end{figure}
+
+La figura \ref{fig:mockupU02Reimpostata} mostra la pagina di login
+dopo la reimpostazione (passo 10). Il sistema mostra il messaggio
+\enquote{Password reimpostata}. L'utente accede con la nuova password
+(caso d'uso U-01).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/U-02/screens/u02-06-password-reimpostata.png}
+  \caption{Mockup della pagina di login dopo la reimpostazione (U-02, passo 10)}
+  \label{fig:mockupU02Reimpostata}
+\end{figure}
+
+La figura \ref{fig:mockupU02LinkNonValido} mostra la pagina del link
+non valido (flussi alternativi 6a e 9b). Il sistema mostra questa
+pagina quando il link è scaduto o è già stato usato. Il sistema la
+mostra anche quando il link scade dopo il passo 7. Il pulsante
+\enquote{Torna al login} apre la pagina di login. Da lì il link
+\enquote{Password dimenticata?} riprende il caso d'uso dal passo 1.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/U-02/screens/u02-07-link-non-valido.png}
+  \caption{Mockup del link non valido o scaduto (U-02, flussi
+  alternativi 6a e 9b)}
+  \label{fig:mockupU02LinkNonValido}
+\end{figure}
+
+\subsubsection{PT-04: Configurazione Sessioni di Allenamento in una Scheda}
+Le figure seguenti mostrano il flusso principale del caso d'uso PT-04
+e alcuni flussi alternativi. Ogni passo ha una pagina. In alto il
+percorso indica la scheda, il blocco mensile e la sessione correnti.
+
+La figura \ref{fig:mockupPT04Blocchi} mostra la pagina di
+configurazione della scheda (passi 1 e 2). Il sistema mostra l'elenco
+dei blocchi mensili. Per ogni blocco mostra la durata, il numero di
+sessioni e le sessioni di allenamento. Una riga indica quanti
+allenamenti genera il blocco quando il PT assegna la scheda (Nota 3).
+Il pulsante \enquote{Aggiungi Blocco Mensile} aggiunge un blocco in
+coda alla scheda (flusso alternativo 2b). Il menu di ogni blocco
+contiene \enquote{Modifica Durata} (flusso alternativo 2d) ed
+\enquote{Elimina Blocco} (flusso alternativo 2e). Il pulsante
+\enquote{Aggiungi Sessione} aggiunge una sessione al blocco (flusso
+alternativo 2c). Il sistema non mostra il pulsante quando il blocco ha
+7 sessioni (flusso alternativo 2f).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{../../mockup/PT-04/screens/pt04-01-blocchi.png}
+  \caption{Mockup dell'elenco dei blocchi mensili (PT-04, passi 1 e 2)}
+  \label{fig:mockupPT04Blocchi}
+\end{figure}
+
+La figura \ref{fig:mockupPT04Sessione} mostra il dettaglio di una
+sessione di allenamento (passi 3 e 4). Per ogni esercizio la tabella
+mostra le serie, le ripetizioni, il recupero e le note. Gli esercizi
+di un superset hanno la stessa lettera. Il recupero del superset è
+sull'ultimo esercizio. Il drop-set è una riga sotto l'esercizio, con
+il moltiplicatore del carico. Il PT preme su un esercizio per
+modificarlo (flusso alternativo 5a). Il pulsante \enquote{Rimuovi}
+rimuove l'esercizio (flusso alternativo 5c). Il pulsante
+\enquote{Elimina Sessione} elimina la sessione (flusso alternativo
+4a). I pulsanti in basso aprono un'altra sessione del blocco (flusso
+alternativo 5b).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/PT-04/screens/pt04-02-sessione.png}
+  \caption{Mockup del dettaglio di una sessione di allenamento
+  (PT-04, passi 3 e 4)}
+  \label{fig:mockupPT04Sessione}
+\end{figure}
+
+La figura \ref{fig:mockupPT04Catalogo} mostra il catalogo degli
+esercizi (passi 5, 6 e 7). L'aggiunta di un esercizio ha due passi:
+scelta dal catalogo e dettagli. Un indicatore in alto mostra il passo
+corrente. Il PT cerca un esercizio per nome o per muscolo e filtra per
+gruppo muscolare. Il sistema segnala gli esercizi che sono già nella
+sessione. Il PT non può modificare il catalogo (Nota 4).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/PT-04/screens/pt04-03-catalogo.png}
+  \caption{Mockup del catalogo degli esercizi (PT-04, passi 5, 6 e 7)}
+  \label{fig:mockupPT04Catalogo}
+\end{figure}
+
+La figura \ref{fig:mockupPT04Form} mostra il form dei dettagli
+dell'esercizio (passi 8, 9 e 10). Il PT inserisce il numero di serie,
+le ripetizioni e il recupero in secondi. Le ripetizioni sono un numero
+fisso, un intervallo oppure l'esecuzione al cedimento. Le ripetizioni
+possono essere diverse per ogni serie. Il PT sceglie anche la variante
+di esecuzione e inserisce le note. Il form non chiede il carico (Nota
+1). Nella figura il PT ha scelto il superset. Il sistema chiede gli
+altri esercizi del superset e le loro ripetizioni (variazione 9a). Per
+il drop-set il sistema chiede il moltiplicatore di ogni discesa. Per
+il rest-pause chiede la pausa tra le miniserie.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{../../mockup/PT-04/screens/pt04-04-form-superset.png}
+  \caption{Mockup del form dei dettagli dell'esercizio con un
+  superset (PT-04, passi 8, 9 e 10, variazione 9a)}
+  \label{fig:mockupPT04Form}
+\end{figure}
+
+La figura \ref{fig:mockupPT04Rimozione} mostra la rimozione di un
+esercizio (flusso alternativo 5c). L'esercizio fa parte di un
+superset. Il sistema chiede conferma e avvisa che rimuove anche
+l'altro esercizio del superset.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/PT-04/screens/pt04-05-rimozione-superset.png}
+  \caption{Mockup della rimozione di un esercizio in un superset
+  (PT-04, flusso alternativo 5c)}
+  \label{fig:mockupPT04Rimozione}
+\end{figure}
+
+La figura \ref{fig:mockupPT04Blocco} mostra una scheda senza blocchi
+mensili (flusso alternativo 2a). Il PT ha premuto \enquote{Aggiungi
+Blocco Mensile}. Il sistema mostra il form della durata del blocco, in
+numero di settimane.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/PT-04/screens/pt04-06-nuovo-blocco.png}
+  \caption{Mockup del form della durata di un nuovo blocco mensile
+  (PT-04, flusso alternativo 2a)}
+  \label{fig:mockupPT04Blocco}
+\end{figure}
+
+La figura \ref{fig:mockupPT04SolaLettura} mostra una scheda con
+almeno un'assegnazione (flusso alternativo 1a). Il sistema mostra la
+scheda in sola lettura, con un messaggio che dice che la scheda non è
+modificabile. La pagina non contiene i pulsanti di modifica.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{../../mockup/PT-04/screens/pt04-07-sola-lettura.png}
+  \caption{Mockup di una scheda assegnata in sola lettura (PT-04,
+  flusso alternativo 1a)}
+  \label{fig:mockupPT04SolaLettura}
+\end{figure}
+
+\subsubsection{PT-05: Assegnazione Scheda a un Atleta}
+Le figure seguenti mostrano il flusso principale del caso d'uso PT-05
+e alcuni flussi alternativi. L'assegnazione ha tre passi: scelta della
+scheda, date e carichi. Un indicatore in alto mostra il passo corrente.
+
+La figura \ref{fig:mockupPT05Dettaglio} mostra la pagina di dettaglio
+di un atleta (passi 1 e 2). La pagina divide i dati in tre tab:
+Schede, Appuntamenti e Profilo. Il tab Schede elenca le schede
+assegnate con il periodo e lo stato. Un'assegnazione in bozza ha il
+pulsante \enquote{Riprendi} (flusso alternativo 2a) e il pulsante per
+scartarla (flusso alternativo 2b). Il pulsante \enquote{Assegna nuova
+Scheda} avvia il caso d'uso.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/PT-05/screens/pt05-01-dettaglio-atleta.png}
+  \caption{Mockup del dettaglio di un atleta (PT-05, passi 1 e 2)}
+  \label{fig:mockupPT05Dettaglio}
+\end{figure}
+
+La figura \ref{fig:mockupPT05Schede} mostra la lista delle schede del
+PT (passi 3 e 4). Il sistema segnala le schede non configurate. Nella
+figura il PT ha premuto su una scheda non configurata. Il sistema non
+permette di sceglierla e mostra un messaggio (flusso alternativo 4b).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/PT-05/screens/pt05-02-scelta-scheda.png}
+  \caption{Mockup della scelta della scheda (PT-05, passi 3 e 4,
+  flusso alternativo 4b)}
+  \label{fig:mockupPT05Schede}
+\end{figure}
+
+La figura \ref{fig:mockupPT05Date} mostra il form delle date (passi 5
+e 6). Il PT inserisce la data di inizio. Il sistema calcola la data di
+fine dal numero di blocchi mensili (Nota 3). Nella figura l'intervallo
+si sovrappone a una scheda confermata. Il sistema mostra il nome e il
+periodo della scheda in conflitto (flusso alternativo 6a).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/PT-05/screens/pt05-03-date-sovrapposizione.png}
+  \caption{Mockup del form delle date con una sovrapposizione (PT-05,
+  passi 5 e 6, flusso alternativo 6a)}
+  \label{fig:mockupPT05Date}
+\end{figure}
+
+La figura \ref{fig:mockupPT05Carichi} mostra il form dei carichi
+(passi 7 e 8). Il PT sceglie il blocco mensile e la settimana. Per
+ogni sessione il form elenca gli esercizi con le serie, le ripetizioni
+e il recupero. Il sistema precompila la settimana 2 con i carichi della
+settimana 1. I carichi precompilati sono in corsivo finché il PT non li
+modifica (Nota 1). Nella figura il PT ha modificato il carico dello
+squat. Il sistema calcola il carico del drop-set con il moltiplicatore
+della variante (Nota 2). Il pulsante \enquote{Salva e continua dopo}
+salva l'assegnazione in bozza (flusso alternativo 8a).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{../../mockup/PT-05/screens/pt05-04-form-carichi.png}
+  \caption{Mockup del form dei carichi (PT-05, passi 7 e 8)}
+  \label{fig:mockupPT05Carichi}
+\end{figure}
+
+La figura \ref{fig:mockupPT05Mancanti} mostra il controllo dei carichi
+alla conferma (flusso alternativo 9a). Il PT preme \enquote{Assegna
+Scheda}, ma manca il carico di almeno un esercizio. Il sistema elenca
+le settimane incomplete e segna in rosso il campo vuoto. Il sistema
+non conferma l'assegnazione, che resta in bozza.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{../../mockup/PT-05/screens/pt05-05-carichi-mancanti.png}
+  \caption{Mockup dei carichi incompleti alla conferma (PT-05, flusso
+  alternativo 9a)}
+  \label{fig:mockupPT05Mancanti}
+\end{figure}
+
+La figura \ref{fig:mockupPT05Conferma} mostra la conferma
+dell'assegnazione (passi 10 e 11). Il sistema mostra il periodo della
+scheda e conferma l'invio dell'email all'atleta.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/PT-05/screens/pt05-06-conferma.png}
+  \caption{Mockup della conferma dell'assegnazione (PT-05, passi 10 e 11)}
+  \label{fig:mockupPT05Conferma}
+\end{figure}
+
+\subsubsection{PT-08: Visualizzazione Atleti}
+Le figure seguenti mostrano il flusso principale del caso d'uso PT-08
+e il flusso alternativo 2a. Le figure usano anche altri atleti di
+esempio.
+
+La figura \ref{fig:mockupPT08Elenco} mostra l'elenco degli atleti del
+PT (passi 1 e 2). Il sistema mostra gli atleti in ordine alfabetico per
+cognome. Per ogni atleta mostra il cognome, il nome e l'email. Il PT
+preme su un atleta per aprire la pagina di dettaglio (passo 3).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/PT-08/screens/pt08-01-elenco-atleti.png}
+  \caption{Mockup dell'elenco degli atleti (PT-08, passi 1 e 2)}
+  \label{fig:mockupPT08Elenco}
+\end{figure}
+
+La figura \ref{fig:mockupPT08Vuoto} mostra l'elenco quando il PT non ha
+atleti (flusso alternativo 2a). Il sistema mostra il messaggio
+\enquote{Nessun atleta registrato}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/PT-08/screens/pt08-02-nessun-atleta.png}
+  \caption{Mockup dell'elenco senza atleti (PT-08, flusso alternativo 2a)}
+  \label{fig:mockupPT08Vuoto}
+\end{figure}
+
+La figura \ref{fig:mockupPT08Schede} mostra la pagina di dettaglio di
+un atleta (passo 4). In alto il sistema mostra il nome, l'età,
+l'altezza, il peso e le palestre dell'atleta. La pagina divide gli
+altri dati in tre tab: Schede, Appuntamenti e Profilo. Il tab Schede
+elenca le schede assegnate con il nome, il periodo e lo stato. Il
+sistema segnala le assegnazioni in bozza. Il pulsante \enquote{Assegna
+nuova Scheda} continua con il caso d'uso PT-05 (passi 5 e 6). Il PT
+preme su una scheda confermata per personalizzarla (flusso alternativo
+5a). Il pulsante \enquote{Riprendi} riprende un'assegnazione in bozza
+(flusso alternativo 5b). Il menu accanto al pulsante di assegnazione
+contiene \enquote{Termina Rapporto} (flusso alternativo 5c).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/PT-08/screens/pt08-03-dettaglio-schede.png}
+  \caption{Mockup delle schede nel dettaglio di un atleta (PT-08, passo 4)}
+  \label{fig:mockupPT08Schede}
+\end{figure}
+
+La figura \ref{fig:mockupPT08Appuntamenti} mostra il tab Appuntamenti
+(passo 4). Il sistema elenca gli appuntamenti e le richieste di
+appuntamento dell'atleta con la data, l'ora e lo stato.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/PT-08/screens/pt08-04-dettaglio-appuntamenti.png}
+  \caption{Mockup degli appuntamenti nel dettaglio di un atleta
+  (PT-08, passo 4)}
+  \label{fig:mockupPT08Appuntamenti}
+\end{figure}
+
+La figura \ref{fig:mockupPT08Profilo} mostra il tab Profilo (passo 4).
+Il sistema mostra i dati anagrafici, i dati fisici e le palestre
+dell'atleta. Tutti i dati sono in sola lettura (Nota 1).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/PT-08/screens/pt08-05-dettaglio-profilo.png}
+  \caption{Mockup del profilo nel dettaglio di un atleta (PT-08, passo 4)}
+  \label{fig:mockupPT08Profilo}
+\end{figure}
+
+\subsubsection{PT-09: Personalizzazione di una Scheda Assegnata}
+Le figure seguenti mostrano il flusso principale del caso d'uso PT-09
+e i flussi alternativi 4a, 7a e 9a. Le figure usano anche le schede
+di esempio \enquote{Mantenimento}, in corso, e \enquote{Forza base},
+terminata. I passi 1 e 2 sono nella figura
+\ref{fig:mockupPT08Schede}: nel tab Schede il PT preme su una scheda
+confermata.
+
+La figura \ref{fig:mockupPT09Assegnazione} mostra il dettaglio
+dell'assegnazione (passo 3). In alto il sistema mostra il nome della
+scheda, lo stato e il periodo di validità. Il sistema elenca le
+settimane di allenamento, divise per blocco mensile. Il sistema
+evidenzia la settimana corrente e segnala le settimane trascorse. Per
+ogni settimana con personalizzazioni il sistema indica il numero di
+esercizi personalizzati. Il PT preme su una settimana (passo 4).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/PT-09/screens/pt09-01-assegnazione.png}
+  \caption{Mockup del dettaglio di un'assegnazione (PT-09, passo 3)}
+  \label{fig:mockupPT09Assegnazione}
+\end{figure}
+
+La figura \ref{fig:mockupPT09Settimana} mostra le sessioni di
+allenamento della settimana scelta (passo 5). Per ogni esercizio il
+sistema mostra le serie e le ripetizioni, il tempo di recupero e il
+peso previsti per l'atleta. Per un valore personalizzato il sistema
+mostra la personalizzazione e, sotto, il valore base (Nota 1). Il
+sistema indica gli esercizi di un superset. Il peso del drop-set
+dipende dal peso dell'esercizio. I pulsanti in basso aprono la
+settimana precedente e la settimana successiva. Il PT preme su un
+esercizio (passo 6).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{../../mockup/PT-09/screens/pt09-02-settimana.png}
+  \caption{Mockup delle sessioni di allenamento di una settimana
+  (PT-09, passi 4 e 5)}
+  \label{fig:mockupPT09Settimana}
+\end{figure}
+
+La figura \ref{fig:mockupPT09Form} mostra il form di un esercizio
+personalizzato (passo 7). In alto il sistema mostra i valori base
+dell'esercizio. Sotto ogni campo il sistema indica il valore base. Il
+PT può cambiare il peso, il numero di serie, il tempo di recupero e le
+ripetizioni di ogni serie. Il pulsante \enquote{Salva} è disattivato
+finché il PT non cambia un valore. L'esercizio è personalizzato,
+quindi il sistema mostra il pulsante \enquote{Ripristina} (flusso
+alternativo 7a). Il pulsante cancella le personalizzazioni
+dell'esercizio e lo riporta ai valori base.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/PT-09/screens/pt09-03-form-personalizzato.png}
+  \caption{Mockup del form di un esercizio personalizzato (PT-09,
+  passi 6 e 7, flusso alternativo 7a)}
+  \label{fig:mockupPT09Form}
+\end{figure}
+
+La figura \ref{fig:mockupPT09Superset} mostra il form di un esercizio
+di un superset (passo 8). Il PT cambia il numero di serie da 3 a 4. Il
+sistema avvisa che il numero di serie vale anche per gli altri
+esercizi del superset (Nota 5). L'esercizio non è l'ultimo del
+superset: il tempo di recupero è il passaggio all'esercizio
+successivo, con valore base 0 secondi.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/PT-09/screens/pt09-04-form-superset.png}
+  \caption{Mockup del form di un esercizio di un superset (PT-09,
+  passo 8, Nota 5)}
+  \label{fig:mockupPT09Superset}
+\end{figure}
+
+La figura \ref{fig:mockupPT09Salvataggio} mostra la settimana dopo il
+salvataggio (passi 9, 10 e 11). Il sistema registra la
+personalizzazione, mostra di nuovo la settimana ed evidenzia
+l'esercizio modificato. Il sistema applica lo stesso numero di serie
+all'altro esercizio del superset (Nota 5). Una notifica conferma il
+salvataggio e l'invio dell'email all'atleta.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{../../mockup/PT-09/screens/pt09-05-salvataggio.png}
+  \caption{Mockup della settimana dopo il salvataggio (PT-09, passi
+  9, 10 e 11, Nota 5)}
+  \label{fig:mockupPT09Salvataggio}
+\end{figure}
+
+La figura \ref{fig:mockupPT09NonValidi} mostra il form quando i dati
+non sono validi (flusso alternativo 9a). Il PT cancella il peso e
+preme il pulsante \enquote{Salva}. Il sistema mostra il messaggio
+\enquote{Controllare i dati inseriti} e segnala il campo non valido.
+Il sistema non salva la personalizzazione.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../../mockup/PT-09/screens/pt09-06-dati-non-validi.png}
+  \caption{Mockup del form con dati non validi (PT-09, flusso alternativo 9a)}
+  \label{fig:mockupPT09NonValidi}
+\end{figure}
+
+La figura \ref{fig:mockupPT09Trascorsa} mostra una settimana
+trascorsa (Nota 2). Il sistema mostra i valori della settimana, ma il
+PT non può aprire il form degli esercizi. Un messaggio indica che il
+PT può modificare solo la settimana corrente e le settimane
+successive.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{../../mockup/PT-09/screens/pt09-07-settimana-trascorsa.png}
+  \caption{Mockup di una settimana trascorsa in sola lettura (PT-09, Nota 2)}
+  \label{fig:mockupPT09Trascorsa}
+\end{figure}
+
+La figura \ref{fig:mockupPT09Terminata} mostra il dettaglio di una
+scheda terminata (flusso alternativo 4a). Tutte le settimane sono
+trascorse. Il sistema mostra il messaggio \enquote{Scheda terminata:
+non ci sono settimane modificabili}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{../../mockup/PT-09/screens/pt09-08-scheda-terminata.png}
+  \caption{Mockup del dettaglio di una scheda terminata (PT-09,
+  flusso alternativo 4a)}
+  \label{fig:mockupPT09Terminata}
+\end{figure}
+
+\newpage
+\section{Implementazione}
+\subsection{Architettura di Sistema}
+La figura \ref{fig:systemArchitecture} mostra l'architettura del sistema. Il
+sistema è diviso in package. Ogni package rappresenta uno strato
+dell'architettura. Le frecce tratteggiate indicano le dipendenze tra i
+package.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{figure/SystemArchitecture.pdf}
+  \caption{Architettura di Sistema}
+  \label{fig:systemArchitecture}
+\end{figure}
+
+Il package \texttt{Controllers} riceve le richieste e le inoltra al package
+\texttt{Business Logic}. Dipende dal package \texttt{Business Logic} e dal
+package \texttt{Domain Model}. Legge gli oggetti di dominio, li passa ai
+service e li restituisce al chiamante, ma non ne cambia lo stato. La
+sezione \ref{sec:controllers} lo descrive in dettaglio.
+
+Il package \texttt{Business Logic} contiene la logica applicativa. Implementa
+i casi d'uso del sistema. Dipende dal package \texttt{Domain Model} e dal
+package \texttt{DAO}.
+
+Il package \texttt{Domain Model} contiene le classi che rappresentano
+le entità del sistema e le regole di dominio.
+Non dipende da nessun altro package. La sezione \ref{sec:domainModel} lo
+descrive in dettaglio.
+
+Il package \texttt{DAO} (Data Access Object) gestisce l'accesso ai dati.
+Dipende dal package \texttt{Domain Model} per costruire gli oggetti di
+dominio a partire dai dati letti. Comunica con il database (\texttt{DB}) per
+leggere e scrivere i dati.
+
+% \sloppy manda a capo i nomi lunghi in \texttt, che altrimenti
+% escono dal margine.
+\sloppy
+\subsection{Domain Model}
+\label{sec:domainModel}
+Il package \texttt{Domain Model} contiene le classi che rappresentano le
+entità del sistema e le regole di dominio. Il package ha un sottopackage
+per ogni area del dominio: \texttt{User}, \texttt{Gym}, \texttt{Coaching},
+\texttt{Exercise} e \texttt{TrainingPlan}. Il sottopackage
+\texttt{ValueType} contiene i tipi di valore usati dagli altri
+sottopackage.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{figure/class/Package_Diagram_of_Domain_Model.pdf}
+  \caption{Package Diagram del Domain Model}
+  \label{fig:packageDiagramDomainModel}
+\end{figure}
+
+Le sezioni seguenti descrivono i sottopackage nello stesso ordine della
+Business Logic. Ogni sezione mostra il diagramma delle classi
+del sottopackage. I diagrammi non mostrano i metodi get e set degli
+attributi e delle associazioni.
+
+\subsubsection{User}
+Il sottopackage contiene gli utenti del sistema. La classe astratta
+\texttt{User} definisce i dati anagrafici e le credenziali comuni.
+Le classi \texttt{PT} e \texttt{Athlete} specializzano \texttt{User}.
+La classe \texttt{PTAssignment} rappresenta il rapporto PT-Atleta. La classe \texttt{PasswordResetToken} rappresenta
+il token che l'utente usa per recuperare la password.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/class/User.pdf}
+  \caption{Diagramma delle classi del package User}
+  \label{fig:userDomainModel}
+\end{figure}
+
+\subsubsection{Gym}
+Il sottopackage contiene la palestra. La classe \texttt{Gym}
+rappresenta la palestra, con il nome, l'indirizzo e il telefono. La
+classe \texttt{StaffAssignment} rappresenta l'associazione PT-Palestra.
+La classe \texttt{Membership} rappresenta l'iscrizione dell'atleta
+alla palestra.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/class/Gym.pdf}
+  \caption{Diagramma delle classi del package Gym}
+  \label{fig:gymDomainModel}
+\end{figure}
+
+\subsubsection{Coaching}
+Il sottopackage contiene gli appuntamenti tra il PT e l'atleta. La classe
+\texttt{Appointment} rappresenta sia la richiesta di appuntamento sia
+l'appuntamento confermato. L'attributo \texttt{status} indica lo stato
+dell'appuntamento. Il suo tipo è l'enumerazione \texttt{BookingStatus},
+con tre valori: \texttt{pending} (in attesa), \texttt{confirmed}
+(confermato) e \texttt{rejected} (rifiutato).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/class/Coaching.pdf}
+  \caption{Diagramma delle classi del package Coaching}
+  \label{fig:coachingDomainModel}
+\end{figure}
+
+\subsubsection{Exercise}
+Il sottopackage contiene il catalogo degli esercizi. La classe
+\texttt{ExerciseType} rappresenta un esercizio del catalogo. Il
+catalogo è predefinito e in sola lettura. La classe
+\texttt{Exercise} rappresenta l'esercizio prescritto in una sessione
+di allenamento e fa riferimento al relativo \texttt{ExerciseType}.
+Un \texttt{Exercise} ha un \texttt{Reps} per ciascuna serie.
+L'interfaccia \texttt{WorkoutActivity} definisce le modalità di
+composizione ed esecuzione di un esercizio. Il pattern Composite
+permette di raggruppare più esercizi in un superset
+(\texttt{Superset}). Gli \texttt{Exercise} di un \texttt{Superset}
+hanno lo stesso numero di serie, cioè il numero di giri. Il pattern
+Decorator permette di applicare
+varianti di esecuzione, come il drop-set
+(\texttt{DropSetDecorator}) o il rest-pause
+(\texttt{RestPauseDecorator}). Un drop-set ha una sola discesa: per
+avere più discese si annidano più \texttt{DropSetDecorator}.
+L'interfaccia \texttt{Reps} definisce le modalità con cui sono
+espresse le ripetizioni di una serie: un numero fisso, un intervallo
+o l'esecuzione al cedimento. La classe
+\texttt{WorkoutActivityBuilder} costruisce un
+\texttt{WorkoutActivity}. L'interfaccia
+\texttt{WorkoutActivityVisitor} permette di percorrere un
+\texttt{WorkoutActivity} con il pattern Visitor.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/class/Exercise.pdf}
+  \caption{Diagramma delle classi del package Exercise}
+  \label{fig:exerciseDomainModel}
+\end{figure}
+
+\subsubsection{TrainingPlan}
+Il sottopackage contiene la struttura della scheda di allenamento. La
+classe \texttt{TrainingPlan} rappresenta la scheda. La scheda
+raggruppa i blocchi mensili (\texttt{MonthlyBlock}). Ogni blocco
+mensile raggruppa le sessioni di allenamento
+(\texttt{TrainingSession}). La classe \texttt{PlanAssignment}
+rappresenta l'assegnazione della scheda a un atleta. L'assegnazione
+si articola nelle settimane (\texttt{Week}). Ogni settimana contiene
+gli esercizi assegnati (\texttt{AssignedExercise}). Con
+\texttt{AssignedExercise} il PT personalizza i valori prescritti per
+il singolo atleta. La personalizzazione non modifica la scheda
+originale. Il \texttt{Week} applica la personalizzazione a un suo
+\texttt{AssignedExercise}. Se l'esercizio fa parte di un superset, il
+\texttt{Week} porta gli altri esercizi del superset allo stesso numero
+di serie. Il \texttt{Week} chiede questi esercizi al
+\texttt{TrainingSession} con il metodo
+\texttt{getExercisesPerformedWith}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/class/TrainingPlan.pdf}
+  \caption{Diagramma delle classi del package TrainingPlan}
+  \label{fig:trainingPlanDomainModel}
+\end{figure}
+
+\subsubsection{ValueType}
+Il sottopackage contiene i tipi di valore usati dalle classi degli
+altri sottopackage. Il tipo di valore \texttt{Address} rappresenta
+l'indirizzo di una palestra. Il tipo di valore \texttt{Weight}
+rappresenta il carico di un esercizio e la relativa unità di misura.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/class/ValueType.pdf}
+  \caption{Diagramma delle classi del package ValueType}
+  \label{fig:valueTypeDomainModel}
+\end{figure}
+
+\subsection{Business Logic}
+\label{sec:businessLogic}
+Il package \texttt{Business Logic} implementa i casi d'uso del
+sistema. Il package ha un sottopackage per ogni area del dominio:
+\texttt{User}, \texttt{Gym}, \texttt{Coaching}, \texttt{Exercise} e
+\texttt{TrainingPlan}. Ogni sottopackage contiene uno o più service. Un
+service è una classe che raccoglie le operazioni di un'area del
+dominio. Il package \texttt{Controllers} chiama i metodi dei service.
+I service leggono e scrivono i dati con le classi del package
+\texttt{DAO}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{figure/BusinessLogic/Package_Diagram_of_Business_Logic.pdf}
+  \caption{Package Diagram della Business Logic}
+  \label{fig:businessLogic}
+\end{figure}
+
+\subsubsection{Regole comuni}
+I service seguono le regole seguenti.
+
+\paragraph{Controllo di proprietà.} Un metodo che riceve l'id di
+un'entità e l'id di un utente (\texttt{ptId} o \texttt{athleteId})
+controlla che l'entità appartenga a quell'utente. Per esempio,
+\texttt{getPlan(ptId, planId)} restituisce la scheda solo se il PT è
+il suo autore. Così un utente non legge e non modifica i dati di un
+altro utente.
+
+\paragraph{Metodi per il PT e metodi per l'Atleta.} Il PT e l'Atleta
+leggono spesso la stessa entità. In questo caso il service ha due
+metodi. Il metodo per il PT riceve \texttt{ptId} e controlla che
+l'entità riguardi un suo atleta. Il metodo per l'Atleta riceve
+\texttt{athleteId} e controlla che l'entità appartenga all'atleta.
+Esempi: \texttt{getAppointment} e \texttt{getAppointmentForAthlete},
+\texttt{getAssignment} e \texttt{getAssignmentForAthlete}.
+
+\paragraph{Id oppure oggetto.} Un metodo riceve l'oggetto
+(\texttt{pt: PT} o \texttt{athlete: Athlete}) quando crea un'entità
+che ha un'associazione verso quell'oggetto. Negli altri casi il
+metodo riceve l'id. I metodi che ricevono l'oggetto sono:
+\begin{itemize}
+  \item \texttt{GymService.associatePT}, che crea uno
+    \texttt{StaffAssignment};
+  \item \texttt{GymService.enrollAthlete}, che crea i
+    \texttt{Membership};
+  \item \texttt{CoachingService.requestAppointment}, che crea un
+    \texttt{Appointment};
+  \item \texttt{TrainingPlanService.addPlan}, che crea un
+    \texttt{TrainingPlan};
+  \item \texttt{PlanAssignmentService.addAssignment}, che crea un
+    \texttt{PlanAssignment}.
+\end{itemize}
+Il controller carica l'oggetto con i metodi \texttt{getPT},
+\texttt{getAthlete} o \texttt{getActivePT} di \texttt{UserService}.
+Fa eccezione \texttt{GymService.enrollAthlete}: lo chiama
+\texttt{UserService.registerAthlete}, che gli passa l'atleta appena
+creato. Così solo \texttt{UserService} usa \texttt{UserDAO}. Quando il metodo
+usa l'id solo per un controllo o per filtrare i dati, l'id è
+sufficiente: un oggetto richiede una lettura in più e non aggiunge
+informazioni.
+
+\paragraph{Dipendenze tra i service.} Un service usa un altro service
+solo nei casi seguenti:
+\begin{itemize}
+  \item \texttt{UserService} usa \texttt{GymService} per iscrivere
+    alle palestre l'atleta appena registrato;
+  \item \texttt{CoachingService} usa \texttt{GymService} per
+    controllare le palestre dell'atleta;
+  \item \texttt{TrainingPlanService} usa \texttt{ExerciseService} per
+    costruire le attività di una sessione;
+  \item \texttt{PlanAssignmentService} usa \texttt{UserService} per
+    controllare che il PT segua l'atleta, cioè che esista un
+    \texttt{PTAssignment} attivo.
+\end{itemize}
+
+\subsubsection{User}
+Il sottopackage contiene la classe \texttt{UserService}. Il service
+gestisce l'accesso al sistema, il recupero della password e la
+registrazione del PT e dell'atleta. Il service gestisce anche il
+profilo e i dati anagrafici dell'atleta. Il metodo
+\texttt{terminatePTAssignment} termina il rapporto tra il PT e
+l'atleta (PT-16). Il metodo imposta la data di fine del
+\texttt{PTAssignment} attivo alla data odierna. Il recupero della password
+usa un \texttt{PasswordResetToken}. Il service usa \texttt{UserDAO},
+\texttt{PTAssignmentDAO} e \texttt{PasswordResetTokenDAO}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/BusinessLogic/User.pdf}
+  \caption{Diagramma delle classi della Business Logic del package User}
+  \label{fig:userBusinessLogic}
+\end{figure}
+
+\subsubsection{Gym}
+Il sottopackage contiene la classe \texttt{GymService}. Il service
+gestisce le palestre, le associazioni PT-Palestra e le iscrizioni
+dell'atleta.
+Il service usa \texttt{GymDAO}, \texttt{StaffAssignmentDAO} e
+\texttt{MembershipDAO}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/BusinessLogic/Gym.pdf}
+  \caption{Diagramma delle classi della Business Logic del package Gym}
+  \label{fig:gymBusinessLogic}
+\end{figure}
+
+\subsubsection{Coaching}
+Il sottopackage contiene la classe \texttt{CoachingService}. Il
+service gestisce le richieste di appuntamento e gli appuntamenti.
+L'atleta invia la richiesta e il PT la conferma o la rifiuta. Il
+service usa \texttt{AppointmentDAO}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/BusinessLogic/Coaching.pdf}
+  \caption{Diagramma delle classi della Business Logic del package Coaching}
+  \label{fig:coachingBusinessLogic}
+\end{figure}
+
+\subsubsection{Exercise}
+Il sottopackage contiene la classe \texttt{ExerciseService}. Il service
+legge il catalogo degli esercizi. Il service usa
+\texttt{ExerciseTypeDAO}.
+
+I metodi della Business Logic non ricevono un
+\texttt{WorkoutActivity}, ma la sua descrizione: la classe
+\texttt{ActivitySpec}. \texttt{ActivitySpec} ha la stessa struttura ad
+albero di \texttt{WorkoutActivity}. L'attributo \texttt{kind}, di tipo
+\texttt{ActivityKind}, indica il tipo del nodo. I campi valorizzati
+dipendono da \texttt{kind}:
+\begin{itemize}
+  \item \texttt{Exercise}: \texttt{exerciseTypeId}, \texttt{reps},
+    \texttt{restTime} e \texttt{notes};
+  \item \texttt{DropSet}: \texttt{weightMultiplier} e un figlio;
+  \item \texttt{RestPause}: \texttt{restPauseTime} e un figlio;
+  \item \texttt{Superset}: due o più figli.
+\end{itemize}
+Il service converte un \texttt{ActivitySpec} in un
+\texttt{WorkoutActivity} e viceversa:
+\begin{itemize}
+  \item il metodo \texttt{createActivity} costruisce il
+    \texttt{WorkoutActivity} con il pattern Builder, cioè con la classe
+    \texttt{WorkoutActivityBuilder} del Domain Model;
+  \item il metodo \texttt{toSpec} costruisce l'\texttt{ActivitySpec}
+    con il pattern Visitor, cioè con la classe
+    \texttt{ActivitySpecVisitor}.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/BusinessLogic/Exercise.pdf}
+  \caption{Diagramma delle classi della Business Logic del package Exercise}
+  \label{fig:exerciseBusinessLogic}
+\end{figure}
+
+\subsubsection{TrainingPlan}
+Il sottopackage contiene due service. La classe
+\texttt{TrainingPlanService} gestisce le schede e la loro struttura:
+blocchi mensili, sessioni di allenamento e attività. La struttura di
+una scheda è modificabile solo se la scheda non ha assegnazioni. La
+classe \texttt{PlanAssignmentService} gestisce le assegnazioni delle
+schede agli atleti e la personalizzazione degli esercizi assegnati.
+Il tipo di valore \texttt{WeightEntry} associa un carico a un
+\texttt{AssignedExercise}. Le classi \texttt{AssignedSessionView} e
+\texttt{AssignedActivityView} rappresentano le sessioni
+dell'assegnazione con i valori della scheda e i valori dell'atleta.
+Ogni \texttt{AssignedSessionView} contiene l'id e il numero della
+settimana (\texttt{weekId} e \texttt{weekNumber}). Il metodo
+\texttt{getLoadForm} restituisce le sessioni di tutte le settimane per
+il form dei carichi. Il metodo \texttt{getAssignmentWeek} restituisce
+le sessioni di una sola settimana. La classe
+\texttt{AssignedActivityVisitor} costruisce queste classi
+con il pattern Visitor. I due service usano \texttt{TrainingPlanDAO}
+e \texttt{PlanAssignmentDAO}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/BusinessLogic/TrainingPlan.pdf}
+  \caption{Diagramma delle classi della Business Logic del package TrainingPlan}
+  \label{fig:trainingPlanBusinessLogic}
+\end{figure}
+
+\subsection{DAO}
+\label{sec:dao}
+Il package \texttt{DAO} gestisce l'accesso ai dati. Il package ha un
+sottopackage per ogni area del dominio: \texttt{User}, \texttt{Gym},
+\texttt{Coaching}, \texttt{Exercise} e \texttt{TrainingPlan}. Ogni
+sottopackage contiene un DAO per ogni classe del Domain Model che il
+sistema salva nel database.
+
+Il sottopackage \texttt{Shared} contiene l'interfaccia generica
+\texttt{DAO\textless T\textgreater}. Il parametro \texttt{T} è la
+classe del Domain Model. L'interfaccia definisce le operazioni comuni
+a tutti i DAO:
+\begin{itemize}
+  \item \texttt{create}: salva un nuovo oggetto;
+  \item \texttt{findById}: restituisce l'oggetto con l'id dato. Se
+    l'oggetto non esiste, il metodo non restituisce niente;
+  \item \texttt{update}: salva le modifiche di un oggetto;
+  \item \texttt{delete}: cancella l'oggetto con l'id dato.
+\end{itemize}
+Ogni DAO implementa \texttt{DAO\textless T\textgreater}. Ogni DAO
+aggiunge anche i metodi di ricerca che servono ai service della
+sezione \ref{sec:businessLogic}. Ogni diagramma seguente mostra i DAO
+di uno o due sottopackage e l'interfaccia
+\texttt{DAO\textless T\textgreater} che i DAO implementano.
+
+\subsubsection{User}
+Il sottopackage contiene tre DAO:
+\begin{itemize}
+  \item \texttt{UserDAO}: cerca un utente anche per email. Il login
+    usa questa ricerca;
+  \item \texttt{PTAssignmentDAO}: cerca i \texttt{PTAssignment} di un
+    PT o di un atleta;
+  \item \texttt{PasswordResetTokenDAO}: cerca un
+    \texttt{PasswordResetToken} con l'hash del token.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/DAO/DAO_User.pdf}
+  \caption{Diagramma delle classi del DAO del package User}
+  \label{fig:userDAO}
+\end{figure}
+
+\subsubsection{Gym e Coaching}
+Il sottopackage \texttt{Gym} contiene tre DAO:
+\begin{itemize}
+  \item \texttt{GymDAO}: cerca le palestre per nome;
+  \item \texttt{StaffAssignmentDAO}: cerca le associazioni
+    PT-Palestra di un PT;
+  \item \texttt{MembershipDAO}: cerca le iscrizioni di un atleta.
+\end{itemize}
+Il sottopackage \texttt{Coaching} contiene \texttt{AppointmentDAO}. Il
+DAO cerca gli appuntamenti di un PT, di un atleta o di un atleta con
+il suo PT. Il parametro \texttt{status} di \texttt{findByPT} è
+facoltativo e filtra gli appuntamenti per stato.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/DAO/DAO_Gym_e_Coaching.pdf}
+  \caption{Diagramma delle classi del DAO dei package Gym e Coaching}
+  \label{fig:gymCoachingDAO}
+\end{figure}
+
+\subsubsection{TrainingPlan ed Exercise}
+Il sottopackage \texttt{TrainingPlan} contiene due DAO:
+\begin{itemize}
+  \item \texttt{TrainingPlanDAO}: cerca le schede di un PT;
+  \item \texttt{PlanAssignmentDAO}: cerca le assegnazioni di un
+    atleta. La ricerca può limitarsi alle assegnazioni di un PT.
+\end{itemize}
+\texttt{PlanAssignmentDAO} ha anche i metodi seguenti:
+\begin{itemize}
+  \item \texttt{findOverlapping}: cerca le assegnazioni dell'atleta
+    che si sovrappongono all'intervallo di date. Il parametro
+    facoltativo \texttt{excludedAssignmentId} esclude
+    un'assegnazione dalla ricerca;
+  \item \texttt{existsByPlan}: indica se una scheda ha almeno
+    un'assegnazione. \texttt{TrainingPlanService} usa questo metodo
+    per sapere se la struttura della scheda è modificabile;
+  \item \texttt{findByAssignedExercise}: restituisce l'assegnazione
+    che contiene un \texttt{AssignedExercise}.
+\end{itemize}
+
+Il sottopackage \texttt{Exercise} contiene \texttt{ExerciseTypeDAO}.
+Il metodo \texttt{findAll} restituisce tutto il catalogo degli
+esercizi.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/DAO/DAO_TrainingPlan_ed_Exercise.pdf}
+  \caption{Diagramma delle classi del DAO dei package TrainingPlan ed Exercise}
+  \label{fig:trainingPlanExerciseDAO}
+\end{figure}
+
+\subsection{Controllers}
+\label{sec:controllers}
+Il package \texttt{Controllers} riceve le richieste dell'attore e chiama
+i service della Business Logic. Il package ha quattro sottopackage:
+\texttt{User}, \texttt{Gym}, \texttt{Coaching} e \texttt{TrainingPlan}.
+Ogni sottopackage contiene un controller per ogni service del
+sottopackage della Business Logic con lo stesso nome. Un controller può
+chiamare anche i service di altri sottopackage. Il package non ha il
+sottopackage \texttt{Exercise}: \texttt{ExerciseService} fornisce solo
+il catalogo degli esercizi a PT-04, e nessun caso d'uso ha il passo
+principale in questo service. I controller coprono tutti i casi d'uso.
+
+I sottopackage non dipendono l'uno dall'altro. Per questo motivo il
+package non ha un package diagram. Ogni diagramma delle sezioni
+seguenti mostra:
+\begin{itemize}
+  \item le classi del sottopackage, con le operazioni e gli attributi;
+  \item i service che i controller usano. Un'associazione orientata va
+    dal controller al service;
+  \item le classi del Domain Model e della Business Logic che i
+    controller usano. Una dipendenza va dal controller alla classe.
+\end{itemize}
+Un controller usa una classe se la nomina in un parametro o nel tipo
+restituito, se la carica per passarla a un service o se ne legge i
+dati. I tipi di libreria, come \texttt{UUID} e \texttt{LocalDate}, non
+contano. Le classi degli altri strati non mostrano le operazioni e gli
+attributi.
+
+\subsubsection{Regole comuni}
+I controller seguono le regole seguenti.
+
+\paragraph{Sessione e ruolo.} Il login salva l'utente autenticato nella
+sessione. Gli altri metodi leggono dalla sessione \texttt{ptId} o
+\texttt{athleteId} e passano l'id ai service. Un metodo è riservato
+all'attore del suo caso d'uso. Se l'utente non è autenticato o ha un
+altro ruolo, il controller lo rimanda al login. I diagrammi non
+mostrano la sessione.
+
+\paragraph{Domain Model in sola lettura.} I controller usano gli oggetti
+del Domain Model solo per leggerli, per passarli ai service e per
+restituirli al chiamante. I controller non chiamano mai i metodi che
+cambiano lo stato di un oggetto, come \texttt{confirm()},
+\texttt{moveTo()} o i metodi set. Per esempio, il metodo \texttt{login}
+chiama \texttt{isProfileComplete()} sull'atleta. Così sa se mandare
+l'atleta al completamento del profilo (A-01).
+
+\paragraph{Quando c'è un metodo.} Un controller ha un metodo per ogni
+richiesta dell'attore in cui il sistema legge o scrive dati. Non hanno
+un metodo:
+\begin{itemize}
+  \item i form vuoti;
+  \item le pagine che mostrano solo dati già restituiti dalla richiesta
+    precedente. Per esempio, i form precompilati di PT-10 e A-04;
+  \item le richieste di conferma, come \enquote{Conferma Eliminazione}
+    o \enquote{Annulla}.
+\end{itemize}
+
+\paragraph{Tipo restituito.} Un metodo \texttt{show\ldots} restituisce i
+dati che la pagina mostra, con il tipo restituito dal service. Un metodo
+che esegue un'azione non restituisce niente: il controller mostra
+l'esito all'attore. Fanno eccezione le azioni dopo cui il flusso
+continua sull'entità appena creata. Questi metodi restituiscono
+l'entità:
+\begin{itemize}
+  \item \texttt{addPlan} restituisce il
+    \texttt{TrainingPlan}. Il PT continua con la configurazione della
+    scheda (PT-04);
+  \item \texttt{assignPlan} restituisce il \texttt{PlanAssignment}. Il
+    PT continua con il form dei carichi (PT-05);
+  \item \texttt{registerGym} restituisce il \texttt{Gym}. Il PT
+    continua con l'associazione alla palestra (PT-13).
+\end{itemize}
+
+\paragraph{Parametri.} Un metodo riceve solo i dati della richiesta:
+gli id della pagina e i campi del form. Un metodo non riceve mai l'id
+dell'utente autenticato, perché lo legge dalla sessione. Gli id seguono
+la struttura della scheda dall'esterno all'interno, per esempio
+\texttt{planId}, \texttt{blockId}, \texttt{sessionId}.
+
+\paragraph{Caricamento degli oggetti.} Alcuni metodi dei service
+ricevono un oggetto e non un id (regola \enquote{Id oppure oggetto}
+della sezione \ref{sec:businessLogic}). In questo caso il controller
+carica l'oggetto con i metodi \texttt{getPT}, \texttt{getAthlete} o
+\texttt{getActivePT} di \texttt{UserService}. Poi il controller passa
+l'oggetto al service.
+
+\paragraph{Controller di un caso d'uso.} Un caso d'uso appartiene al
+controller del service che esegue il passo principale. Il controller
+usa gli altri service solo per caricare gli oggetti o per riempire un
+form.
+
+\paragraph{Riuso.} Una richiesta uguale a una richiesta già coperta usa
+lo stesso metodo, anche se il metodo è in un altro controller. Per
+esempio, il passo 3 di PT-05 usa \texttt{TrainingPlanController.showPlans}.
+Il passo 1 di A-02 usa
+\texttt{CoachingController.showAppointmentsForAthlete}.
+
+\paragraph{Nomi.} I nomi dei metodi seguono le regole seguenti:
+\begin{itemize}
+  \item i metodi che leggono dati hanno il prefisso \texttt{show};
+  \item se un metodo chiama un solo metodo del service, ha lo stesso
+    nome di quel metodo;
+  \item un metodo per l'atleta ha il suffisso \texttt{ForAthlete} solo
+    se esiste un metodo per il PT con lo stesso nome;
+  \item i metodi dei diagrammi di sequenza mantengono il loro nome. Per
+    esempio, \texttt{assignPlan} chiama \texttt{addAssignment}.
+\end{itemize}
+
+\paragraph{Classi contenitore.} Alcune pagine mostrano dati che vengono
+da più service. Per queste pagine il controller crea una classe
+contenitore: \texttt{AthleteDetail} (PT-08) e
+\texttt{PlanConfiguration} (PT-04). Una classe contenitore referenzia
+gli oggetti di dominio e non copia i loro campi. Nei diagrammi la
+dipendenza dal controller alla classe contenitore ha il nome
+\texttt{«create»}.
+
+\subsubsection{User}
+Il sottopackage contiene la classe \texttt{UserController} e la classe
+contenitore \texttt{AthleteDetail}. Il controller gestisce l'accesso al
+sistema e il recupero della password (U-01, U-02). Gestisce anche la
+registrazione del PT e dell'atleta (PT-01, PT-02), la visualizzazione
+degli atleti (PT-08) e la cessazione del rapporto con un atleta
+(PT-16). Per l'atleta, il controller gestisce il profilo e i dati
+anagrafici (A-01, A-04). Il controller usa \texttt{UserService} per
+quasi tutti i metodi. Usa \texttt{GymService} per le palestre del form
+di registrazione dell'atleta.
+
+Il metodo \texttt{showAthlete} costruisce la pagina di dettaglio
+dell'atleta (PT-08). La classe \texttt{AthleteDetail} contiene
+l'atleta, le sue iscrizioni, le sue assegnazioni e i suoi appuntamenti
+con il PT. Il metodo chiama per primo \texttt{getAthlete} di
+\texttt{UserService}, che controlla che il PT segua l'atleta. Poi il
+metodo legge i dati da \texttt{GymService},
+\texttt{PlanAssignmentService} e \texttt{CoachingService}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/Controllers/User.pdf}
+  \caption{Diagramma delle classi dei Controllers del package User}
+  \label{fig:userControllers}
+\end{figure}
+
+\subsubsection{Gym}
+Il sottopackage contiene la classe \texttt{GymController}. Il
+controller gestisce le palestre e le associazioni PT-Palestra (PT-12,
+PT-13, PT-14, PT-15). Gestisce anche le iscrizioni dell'atleta (A-06).
+Il controller usa \texttt{GymService}. Il metodo \texttt{associatePT}
+usa anche \texttt{UserService} per caricare il PT. Il metodo
+\texttt{registerGym} restituisce il \texttt{Gym} creato. Nel flusso 4a
+di PT-13 il PT registra la palestra e poi continua con l'associazione
+alla palestra.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/Controllers/Gym.pdf}
+  \caption{Diagramma delle classi dei Controllers del package Gym}
+  \label{fig:gymControllers}
+\end{figure}
+
+\subsubsection{Coaching}
+Il sottopackage contiene la classe \texttt{CoachingController}. Il
+controller gestisce le richieste di appuntamento e gli appuntamenti del
+PT (PT-06, PT-07) e dell'atleta (A-02, A-05). Il parametro facoltativo
+\texttt{status} di \texttt{showAppointments} filtra gli appuntamenti
+per stato. PT-06 mostra solo le richieste in attesa. PT-07 mostra tutti
+gli appuntamenti. Il controller usa \texttt{CoachingService}. Usa anche
+\texttt{GymService} per le palestre del form di richiesta. Il metodo
+\texttt{requestAppointment} usa \texttt{UserService} per caricare
+l'atleta e il suo PT attivo. Se l'atleta non ha un PT attivo, il metodo
+mostra un errore. La pagina di A-02 non mostra il pulsante di richiesta
+in questo caso. Il controllo protegge da una richiesta che non viene
+dalla pagina.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/Controllers/Coaching.pdf}
+  \caption{Diagramma delle classi dei Controllers del package Coaching}
+  \label{fig:coachingControllers}
+\end{figure}
+
+\subsubsection{TrainingPlan}
+Il sottopackage contiene due controller e la classe contenitore
+\texttt{PlanConfiguration}.
+
+La classe \texttt{TrainingPlanController} gestisce le schede e la loro
+struttura. Il controller crea, modifica e cancella le schede
+(PT-03, PT-10, PT-11). Il controller configura anche le sessioni
+di allenamento della scheda (PT-04). Il controller usa
+\texttt{TrainingPlanService}. Usa anche \texttt{ExerciseService} per
+il catalogo degli esercizi. Il metodo \texttt{addPlan} usa
+\texttt{UserService} per caricare il PT. Il metodo
+\texttt{showPlanConfiguration} costruisce la pagina di configurazione
+di PT-04. La classe \texttt{PlanConfiguration} contiene la scheda e
+l'attributo \texttt{editable}. L'attributo \texttt{editable} è falso
+se la scheda ha almeno un'assegnazione. In questo caso il PT non può
+modificare la struttura della scheda (flusso 1a di PT-04).
+
+La classe \texttt{PlanAssignmentController} gestisce le assegnazioni.
+Il controller assegna una scheda a un atleta (PT-05) e personalizza una
+scheda assegnata (PT-09). Per l'atleta, il controller mostra le schede
+assegnate (A-03). Il controller usa \texttt{PlanAssignmentService}. Il
+metodo \texttt{assignPlan} usa \texttt{UserService} per caricare
+l'atleta. I diagrammi di sequenza della sezione
+\ref{sec:sequenceDiagrams} mostrano i metodi di questo controller.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/Controllers/TrainingPlan.pdf}
+  \caption{Diagramma delle classi dei Controllers del package TrainingPlan}
+  \label{fig:trainingPlanControllers}
+\end{figure}
+
+\subsection{Diagrammi di sequenza}
+\label{sec:sequenceDiagrams}
+I diagrammi di sequenza mostrano come le classi delle sezioni
+precedenti collaborano per realizzare un caso d'uso. I diagrammi
+seguono le convenzioni seguenti:
+\begin{itemize}
+  \item le lifeline sono ordinate da sinistra a destra: l'attore, il
+    controller, i service, i DAO e gli oggetti del Domain Model. I
+    diagrammi non mostrano il database;
+  \item i service e i DAO hanno una lifeline anonima, per esempio
+    \texttt{:UserService}. Gli altri oggetti hanno una lifeline con
+    nome, per esempio \texttt{plan:TrainingPlan};
+  \item \texttt{ptId} è l'id del PT autenticato. Il controller legge
+    l'id dalla sessione e lo passa ai service;
+  \item una freccia tratteggiata è un messaggio di ritorno. Il
+    diagramma mostra il ritorno solo se un passo successivo usa il
+    valore restituito. Il diagramma non mostra i ritorni dei metodi
+    \texttt{void};
+  \item il messaggio \texttt{«create»}
+    crea un oggetto. La lifeline
+    dell'oggetto inizia all'altezza del messaggio;
+  \item i frammenti \texttt{alt} rappresentano i casi di errore. Nel
+    ramo di errore il service restituisce al controller un messaggio
+    che inizia con \texttt{errore:}. Dopo il frammento il controller
+    mostra l'esito
+    al PT con un solo messaggio di ritorno;
+  \item il frammento \texttt{ref} richiama un altro diagramma di
+    sequenza;
+  \item il frammento \texttt{loop} ripete i messaggi per ogni
+    elemento indicato nella guardia. Il frammento \texttt{opt} esegue
+    i messaggi solo se la guardia è vera;
+  \item una barra di attivazione sopra un'altra barra della stessa
+    lifeline indica un metodo che inizia mentre l'oggetto esegue già
+    un altro metodo. Per esempio, un metodo chiama un altro metodo
+    dello stesso oggetto;
+  \item i diagrammi usano i metodi get e set degli attributi e delle
+    associazioni, anche se i diagrammi delle classi non li mostrano.
+    Le guardie e i messaggi di ritorno usano questi metodi senza
+    disegnare il messaggio.
+\end{itemize}
+
+\subsubsection{Controllo PT dell'atleta}
+Il diagramma della figura \ref{fig:sdControlloPT} controlla che il PT
+segua l'atleta, cioè che l'atleta abbia un \texttt{PTAssignment} attivo
+con quel PT. Più casi d'uso usano questo controllo. Gli altri diagrammi
+lo richiamano con il frammento
+\texttt{ref Controllo PT dell'atleta(athleteId, ptId)}.
+
+\texttt{PlanAssignmentService} chiama il metodo \texttt{getActivePT} di
+\texttt{UserService}. \texttt{UserService} legge i
+\texttt{PTAssignment} dell'atleta con \texttt{PTAssignmentDAO}. Poi
+\texttt{UserService} cerca il \texttt{PTAssignment} attivo alla data
+odierna e restituisce il suo PT. Il controllo fallisce in due casi:
+l'atleta non ha un PT attivo, oppure il PT attivo non è il PT
+autenticato. In questi casi il service restituisce l'errore al
+controller.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/Sequence_Diagrams/Controllo_PT_dell_atleta.pdf}
+  \caption{Diagramma di sequenza del controllo PT dell'atleta}
+  \label{fig:sdControlloPT}
+\end{figure}
+
+\subsubsection{PT-05: Assegnazione Scheda a un Atleta}
+Il diagramma della figura \ref{fig:sdPT05Assegnazione} mostra i passi
+4--6 del caso d'uso PT-05 e i flussi alternativi 4b e 6a. Il PT invia
+l'atleta, la scheda e la data di inizio.
+\texttt{PlanAssignmentController} carica l'atleta con il metodo
+\texttt{getAthlete} di \texttt{UserService}. Poi il controller chiama
+il metodo \texttt{addAssignment} di \texttt{PlanAssignmentService}. Il
+service esegue le operazioni seguenti:
+\begin{enumerate}
+  \item controlla che il PT segua l'atleta con il frammento
+    \texttt{ref Controllo PT dell'atleta};
+  \item legge la scheda con \texttt{TrainingPlanDAO}. Se la scheda non
+    esiste o non appartiene al PT, il service restituisce un errore;
+  \item chiede alla scheda se è configurata (\texttt{isConfigured}) e
+    calcola la data di fine dell'assegnazione (\texttt{getEndDate});
+  \item cerca con \texttt{findOverlapping} un'assegnazione dell'atleta
+    che si sovrappone all'intervallo di date. La ricerca considera
+    solo le assegnazioni confermate;
+  \item se la scheda non è configurata (flusso 4b) o se c'è una
+    sovrapposizione (flusso 6a), restituisce un errore;
+  \item altrimenti crea il \texttt{PlanAssignment} in bozza. Il
+    frammento \texttt{ref PT-05 Creazione Week} mostra il costruttore
+    di \texttt{PlanAssignment} (figura \ref{fig:sdPT05CreazioneWeek}).
+    Poi il service salva il \texttt{PlanAssignment} con il metodo
+    \texttt{create} di \texttt{PlanAssignmentDAO}. Il
+    salvataggio comprende anche le \texttt{Week} e gli
+    \texttt{AssignedExercise}. Queste classi sono parti della
+    composizione e non hanno un DAO.
+\end{enumerate}
+Il service esegue \texttt{getEndDate} e \texttt{findOverlapping} anche
+se la scheda non è configurata. Così il frammento \texttt{alt} ha un
+solo livello.
+
+Alla fine il controller mostra l'esito al PT. Se il service crea
+l'assegnazione, il controller mostra il form dei carichi del passo 7
+(figura \ref{fig:sdPT05FormCarichi}). Altrimenti il controller mostra
+il messaggio di errore. Nel flusso 4b
+il PT riprende dal passo 3, nel flusso 6a dal passo 5.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/Sequence_Diagrams/PT_05_Assegnazione.pdf}
+  \caption{Diagramma di sequenza dell'assegnazione di una scheda (PT-05)}
+  \label{fig:sdPT05Assegnazione}
+\end{figure}
+
+\subsubsection{PT-05: Creazione delle Week}
+Il diagramma della figura \ref{fig:sdPT05CreazioneWeek} mostra il
+costruttore di \texttt{PlanAssignment}. Il diagramma della figura
+\ref{fig:sdPT05Assegnazione} lo richiama con il frammento
+\texttt{ref PT-05 Creazione Week}. Il costruttore crea
+l'assegnazione nello stato \texttt{Draft} ed esegue le operazioni
+seguenti:
+\begin{enumerate}
+  \item legge i blocchi mensili della scheda con il metodo
+    \texttt{getBlocks} di \texttt{TrainingPlan};
+  \item per ogni blocco legge il numero di settimane con
+    \texttt{getWeeksCount};
+  \item crea un \texttt{Week} per ogni settimana del blocco. Il
+    numero della settimana (\texttt{weekNumber}) parte da 1 e aumenta
+    di 1 a ogni \texttt{Week}. La numerazione continua da un blocco
+    al successivo, nell'ordine della scheda.
+\end{enumerate}
+
+Il costruttore di \texttt{Week} legge le sessioni del blocco con
+\texttt{getSessions}. Per ogni sessione legge le attività con
+\texttt{getActivities}. Per ogni attività legge gli esercizi con
+\texttt{getExercises}. Per ogni esercizio crea un
+\texttt{AssignedExercise} con l'esercizio e la sessione.
+
+Il metodo \texttt{getExercises} restituisce gli \texttt{Exercise}
+foglia dell'albero dell'attività. Il risultato comprende anche gli
+esercizi dei \texttt{Superset} e dei decoratori. Il \texttt{Week}
+non memorizza il blocco: il metodo \texttt{getMonthlyBlock} ricava
+il blocco dal numero della settimana. Gli \texttt{AssignedExercise}
+creati non hanno i carichi (\texttt{weight}). Il PT inserisce i
+carichi con il form dei carichi.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/Sequence_Diagrams/PT_05_Creazione_Week.pdf}
+  \caption{Diagramma di sequenza della creazione delle Week (PT-05)}
+  \label{fig:sdPT05CreazioneWeek}
+\end{figure}
+
+\subsubsection{PT-05: Form dei carichi}
+Il diagramma della figura \ref{fig:sdPT05FormCarichi} mostra il passo
+7 del caso d'uso PT-05 e il flusso alternativo 2a. Il form mostra le
+sessioni di tutte le settimane dell'assegnazione. Per questo il
+controller chiama una sola volta il metodo \texttt{getLoadForm} di
+\texttt{PlanAssignmentService}. Il service esegue le operazioni
+seguenti:
+\begin{enumerate}
+  \item legge l'assegnazione con \texttt{PlanAssignmentDAO} e
+    controlla che il PT segua l'atleta con il frammento
+    \texttt{ref Controllo PT dell'atleta};
+  \item legge i \texttt{Week} dell'assegnazione con
+    \texttt{getWeeks};
+  \item per ogni \texttt{Week} chiama il proprio metodo privato
+    \texttt{buildSessionViews(week)}. Il metodo legge il blocco mensile del
+    \texttt{Week} (\texttt{getMonthlyBlock}) e le sessioni del blocco
+    (\texttt{getSessions}). Per ogni sessione legge le attività
+    (\texttt{getActivities}) e crea un \texttt{AssignedSessionView};
+  \item restituisce al controller gli \texttt{AssignedSessionView} di
+    tutti i \texttt{Week}, ordinati per numero di settimana e numero di
+    sessione. Il form raggruppa le sessioni per settimana con
+    \texttt{weekId}.
+\end{enumerate}
+Anche i metodi \texttt{getAssignmentWeek} e
+\texttt{getAssignmentWeekForAthlete} usano \texttt{buildSessionViews}.
+
+Per ogni attività il service crea un \texttt{AssignedActivityVisitor}
+e chiama il metodo \texttt{accept} dell'attività. Il pattern Visitor
+sceglie il metodo da eseguire in base al tipo dell'attività. Il
+diagramma mostra un solo caso: un \texttt{DropSetDecorator} applicato
+a un \texttt{Exercise}. Gli altri tipi di attività seguono lo stesso
+schema. Il caso mostrato comprende i passi seguenti:
+\begin{enumerate}
+  \item il \texttt{DropSetDecorator} chiama il metodo
+    \texttt{visitDropSet} del visitor. Il visitor chiama il metodo
+    \texttt{accept} dell'\texttt{Exercise} contenuto nel decoratore;
+  \item l'\texttt{Exercise} chiama il metodo \texttt{visitExercise}
+    del visitor. Il visitor cerca l'\texttt{AssignedExercise}
+    dell'esercizio con il metodo \texttt{findAssignedExercise} di
+    \texttt{Week}. Poi legge il carico, le ripetizioni e il tempo di
+    recupero dell'\texttt{AssignedExercise} e crea un
+    \texttt{AssignedActivityView} per l'esercizio. La view contiene
+    l'id dell'\texttt{AssignedExercise}. Il form usa questo id per
+    inviare i carichi;
+  \item se il carico è presente, il visitor calcola il carico della
+    discesa con il metodo \texttt{getDropWeight} di
+    \texttt{DropSetDecorator}. Poi il visitor crea un
+    \texttt{AssignedActivityView} per il drop-set. Questa view
+    contiene la view dell'esercizio.
+\end{enumerate}
+Alla fine il service legge la view dell'attività con il metodo
+\texttt{getResult} del visitor.
+
+Il PT può modificare un carico nel form. In questo caso la UI
+aggiorna il carico della discesa con il campo
+\texttt{weightMultiplier} della view. Il server calcola di nuovo i
+carichi delle discese (\texttt{dropWeights}) a ogni caricamento del
+form. La UI precompila ogni sessione con i carichi della stessa sessione
+nella settimana precedente (Nota 1 di PT-05). Il PT invia i carichi con il pulsante
+\enquote{Assegna Scheda} (figura \ref{fig:sdPT05Conferma}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/Sequence_Diagrams/PT_05_Form_Carichi.pdf}
+  \caption{Diagramma di sequenza del form dei carichi (PT-05)}
+  \label{fig:sdPT05FormCarichi}
+\end{figure}
+
+\subsubsection{PT-05: Conferma dell'assegnazione}
+Il diagramma della figura \ref{fig:sdPT05Conferma} mostra i passi
+8--11 del caso d'uso PT-05 e i flussi alternativi 9a e 9b. Il PT
+preme il pulsante \enquote{Assegna Scheda} e invia i carichi del form.
+Ogni carico è un \texttt{WeightEntry}. Il tipo di valore contiene
+l'id di un \texttt{AssignedExercise} e il carico. Il controller chiama
+il metodo \texttt{confirmAssignment} di
+\texttt{PlanAssignmentService}. Il service esegue le operazioni
+seguenti:
+\begin{enumerate}
+  \item legge l'assegnazione con \texttt{PlanAssignmentDAO} e
+    controlla che il PT segua l'atleta con il frammento
+    \texttt{ref Controllo PT dell'atleta};
+  \item controlla che l'assegnazione sia in bozza. Se l'assegnazione
+    è già confermata, il service restituisce un errore;
+  \item legge gli \texttt{AssignedExercise} di tutti i \texttt{Week}
+    con il metodo \texttt{getAssignedExercises} di
+    \texttt{PlanAssignment};
+  \item per ogni \texttt{WeightEntry} cerca l'\texttt{AssignedExercise}
+    con lo stesso id e imposta il carico con \texttt{setWeight}. Se
+    l'id non corrisponde a nessun \texttt{AssignedExercise}
+    dell'assegnazione, il service restituisce un errore e non salva
+    l'assegnazione. Il service confronta gli id: il Domain Model non
+    riceve id;
+  \item cerca gli \texttt{AssignedExercise} senza carico con il
+    metodo \texttt{getMissingWeights} di \texttt{PlanAssignment};
+  \item cerca con \texttt{findOverlapping} un'assegnazione confermata
+    dell'atleta che si sovrappone all'intervallo di date. La ricerca
+    non trova l'assegnazione stessa, perché l'assegnazione è ancora in
+    bozza;
+  \item se tutti gli esercizi hanno un carico e non c'è una
+    sovrapposizione, conferma l'assegnazione con il metodo
+    \texttt{confirm} di \texttt{PlanAssignment}. Lo stato passa da
+    \texttt{Draft} a \texttt{Confirmed};
+  \item salva l'assegnazione con il metodo \texttt{update} di
+    \texttt{PlanAssignmentDAO}.
+\end{enumerate}
+Il service salva l'assegnazione anche nei flussi 9a e 9b. In questi
+casi l'assegnazione resta in bozza con i carichi inseriti. Così il PT
+non perde i carichi già inseriti.
+
+Alla fine il controller mostra l'esito al PT. Nel flusso 9a il
+controller segnala le settimane incomplete e gli esercizi senza
+carico. Il controller legge la
+sessione di ogni \texttt{AssignedExercise} senza carico con
+\texttt{getSession}. Nel flusso 9b il controller mostra il nome e
+l'intervallo di date della scheda in conflitto, come nel flusso 6a. Il
+diagramma non mostra l'email all'atleta del passo 11, perché il
+modello non rappresenta ancora l'invio delle notifiche.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/Sequence_Diagrams/PT_05_Conferma.pdf}
+  \caption{Diagramma di sequenza della conferma dell'assegnazione (PT-05)}
+  \label{fig:sdPT05Conferma}
+\end{figure}
+
+\subsubsection{PT-09: Personalizzazione di una Scheda Assegnata}
+Il diagramma della figura \ref{fig:sdPT09Personalizzazione} mostra i
+passi 9--10 del caso d'uso PT-09. Il PT preme il pulsante
+\enquote{Salva} e invia il carico, le ripetizioni e il tempo di
+recupero di un esercizio. Il form identifica l'esercizio con l'id
+dell'\texttt{AssignedExercise}, che la view dell'attività contiene. Il
+controller chiama il metodo \texttt{customizeAssignedExercise} di
+\texttt{PlanAssignmentService}. Il service esegue le operazioni
+seguenti:
+\begin{enumerate}
+  \item legge l'assegnazione che contiene l'esercizio con il metodo
+    \texttt{findByAssignedExercise} di \texttt{PlanAssignmentDAO}. Poi
+    controlla che il PT segua l'atleta con il frammento
+    \texttt{ref Controllo PT dell'atleta};
+  \item legge tutti gli esercizi assegnati con il metodo
+    \texttt{getAssignedExercises} di \texttt{PlanAssignment}. Poi
+    cerca l'\texttt{AssignedExercise} con lo stesso id. Il service
+    confronta gli id: il Domain Model non riceve id.
+    L'\texttt{AssignedExercise} esiste sempre, perché
+    \texttt{findByAssignedExercise} ha trovato l'assegnazione proprio
+    con quell'id;
+  \item legge il \texttt{Week} che contiene l'esercizio con il metodo
+    \texttt{getWeekOf} di \texttt{PlanAssignment};
+  \item chiede al \texttt{Week} se è modificabile con il metodo
+    \texttt{isEditable(today)}. Il \texttt{Week} non è modificabile se
+    l'assegnazione è in bozza oppure se la settimana è già trascorsa
+    (Nota 2 di PT-09). In questi casi il service restituisce un
+    errore. La UI mostra le settimane trascorse in sola lettura, ma il
+    service ripete il controllo;
+  \item altrimenti chiama il metodo \texttt{customize} di
+    \texttt{Week} e gli passa l'\texttt{AssignedExercise};
+  \item salva l'assegnazione con il metodo \texttt{update} di
+    \texttt{PlanAssignmentDAO}. Il salvataggio comprende anche i
+    \texttt{Week} e gli \texttt{AssignedExercise}, quindi anche gli
+    altri esercizi del superset.
+\end{enumerate}
+
+Il metodo \texttt{customize} di \texttt{Week} esegue due operazioni.
+Prima chiama il metodo \texttt{customize} dell'\texttt{AssignedExercise}.
+Questo metodo confronta i valori ricevuti con i valori base. Il carico
+base è l'attributo \texttt{weight} dell'\texttt{AssignedExercise}. Le
+ripetizioni e il tempo di recupero base sono quelli dell'\texttt{Exercise}
+della scheda. Il metodo li legge con \texttt{getReps} e
+\texttt{getRestTime}. Il metodo salva una personalizzazione solo per i
+valori diversi dal valore base (Nota 1 di PT-09). Poi il \texttt{Week}
+chiama il proprio metodo \texttt{propagateSets}. Il diagramma mostra
+questo metodo con il frammento \texttt{ref PT-09 Propagazione Serie}.
+
+Il ripristino del flusso alternativo 7a segue lo stesso schema. Il
+controller chiama il metodo \texttt{resetAssignedExercise} del service.
+Il service chiama il metodo \texttt{resetCustomization} di
+\texttt{Week} al posto di \texttt{customize}. Anche
+\texttt{resetCustomization} chiama \texttt{propagateSets}: gli altri
+esercizi del superset tornano al numero di serie della scheda. Per
+questo motivo il diagramma mostra il ripristino solo in una nota.
+
+Alla fine il controller mostra l'esito al PT. Se il salvataggio
+riesce, il PT torna al passo 5 con i valori aggiornati. Altrimenti il
+controller mostra il messaggio di errore. Il diagramma non mostra
+l'email all'atleta del passo 11, perché il modello non rappresenta
+ancora l'invio delle notifiche.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/Sequence_Diagrams/PT_09_Personalizzazione.pdf}
+  \caption{Diagramma di sequenza della personalizzazione di un
+  esercizio (PT-09)}
+  \label{fig:sdPT09Personalizzazione}
+\end{figure}
+
+Il diagramma della figura \ref{fig:sdPT09PropagazioneSerie} mostra il
+metodo \texttt{propagateSets} di \texttt{Week}. Il metodo applica la
+Nota 5 di PT-09: gli esercizi di un superset hanno lo stesso numero di
+serie. Il metodo esegue le operazioni seguenti:
+\begin{enumerate}
+  \item legge il numero di serie dell'\texttt{AssignedExercise} con il
+    metodo \texttt{getSets};
+  \item chiede al \texttt{TrainingSession} dell'esercizio gli altri
+    esercizi della stessa attività con il metodo
+    \texttt{getExercisesPerformedWith}. Se l'esercizio non fa parte di
+    un superset, il risultato è vuoto e il metodo termina;
+  \item per ogni esercizio trovato, cerca l'\texttt{AssignedExercise}
+    della stessa settimana con il metodo \texttt{findAssignedExercise}.
+    L'\texttt{AssignedExercise} esiste sempre, perché il costruttore di
+    \texttt{Week} crea un \texttt{AssignedExercise} per ogni
+    \texttt{Exercise} del blocco;
+  \item chiama il metodo \texttt{changeSets} dell'\texttt{AssignedExercise}
+    trovato.
+\end{enumerate}
+
+Il metodo \texttt{changeSets} non fa nulla se l'esercizio ha già quel
+numero di serie. Altrimenti toglie le ultime serie oppure aggiunge
+serie nuove. Una serie nuova ha le ripetizioni base nella stessa
+posizione. Se la scheda non ha una serie in quella posizione, la serie
+nuova ha le ripetizioni dell'ultima serie. Il metodo salva una
+personalizzazione solo se il risultato è diverso dal valore base. Il
+peso e il tempo di recupero non cambiano.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/Sequence_Diagrams/PT_09_Propagazione_Serie.pdf}
+  \caption{Diagramma di sequenza della propagazione del numero di
+  serie in un superset (PT-09)}
+  \label{fig:sdPT09PropagazioneSerie}
+\end{figure}
+\fussy
+
+\newpage
+\section{Utilizzo dell'IA nel progetto}
+Questo progetto usa Claude Code, un agente di intelligenza
+artificiale a riga di comando. Claude Code aiuta a impaginare questo
+documento e lo riformula in Italiano Tecnico Semplificato. Claude Code
+controlla anche il documento per trovare errori. L'autore rivede a
+mano ogni modifica di Claude Code. Durante la progettazione della
+Business Logic, dopo la scrittura dei template dei casi d'uso,
+l'autore ha usato Claude per trovare tutti i casi da implementare come
+metodi della Business Logic.

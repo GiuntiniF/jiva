@@ -1,0 +1,170 @@
+\documentclass[../../../SoftwareRequirementsSpecification.tex]{subfiles}
+\begin{document}
+% Richiede le macro definite in src/macros/useCaseMacros.tex
+% (incluse nel preambolo di SoftwareRequirementsSpecification.tex)
+
+\ucstart
+\begin{xltabular}{\textwidth}{|l|X|}
+  \hline
+  \ucid{PT-05} \\ \hline
+  \ucname{Assegnazione Scheda a un Atleta} \\ \hline
+  \ucactor{PT} \\ \hline
+  \ucdescription{Il PT assegna a un atleta una scheda
+  già presente nel sistema.} \\ \hline
+  \ucprecond{Il PT deve essere autenticato. Deve esistere almeno una
+  scheda configurata.} \\ \hline
+  \ucpostcond{La scheda scelta è assegnata all'atleta e
+    l'assegnazione è confermata. I carichi di tutte le sessioni della
+    scheda sono specifici per quell'atleta. Se il PT ha interrotto la
+    compilazione, l'assegnazione resta in bozza e non è visibile
+  all'atleta (vedi Nota 5).} \\ \hline
+  \ucmainflow{
+  \item Il PT si trova sulla pagina di dettaglio di un atleta,
+    raggiunta tramite il caso d'uso PT-08.
+  \item Il PT preme il pulsante "Assegna nuova Scheda".
+  \item Il sistema mostra la lista delle schede create dal PT. Il sistema segnala le schede non configurate
+    (vedi Nota 6).
+  \item Il PT preme sulla scheda che vuole usare.
+  \item Il sistema mostra il form delle date. Il form contiene la
+    data di inizio e la durata della scheda. La durata dipende dai
+    blocchi mensili configurati in PT-04. Dopo che il PT inserisce la
+    data di inizio, il sistema mostra anche la data di fine (vedi
+    Nota 3).
+  \item Il PT inserisce i dati e preme il pulsante "Continua".
+  \item Il sistema mostra il form dei carichi degli esercizi,
+    sessione per sessione, per tutte le sessioni di tutti i blocchi
+    mensili della scheda (vedi Nota 1 e Nota 5).
+  \item Il PT inserisce i dati nel form e preme il pulsante
+    "Assegna Scheda".
+  \item Il sistema verifica due condizioni: ogni esercizio di ogni
+    sessione ha un carico, e l'intervallo di date non si sovrappone a
+    un'altra assegnazione confermata dell'atleta.
+  \item Il sistema conferma l'assegnazione della scheda all'atleta.
+  \item Il sistema invia all'atleta un'email di notifica. L'email
+    informa l'atleta della nuova scheda assegnata.
+  } \\ \hline
+  \ucaltflow{
+    \textbf{4a. Creazione scheda ad hoc} \newline
+    - Invece di scegliere una scheda già presente, il PT può crearne
+    una da zero per l'atleta. \newline
+    - Il flusso continua dal passo 1 del caso d'uso PT-03, poi dal
+    passo 1 del caso d'uso PT-04. \newline
+    - Dopo la creazione della scheda, il flusso riprende dal
+    passo 5. \newline
+    \newline
+    \textbf{4b. Scheda non configurata} \newline
+    - Il PT preme su una scheda non configurata (vedi Nota 6).
+    \newline
+    - Il sistema non permette di sceglierla. Il sistema mostra un
+    messaggio ("La scheda non è configurata: completala con il caso
+    d'uso PT-04"). \newline
+    - Il flusso riprende dal passo 3. \newline
+    \newline
+    \textbf{6a. Sovrapposizione con una scheda già assegnata} \newline
+    - L'intervallo di date della nuova assegnazione si sovrappone a
+    un'altra assegnazione confermata dell'atleta. \newline
+    - Il sistema mostra un messaggio di errore con il nome e
+    l'intervallo di date della scheda in conflitto. \newline
+    - Il flusso riprende dal passo 5. \newline
+    \newline
+    \textbf{8a. Salvataggio parziale} \newline
+    - Invece di premere "Assegna Scheda", il PT preme il pulsante "Salva
+    e continua dopo". \newline
+    - Il sistema salva l'assegnazione in bozza, con i carichi
+    inseriti fino a quel momento. Non invia alcuna email all'atleta e
+    non verifica la completezza dei carichi. \newline
+    - Il flusso termina. Il PT riprende in un secondo momento dal
+    flusso 2a. \newline
+    \newline
+    \textbf{2a. Ripresa di un'assegnazione in bozza} \newline
+    - Sulla pagina di dettaglio dell'atleta il PT preme su
+    un'assegnazione in bozza invece del pulsante "Assegna nuova
+    Scheda". \newline
+    - Il sistema mostra il form del passo 7 con i carichi già
+    inseriti. Il sistema segnala i carichi mancanti. \newline
+    - Il flusso riprende dal passo 8. \newline
+    \newline
+    \textbf{2b. Scarto di un'assegnazione in bozza} \newline
+    - Sulla pagina di dettaglio dell'atleta il PT preme il pulsante
+    "Scarta" su un'assegnazione in bozza. \newline
+    - Il sistema chiede conferma e avvisa che l'operazione non è
+    reversibile. \newline
+    - Il PT conferma. Il sistema elimina la bozza con tutti i carichi
+    inseriti. \newline
+    - Il flusso termina. \newline
+    \newline
+    \textbf{9a. Carichi incompleti} \newline
+    - Alla conferma manca il carico di almeno un esercizio. \newline
+    - Il sistema segnala le settimane incomplete e gli esercizi senza
+    carico. Il sistema non conferma l'assegnazione. L'assegnazione
+    resta in bozza. \newline
+    - Il flusso riprende dal passo 8. \newline
+    \newline
+    \textbf{9b. Sovrapposizione rilevata alla conferma} \newline
+    - Dopo la creazione della bozza, il PT ha confermato per l'atleta
+    un'altra assegnazione. L'intervallo di date dell'altra
+    assegnazione si sovrappone a quello della bozza. \newline
+    - Il sistema mostra lo stesso errore del flusso 6a e non conferma
+    l'assegnazione. \newline
+    - Il flusso riprende dal passo 5, dove il PT può spostare la data
+    di inizio. \newline
+  } \\ \hline
+  \ucnote{
+    \textbf{Nota 1:} il PT inserisce un carico per ciascun esercizio
+    di ciascuna sessione della scheda. Il sistema non calcola i
+    carichi: il PT decide la variazione del carico da una sessione
+    all'altra, esercizio per esercizio. Per velocizzare
+    l'inserimento, il sistema precompila ogni sessione con i carichi
+    della stessa sessione nella settimana precedente. Il PT conferma o
+    modifica i carichi precompilati. Il carico è obbligatorio per
+    confermare l'assegnazione, ma non per salvarla in bozza (vedi
+    Nota 5).\newline
+    \textbf{Nota 2:} per gli esercizi con variante drop-set, il PT
+    inserisce un solo carico. Il sistema calcola il carico della
+    discesa con il moltiplicatore configurato nella variante. Un drop-set ha una sola discesa. Per avere più
+    discese, il PT applica più volte la variante drop-set allo stesso
+    esercizio (caso d'uso PT-04).\newline
+    \textbf{Nota 3:} l'intervallo di date di un'assegnazione va dalla
+    data di inizio all'ultimo giorno dell'ultimo blocco mensile. Ogni
+    blocco dura un certo numero di settimane. Il sistema calcola la
+    data di fine dalla data di inizio e dalla durata dei blocchi: il
+    sistema non chiede la data di fine al PT. Due assegnazioni sono
+    contigue se una termina il giorno prima dell'inizio dell'altra.
+    Due assegnazioni contigue non si sovrappongono e il sistema le
+    ammette.\newline
+    \textbf{Nota 4:} per adeguare i carichi di una scheda già in
+    corso, il PT usa il caso d'uso PT-09, oppure assegna una nuova
+    scheda.\newline
+    \textbf{Nota 5:} la compilazione dei carichi può essere lunga,
+    perché copre ogni esercizio di ogni sessione di ogni blocco
+    mensile. Per questo il PT può interromperla e riprenderla: il
+    sistema salva l'assegnazione in \textbf{bozza}. Un'assegnazione
+    in bozza:
+    \begin{itemize}
+      \item è visibile solo al PT. Il PT la trova nel dettaglio
+        dell'atleta (caso d'uso PT-08), segnalata come bozza;
+      \item non è visibile all'atleta. Nel caso d'uso A-03 l'atleta
+        vede solo le assegnazioni confermate;
+      \item non genera nessuna notifica: l'email all'atleta parte
+        solo alla conferma;
+      \item non è personalizzabile con il caso d'uso PT-09. PT-09
+        opera solo sulle assegnazioni confermate;
+      \item non occupa l'intervallo di date: il controllo di
+        sovrapposizione del flusso 6a considera solo le assegnazioni
+        confermate. Quindi una bozza abbandonata non impedisce di
+        assegnare altre schede all'atleta. Per questo motivo il
+        sistema ripete il controllo alla conferma (flusso 9b).
+    \end{itemize}
+    Lo stato di bozza riguarda solo la compilazione
+    dell'assegnazione, non il periodo di allenamento. La scheda è
+    programmata, in corso o terminata in base alle sue date e alla
+    data odierna. Questo stato non dipende dalla bozza o dalla
+    conferma dell'assegnazione.\newline
+    \textbf{Nota 6:} una scheda è \textbf{configurata} se ha almeno
+    un blocco mensile, ogni blocco ha almeno una sessione di
+    allenamento e ogni sessione ha almeno un esercizio. Il PT
+    configura la scheda con il caso d'uso PT-04. Il sistema mostra
+    anche le schede non configurate, ma non permette di assegnarle.
+  } \\ \hline
+\end{xltabular}
+\end{document}

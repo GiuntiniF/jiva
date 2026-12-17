@@ -4,7 +4,7 @@ Status: ready
 
 Revisione del 2026-11-03: confronto tra i casi d'uso della SRS (PT-03, PT-04, PT-05,
 PT-08, PT-09, PT-10, PT-11, PT-16, A-03) e il `.gaphor`
-(`docs/softwarereqspec/src/diagrams/class/domain_model.gaphor`).
+(`model/domain_model.gaphor`).
 
 Le modifiche al `.gaphor` le applichi tu in Gaphor. Le modifiche alla SRS vanno
 scritte in Italiano Tecnico Semplificato.
