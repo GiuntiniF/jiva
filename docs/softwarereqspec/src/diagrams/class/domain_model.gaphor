@@ -37367,10 +37367,6 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 <ref refid="efcf74b0-e1fa-11f1-801e-a0b339ffe565"/>
 <ref refid="6a0e329a-e370-11f1-9554-a0b339ffe565"/>
 <ref refid="96ab931a-e370-11f1-9554-a0b339ffe565"/>
-<ref refid="e2942818-e01a-11f1-9c28-a0b339ffe565"/>
-<ref refid="347b73d8-e1f7-11f1-801e-a0b339ffe565"/>
-<ref refid="4de76d30-e1f8-11f1-801e-a0b339ffe565"/>
-<ref refid="74731a44-e1f8-11f1-801e-a0b339ffe565"/>
 <ref refid="36a0e786-e014-11f1-9c28-a0b339ffe565"/>
 <ref refid="5a834b12-e014-11f1-9c28-a0b339ffe565"/>
 <ref refid="771c01f6-e014-11f1-9c28-a0b339ffe565"/>
@@ -37379,6 +37375,7 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 <ref refid="df79db24-e014-11f1-9c28-a0b339ffe565"/>
 <ref refid="46e7cabe-e015-11f1-9c28-a0b339ffe565"/>
 <ref refid="d7f85a5e-e016-11f1-9c28-a0b339ffe565"/>
+<ref refid="e2942818-e01a-11f1-9c28-a0b339ffe565"/>
 <ref refid="871ec7c0-e017-11f1-9c28-a0b339ffe565"/>
 <ref refid="e13a6212-e1f4-11f1-801e-a0b339ffe565"/>
 <ref refid="0cf0e91c-e1f5-11f1-801e-a0b339ffe565"/>
@@ -37387,6 +37384,9 @@ DropSet: weightMultiplier e un figlio. RestPause: restPauseTime e un figlio. Sup
 <ref refid="6615e074-e1f5-11f1-801e-a0b339ffe565"/>
 <ref refid="82eeceb8-e1f5-11f1-801e-a0b339ffe565"/>
 <ref refid="95575fe8-e1f5-11f1-801e-a0b339ffe565"/>
+<ref refid="347b73d8-e1f7-11f1-801e-a0b339ffe565"/>
+<ref refid="4de76d30-e1f8-11f1-801e-a0b339ffe565"/>
+<ref refid="74731a44-e1f8-11f1-801e-a0b339ffe565"/>
 <ref refid="3b071cb2-e1f6-11f1-801e-a0b339ffe565"/>
 <ref refid="9c8b7c30-e1f6-11f1-801e-a0b339ffe565"/>
 <ref refid="abd0efae-e1f6-11f1-801e-a0b339ffe565"/>
@@ -42265,6 +42265,7 @@ nell'ordine della scheda</val>
 <ref refid="63a4289a-e377-11f1-9554-a0b339ffe565"/>
 <ref refid="64af145e-e438-11f1-8f36-a0b339ffe565"/>
 <ref refid="6b997230-e377-11f1-9554-a0b339ffe565"/>
+<ref refid="2984a1b6-e436-11f1-8f36-a0b339ffe565"/>
 <ref refid="780f49dc-e439-11f1-8f36-a0b339ffe565"/>
 <ref refid="8fcdcfbc-e439-11f1-8f36-a0b339ffe565"/>
 <ref refid="9c2cf4e0-e439-11f1-8f36-a0b339ffe565"/>
@@ -42296,18 +42297,31 @@ nell'ordine della scheda</val>
 <ref refid="abec9392-e43c-11f1-8f36-a0b339ffe565"/>
 <ref refid="ec9e0a40-e43e-11f1-a913-a0b339ffe565"/>
 <ref refid="193e6a3a-e436-11f1-8f36-a0b339ffe565"/>
-<ref refid="2984a1b6-e436-11f1-8f36-a0b339ffe565"/>
 <ref refid="3621ed26-e43f-11f1-a913-a0b339ffe565"/>
+<ref refid="aa1d5d60-e371-11f1-9554-a0b339ffe565"/>
+<ref refid="ce374c9c-e371-11f1-9554-a0b339ffe565"/>
+<ref refid="f9eea6aa-e371-11f1-9554-a0b339ffe565"/>
+<ref refid="09a4de98-e372-11f1-9554-a0b339ffe565"/>
 <ref refid="a0b27b7a-e376-11f1-9554-a0b339ffe565"/>
 <ref refid="aee2f940-e376-11f1-9554-a0b339ffe565"/>
 <ref refid="6beea6da-e438-11f1-8f36-a0b339ffe565"/>
 <ref refid="0abbe5f2-e439-11f1-8f36-a0b339ffe565"/>
+<ref refid="c0774e94-e372-11f1-9554-a0b339ffe565"/>
+<ref refid="2798ff84-e376-11f1-9554-a0b339ffe565"/>
+<ref refid="369ee674-e376-11f1-9554-a0b339ffe565"/>
+<ref refid="56860f80-e376-11f1-9554-a0b339ffe565"/>
+<ref refid="e9a6b418-e376-11f1-9554-a0b339ffe565"/>
+<ref refid="f8ff5fa0-e376-11f1-9554-a0b339ffe565"/>
 <ref refid="9a01f03e-e377-11f1-9554-a0b339ffe565"/>
 <ref refid="e8be0cc6-e377-11f1-9554-a0b339ffe565"/>
 <ref refid="178e0564-e379-11f1-9554-a0b339ffe565"/>
 <ref refid="1798dd30-e438-11f1-8f36-a0b339ffe565"/>
 <ref refid="24801720-e438-11f1-8f36-a0b339ffe565"/>
 <ref refid="f258059e-e43e-11f1-a913-a0b339ffe565"/>
+<ref refid="77195436-e377-11f1-9554-a0b339ffe565"/>
+<ref refid="52083db4-e436-11f1-8f36-a0b339ffe565"/>
+<ref refid="9fd647e6-e438-11f1-8f36-a0b339ffe565"/>
+<ref refid="4799bc06-e439-11f1-8f36-a0b339ffe565"/>
 <ref refid="758302a6-e378-11f1-9554-a0b339ffe565"/>
 <ref refid="b47130e6-e378-11f1-9554-a0b339ffe565"/>
 <ref refid="f1f55f8c-e378-11f1-9554-a0b339ffe565"/>
@@ -42322,20 +42336,6 @@ nell'ordine della scheda</val>
 <ref refid="0cd55262-e437-11f1-8f36-a0b339ffe565"/>
 <ref refid="7414e6f8-e43d-11f1-8f36-a0b339ffe565"/>
 <ref refid="7f70bafe-e43d-11f1-8f36-a0b339ffe565"/>
-<ref refid="aa1d5d60-e371-11f1-9554-a0b339ffe565"/>
-<ref refid="ce374c9c-e371-11f1-9554-a0b339ffe565"/>
-<ref refid="f9eea6aa-e371-11f1-9554-a0b339ffe565"/>
-<ref refid="09a4de98-e372-11f1-9554-a0b339ffe565"/>
-<ref refid="c0774e94-e372-11f1-9554-a0b339ffe565"/>
-<ref refid="2798ff84-e376-11f1-9554-a0b339ffe565"/>
-<ref refid="369ee674-e376-11f1-9554-a0b339ffe565"/>
-<ref refid="56860f80-e376-11f1-9554-a0b339ffe565"/>
-<ref refid="e9a6b418-e376-11f1-9554-a0b339ffe565"/>
-<ref refid="f8ff5fa0-e376-11f1-9554-a0b339ffe565"/>
-<ref refid="77195436-e377-11f1-9554-a0b339ffe565"/>
-<ref refid="52083db4-e436-11f1-8f36-a0b339ffe565"/>
-<ref refid="9fd647e6-e438-11f1-8f36-a0b339ffe565"/>
-<ref refid="4799bc06-e439-11f1-8f36-a0b339ffe565"/>
 <ref refid="1719a3a6-e43f-11f1-a913-a0b339ffe565"/>
 <ref refid="491d3764-e43f-11f1-a913-a0b339ffe565"/>
 </reflist>
@@ -51867,7 +51867,6 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="750d00a4-f3f6-11f1-9958-a0b339ffe565"/>
 <ref refid="92605782-f3f6-11f1-9958-a0b339ffe565"/>
 <ref refid="9ff2bb24-f3f6-11f1-9958-a0b339ffe565"/>
-<ref refid="e0f7a22e-f3f6-11f1-9958-a0b339ffe565"/>
 <ref refid="72d631ba-f3f7-11f1-9958-a0b339ffe565"/>
 </reflist>
 </message>
@@ -63591,13 +63590,13 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="ad127b36-f3f7-11f1-9958-a0b339ffe565"/>
 <ref refid="8b30e7a0-f3f7-11f1-9958-a0b339ffe565"/>
 <ref refid="a06baf56-f3f7-11f1-9958-a0b339ffe565"/>
+<ref refid="0a7f02ea-f3f7-11f1-9958-a0b339ffe565"/>
+<ref refid="e0f6a662-f3f6-11f1-9958-a0b339ffe565"/>
 <ref refid="6f834a80-f3f6-11f1-9958-a0b339ffe565"/>
 <ref refid="750c03b6-f3f6-11f1-9958-a0b339ffe565"/>
 <ref refid="925f6afc-f3f6-11f1-9958-a0b339ffe565"/>
 <ref refid="9ff1c598-f3f6-11f1-9958-a0b339ffe565"/>
-<ref refid="0a7f02ea-f3f7-11f1-9958-a0b339ffe565"/>
 <ref refid="da5a2e00-f3f6-11f1-9958-a0b339ffe565"/>
-<ref refid="e0f6a662-f3f6-11f1-9958-a0b339ffe565"/>
 <ref refid="72d5295a-f3f7-11f1-9958-a0b339ffe565"/>
 </reflist>
 </ownedPresentation>
@@ -64219,6 +64218,7 @@ Confirmed e la ricerca non la trova</val>
 <message>
 <reflist>
 <ref refid="0a8001f4-f3f7-11f1-9958-a0b339ffe565"/>
+<ref refid="e0f7a22e-f3f6-11f1-9958-a0b339ffe565"/>
 </reflist>
 </message>
 <name>
@@ -64254,6 +64254,7 @@ Confirmed e la ricerca non la trova</val>
 <ref refid="d26c02ea-f3f6-11f1-9958-a0b339ffe565"/>
 <ref refid="0a7f02ea-f3f7-11f1-9958-a0b339ffe565"/>
 <ref refid="ad127b36-f3f7-11f1-9958-a0b339ffe565"/>
+<ref refid="e0f6a662-f3f6-11f1-9958-a0b339ffe565"/>
 </reflist>
 </children>
 <diagram>
@@ -64334,11 +64335,14 @@ Confirmed e la ricerca non la trova</val>
 <orthogonal>
 <val>1</val>
 </orthogonal>
+<parent>
+<ref refid="c50a3d60-f3f6-11f1-9958-a0b339ffe565"/>
+</parent>
 <subject>
 <ref refid="e0f7a22e-f3f6-11f1-9958-a0b339ffe565"/>
 </subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 283.6184790476917, 669.5260775069125)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 56.8405493008903, 37.96602066972332)</val>
 </matrix>
 <points>
 <val>[(0.18619319351921604, 0.0), (40.0, 0.0), (40.0, 33.770171476473024), (0.18619319351921604, 33.770171476473024)]</val>
@@ -64352,7 +64356,7 @@ Confirmed e la ricerca non la trova</val>
 </UML:MessageItem>
 <UML:Message id="e0f7a22e-f3f6-11f1-9958-a0b339ffe565">
 <interaction>
-<ref refid="bcba8ef8-e596-11f1-828b-a0b339ffe565"/>
+<ref refid="c509d6ae-f3f6-11f1-9958-a0b339ffe565"/>
 </interaction>
 <name>
 <val>findAssignedExercise(exercise)</val>
