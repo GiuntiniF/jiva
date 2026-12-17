@@ -1,0 +1,3 @@
+# Java 21 senza framework, con JDBC e DAO scritti a mano
+
+L'implementazione usa Java 21 puro, senza Spring, Jakarta EE o ORM. Lo strato DAO della SRS è scritto a mano con JDBC e query SQL esplicite. È un elaborato universitario: lo stack deve restare minimale e ogni strato dell'architettura (Controllers, Business Logic, Domain Model, DAO) deve essere visibile nel codice, non nascosto dietro un framework. Java 21 serve per i `record`, adatti ai tipi di valore del sottopackage `ValueType`. Build con Maven, test con JUnit 5. Le uniche dipendenze di esecuzione sono il driver JDBC di PostgreSQL e jBCrypt, per l'hash delle password. L'hash dei token di recupero password usa SHA-256 del JDK: il token va cercato per hash, e un hash con salt come BCrypt non lo permetterebbe.
