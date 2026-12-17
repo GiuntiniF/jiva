@@ -10,7 +10,6 @@
 \usepackage{caption}
 \usepackage{subcaption}
 \usepackage{xcolor}
-\usepackage{tcolorbox}
 \usepackage{import}
 \usepackage{subfiles}
 \definecolor{shadecolor}{rgb}{0.86,0.86,0.86}
@@ -19,7 +18,9 @@
 \usepackage{listings}
 \usepackage{lineno}
 \usepackage{csquotes}
-\input{macros/terminalBox}
+% T1 serve alle virgolette « » di \enquote, che in OT1 escono come i
+% simboli matematici ≪ ≫.
+\usepackage[T1]{fontenc}
 \usepackage[italian]{babel}
 
 \input{macros/useCaseMacros}
