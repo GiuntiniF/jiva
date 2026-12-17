@@ -1,7 +1,6 @@
 // PROTOTIPO USA E GETTA. Regole di U-01 e utenti d'esempio. Mario Rossi è lo stesso dei prototipi PT-05 e PT-08.
 
-// Il titolo della SRS è ancora "[Nome Applicativo]".
-export const APP_NAME = "Nome Applicativo";
+export const APP_NAME = "Jiva";
 
 export type User = {
   role: "PT" | "Atleta";

@@ -33,11 +33,11 @@ function stateDump() {
   ].join("\n");
 }
 
-// U-02 è comune a PT e Atleta e l'utente non è autenticato: niente "Area PT", menu o avatar.
+// U-02 è comune a PT e Atleta e l'utente non è autenticato: niente menu o avatar.
 function Header() {
   return (
     <Box component="header" mb="lg" style={{ borderBottom: "1px solid var(--mantine-color-default-border)" }}>
-      <Group h={56} maw={1320} mx="auto" gap={6}><IconBarbell size={22} /><Text fw={700}>Nome Applicativo</Text></Group>
+      <Group h={56} maw={1320} mx="auto" gap={6}><IconBarbell size={22} /><Text fw={700}>Jiva</Text></Group>
     </Box>
   );
 }

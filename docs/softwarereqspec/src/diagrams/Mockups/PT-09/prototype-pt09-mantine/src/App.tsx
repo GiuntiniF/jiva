@@ -36,7 +36,7 @@ function Header() {
   return (
     <Box component="header" mb="lg" style={{ borderBottom: "1px solid var(--mantine-color-default-border)" }}>
       <Group h={56} maw={1320} mx="auto" gap="lg">
-        <Group gap={6}><IconBarbell size={22} /><Text fw={700}>Area PT</Text></Group>
+        <Group gap={6}><IconBarbell size={22} /><Text fw={700}>Jiva</Text></Group>
         <Group gap="md" visibleFrom="sm">
           {["Atleti", "Schede", "Palestre", "Appuntamenti"].map((n) => <Text key={n} size="sm" fw={n === "Atleti" ? 600 : 400} c={n === "Atleti" ? undefined : "dimmed"}>{n}</Text>)}
         </Group>
