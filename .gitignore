@@ -31,3 +31,12 @@ __pycache__/
 
 # Worktree di Claude Code.
 .claude/worktrees/
+
+# Output della build Maven del progetto Java.
+app/target/
+
+# File di progetto generati dagli IDE (Eclipse JDT / language server Java).
+.classpath
+.project
+.settings/
+.factorypath
