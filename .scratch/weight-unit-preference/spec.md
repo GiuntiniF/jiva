@@ -57,7 +57,7 @@ infine la SRS, i mockup e il codice.
 - [x] **A3. `User`**: aggiungi `preferredWeightUnit: WeightMeasureUnit`
       (predefinito `KG`). Nasce una dipendenza da `User` verso ValueType.
 - [x] **A4. `Athlete`**: `weight: float [0..1]` diventa `weight: Weight [0..1]`.
-- [ ] **A5.** Esporta di nuovo i diagrammi ValueType e User.
+- [x] **A5.** Esporta di nuovo i diagrammi ValueType e User.
 
 ### B. Business Logic e controller
 
@@ -70,18 +70,28 @@ infine la SRS, i mockup e il codice.
       e creano i pesi inseriti con `Weight.of(valore, user.preferredWeightUnit)`.
       La UI di PT-05 calcola il carico della discesa con `weightMultiplier` sul
       valore già convertito: il risultato è lo stesso.
-- [ ] **B4.** Aggiorna `.scratch/controllers/spec.md` con il controller di U-03
+      Si salvano solo i pesi modificati (vedi la decisione dopo la parte C).
+      Firme e D4/D5: fatti. **Manca in Gaphor** `weight` con molteplicità
+      `[0..1]` in:
+  - `PlanAssignmentController.customizeAssignedExercise`
+  - `PlanAssignmentService.customizeAssignedExercise`
+  - `Week.customize`
+  - `AssignedExercise.customize`
+  - `UserController.updatePersonalData`
+  - `UserService.updatePersonalData`
+
+      In D5 (PT-09 Personalizzazione) metti `of(weight, preferredWeightUnit)` e
+      il suo ritorno in un `opt [weight presente]`, e aggiungi alla nota di
+      `customize`: "se weight manca, il carico non cambia". Poi esporta.
+- [x] **B4.** Aggiorna `.scratch/controllers/spec.md` con il controller di U-03
       e la conversione nei controller di B3.
 
 ### C. SRS
 
-- [ ] **C1.** Nuovo template `docs/srs/casi-d-uso/comuni/src/U-03-unitaMisura.tex`
+- [x] **C1.** Nuovo template `docs/srs/casi-d-uso/comuni/src/U-03-unitaMisura.tex`
       e la voce in `main.tex` dopo U-02. Aggiorna il diagramma dei casi d'uso e
       la frase "I casi d'uso U-01 (Login) e U-02 (Recupero Password) sono comuni
       ai due attori".
-      Template, voce in `main.tex` e frase: fatti. **Manca il diagramma**: in
-      Gaphor aggiungi il caso d'uso "U-03: Impostazione Unità di Misura",
-      collegato ai due attori come U-02, poi esporta `Use_Case_Diagram.pdf`.
 - [x] **C2.** Requisito funzionale: il sistema mostra ogni peso nell'unità
       dell'utente e interpreta nella stessa unità i pesi inseriti.
 - [x] **C3.** Annullato il 2026-12-23: nessun requisito non funzionale sui pesi
@@ -106,14 +116,21 @@ Note sulla parte C (2026-12-23):
   completo.
 - Il testo di Controllers, sottopackage User, cita anche U-03.
 
-**Problema aperto: valore mostrato e valore salvato.** Un form precompilato
-contiene il valore arrotondato a una cifra decimale. Se l'utente salva senza
-cambiare il peso, il sistema può salvare un valore diverso. Esempio: carico base
-20 kg, PT in lb. Il form mostra 44,1 lb. Il PT cambia solo le ripetizioni e
-salva: 44,1 lb = 20,0034 kg, diverso dal valore base, quindi PT-09 registra una
-personalizzazione del carico che il PT non ha fatto. Lo stesso vale per le bozze
-di PT-05, per A-04 e per un peso in kg con due decimali (22,25 → 22,3). Da
-decidere prima di B3.
+**Deciso il 2026-12-23: si salvano solo i pesi modificati.** Un form precompilato
+contiene il valore arrotondato: 20 kg diventa 44,1 lb, cioè 20,0034 kg. Se il
+form rimanda anche i pesi non modificati, il sistema li cambia (e PT-09 registra
+una personalizzazione che il PT non ha fatto). Regola:
+
+- Il form invia solo i pesi inseriti o modificati. Un peso assente resta com'è.
+- **PT-05:** un carico non modificato non ha un `WeightInput` nella lista. Un
+  `WeightInput` senza `value` cancella il carico. Un carico precompilato dalla
+  settimana precedente e non ancora salvato conta come inserito. Il modello
+  va già bene.
+- **PT-09 e A-04:** `weight` assente significa "non modificato". In PT-09
+  l'`AssignedExercise` tiene il carico che ha, anche se è già personalizzato: non
+  torna al valore base. Il campo svuotato (PT-09 9a) lo segnala il form, che non
+  invia la richiesta.
+- A-01 non cambia: il peso è un dato nuovo, sempre obbligatorio.
 
 ### D. Mockup
 

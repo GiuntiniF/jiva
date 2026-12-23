@@ -13,7 +13,7 @@ in un commit separato, come per i diagrammi di sequenza.
 
 ## Regole
 
-1. **Copertura** (Q1). I controller coprono tutti i casi d'uso: U-01..02,
+1. **Copertura** (Q1). I controller coprono tutti i casi d'uso: U-01..03,
    PT-01..17 e A-01..06.
 2. **Un controller per service** (Q2), nei sottopackage per area come gli
    altri strati. Un controller può chiamare più service. I metodi per il PT
@@ -105,6 +105,13 @@ in un commit separato, come per i diagrammi di sequenza.
       la punta va sulla classe usata (il `supplier`).
     - Ogni diagramma ha la sezione "Contenuto del diagramma" con le classi
       da inserire e le relazioni da tracciare.
+
+15. **Unità di misura dei pesi** (2026-12-23, vedi
+    `.scratch/weight-unit-preference/spec.md`). I service lavorano in kg. Il
+    controller mostra `weight.valueIn(user.preferredWeightUnit)` con una cifra
+    decimale e crea i pesi inseriti con
+    `Weight.of(valore, user.preferredWeightUnit)`. Il form invia solo i pesi
+    inseriti o modificati: un peso assente non cambia.
 
 ## Come costruire i diagrammi in Gaphor (Q21, Q24)
 
@@ -228,7 +235,8 @@ showAthlete(athleteId: UUID): AthleteDetail
 terminatePTAssignment(athleteId: UUID)
 completeProfile(newPassword: string, birthDate: LocalDate, height: float, weight: float)
 showProfile(): Athlete
-updatePersonalData(birthDate: LocalDate, height: float, weight: float)
+updatePersonalData(birthDate: LocalDate, height: float, weight: float[0..1])
+setPreferredWeightUnit(unit: WeightMeasureUnit)
 ```
 
 | Metodo                        | Caso d'uso               | Chiama                                                                                                                                                                                                      |
@@ -246,6 +254,9 @@ updatePersonalData(birthDate: LocalDate, height: float, weight: float)
 | `completeProfile`             | A-01, 5a                 | `UserService.completeProfile(athleteId, newPassword, birthDate, height, weight)`                                                                                                                           |
 | `showProfile`                 | A-04 passo 2             | `UserService.getAthlete(athleteId)`                                                                                                                                                                        |
 | `updatePersonalData`          | A-04, 7a                 | `UserService.updatePersonalData(athleteId, birthDate, height, weight)`                                                                                                                                     |
+| `setPreferredWeightUnit`      | U-03 passi 4–6           | `UserService.setPreferredWeightUnit(userId, unit)` |
+
+I pesi seguono la regola 15.
 
 ### AthleteDetail
 
@@ -398,7 +409,9 @@ Il diagramma contiene i due controller del sottopackage.
 | `PlanAssignmentController` | `Athlete`               | dipendenza              | `assignPlan` lo carica e lo passa al service                                             |
 | `PlanAssignmentController` | `AssignedSessionView`   | dipendenza              | `showLoadForm`, `showAssignmentWeek`, `showAssignmentWeekForAthlete`                     |
 | `PlanAssignmentController` | `WeightEntry`           | dipendenza              | `saveDraft`, `confirmAssignment`                                                         |
-| `PlanAssignmentController` | `Weight`                | dipendenza              | `customizeAssignedExercise`                                                              |
+| `PlanAssignmentController` | `Weight`                | dipendenza              | `saveDraft`, `confirmAssignment`, `customizeAssignedExercise`                                                              |
+| `PlanAssignmentController` | `WeightInput`           | dipendenza              | `saveDraft`, `confirmAssignment` |
+| `PlanAssignmentController` | `WeightMeasureUnit`     | dipendenza              | conversione dei pesi (regola 15) |
 | `PlanAssignmentController` | `Reps`                  | dipendenza              | `customizeAssignedExercise`                                                              |
 
 ### TrainingPlanController
@@ -461,13 +474,13 @@ Associazioni orientate verso `PlanAssignmentService` e `UserService`.
 ```
 assignPlan(athleteId: UUID, planId: UUID, startDate: LocalDate): PlanAssignment
 showLoadForm(assignmentId: UUID): AssignedSessionView[0..*]
-saveDraft(assignmentId: UUID, weights: WeightEntry[0..*])
+saveDraft(assignmentId: UUID, weights: WeightInput[0..*])
 discardDraft(assignmentId: UUID)
-confirmAssignment(assignmentId: UUID, weights: WeightEntry[0..*])
+confirmAssignment(assignmentId: UUID, weights: WeightInput[0..*])
 moveAssignment(assignmentId: UUID, newStartDate: LocalDate)
 showAssignment(assignmentId: UUID): PlanAssignment
 showAssignmentWeek(assignmentId: UUID, weekId: UUID): AssignedSessionView[0..*]
-customizeAssignedExercise(assignedExerciseId: UUID, weight: Weight, reps: Reps, restTime: Duration)
+customizeAssignedExercise(assignedExerciseId: UUID, weight: float[0..1], reps: Reps, restTime: Duration)
 resetAssignedExercise(assignedExerciseId: UUID)
 showConfirmedAssignments(): PlanAssignment[0..*]
 showAssignmentForAthlete(assignmentId: UUID): PlanAssignment
@@ -490,7 +503,17 @@ showAssignmentWeekForAthlete(assignmentId: UUID, weekId: UUID): AssignedSessionV
 | `showAssignmentForAthlete`     | A-03 passo 4                    | `PlanAssignmentService.getAssignmentForAthlete(assignmentId, athleteId)`                                      |
 | `showAssignmentWeekForAthlete` | A-03 passo 6                    | `PlanAssignmentService.getAssignmentWeekForAthlete(assignmentId, weekId, athleteId)`                          |
 
-In totale: 5 controller, 58 operazioni, 2 classi contenitore.
+### WeightInput
+
+Un carico del form di PT-05, nell'unità di misura del PT. Se `value` manca,
+il PT ha cancellato il carico.
+
+```
+assignedExerciseId: UUID
+value: float[0..1]
+```
+
+In totale: 5 controller, 59 operazioni, 2 classi contenitore e `WeightInput`.
 
 ## Correzioni ai diagrammi di sequenza (Gaphor)
 

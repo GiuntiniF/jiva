@@ -275,7 +275,10 @@ dell'utente è quella che l'utente sceglie con il caso d'uso U-03.
 \begin{description}
   \item[RF-PES-01] Il sistema deve mostrare ogni peso nell'unità di
     misura dell'utente autenticato. Il sistema deve interpretare nella
-    stessa unità di misura ogni peso che l'utente inserisce. \newline
+    stessa unità di misura ogni peso che l'utente inserisce. Quando
+    l'utente salva un form, il sistema deve salvare solo i pesi che
+    l'utente ha inserito o modificato. Gli altri pesi salvati non
+    cambiano. \newline
     Origine: caso d'uso U-03. \newline
     Verifica: test.
 \end{description}
@@ -1372,6 +1375,15 @@ dell'utente autenticato, perché lo legge dalla sessione. Gli id seguono
 la struttura della scheda dall'esterno all'interno, per esempio
 \texttt{planId}, \texttt{blockId}, \texttt{sessionId}.
 
+\paragraph{Unità di misura dei pesi.} I service usano solo oggetti
+\texttt{Weight}, che sono in chilogrammi. Il controller converte i pesi
+tra i chilogrammi e l'unità di misura dell'utente della sessione. Per
+mostrare un peso, il controller usa il metodo \texttt{valueIn} di
+\texttt{Weight}. Per un peso inserito, usa il metodo \texttt{of}. La
+pagina mostra un valore arrotondato. Per questo il form invia solo i
+pesi che l'utente ha inserito o modificato. Il controller non converte
+i pesi che il form non invia, e il service non li cambia.
+
 \paragraph{Caricamento degli oggetti.} Alcuni metodi dei service
 ricevono un oggetto e non un id (regola \enquote{Id oppure oggetto}
 della sezione \ref{sec:businessLogic}). In questo caso il controller
@@ -1727,10 +1739,19 @@ con il pulsante
 \subsubsection{PT-05: Conferma dell'assegnazione}
 Il diagramma della figura \ref{fig:sdPT05Conferma} mostra i passi
 8--11 del caso d'uso PT-05 e i flussi alternativi 9a e 9b. Il PT
-preme il pulsante \enquote{Assegna Scheda} e invia i carichi del form.
-Ogni carico è un \texttt{WeightEntry}. Il tipo di valore contiene
-l'id di un \texttt{AssignedExercise} e il carico. Il controller chiama
-il metodo \texttt{confirmAssignment} di
+preme il pulsante \enquote{Assegna Scheda}. Il form invia i carichi che
+il PT ha inserito o modificato. Invia anche i carichi precompilati che
+il sistema non ha ancora salvato. Non invia i carichi già salvati che
+il PT non ha modificato. Ogni carico inviato è un \texttt{WeightInput}:
+contiene l'id di un \texttt{AssignedExercise} e il valore nell'unità di
+misura del PT. Se il PT ha cancellato un carico, il
+\texttt{WeightInput} non ha il valore.
+
+Per ogni \texttt{WeightInput} il controller converte il valore, se
+presente, con il metodo \texttt{of} di \texttt{Weight}. Poi crea un
+\texttt{WeightEntry}.
+Il tipo di valore contiene l'id dell'\texttt{AssignedExercise} e il
+carico. Il controller chiama il metodo \texttt{confirmAssignment} di
 \texttt{PlanAssignmentService}. Il service esegue le operazioni
 seguenti:
 \begin{enumerate}
@@ -1785,7 +1806,10 @@ modello non rappresenta ancora l'invio delle notifiche.
 Il diagramma della figura \ref{fig:sdPT09Personalizzazione} mostra i
 passi 9--10 del caso d'uso PT-09. Il PT preme il pulsante
 \enquote{Salva} e invia il carico, le ripetizioni e il tempo di
-recupero di un esercizio. Il form identifica l'esercizio con l'id
+recupero di un esercizio. Se il PT non ha modificato il carico, il form
+non lo invia e il carico dell'esercizio non cambia. Se il form invia il
+carico, il controller lo converte con il metodo \texttt{of} di
+\texttt{Weight}. Il form identifica l'esercizio con l'id
 dell'\texttt{AssignedExercise}, che la view dell'attività contiene. Il
 controller chiama il metodo \texttt{customizeAssignedExercise} di
 \texttt{PlanAssignmentService}. Il service esegue le operazioni
