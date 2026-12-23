@@ -1,6 +1,6 @@
 # 02 — Domain Model: User
 
-Status: ready-for-agent
+Status: done
 Blocked by: 01
 
 Package `jiva.domainmodel.user`. Ogni entità ha l'`id` implicito e
@@ -13,4 +13,4 @@ Package `jiva.domainmodel.user`. Ogni entità ha l'`id` implicito e
 - [x] `Athlete`: `getAge`, `isProfileComplete`; `birthDate`, `height` e
       `weight` facoltativi fino ad A-01
 - [x] `PTAssignment`: `isActive(today)`
-- [ ] `PasswordResetToken`
+- [x] `PasswordResetToken`
