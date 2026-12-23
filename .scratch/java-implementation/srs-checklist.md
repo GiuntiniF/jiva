@@ -1,0 +1,37 @@
+# Aggiunte alla SRS dopo l'implementazione
+
+Status: ready-for-human
+
+Elenco di quello che la SRS deve descrivere quando il codice è pronto. Si
+aggiorna man mano. Il testo va scritto in Italiano Tecnico Semplificato.
+
+## Domain Model
+
+- [ ] I diagrammi non mostrano l'attributo `id: UUID`. Ogni entità lo ha, e
+      i tipi di valore non lo hanno. L'id è un UUID v7 generato in Java alla
+      creazione dell'oggetto (ADR-0009, ADR-0010).
+- [ ] Due modi di costruire un'entità: il costruttore crea un'entità nuova,
+      `reconstitute` ricostruisce un'entità salvata e lo usano solo i DAO
+      (ADR-0010).
+- [ ] `DomainRuleException`: un metodo di dominio la lancia quando una regola
+      viene violata. Il messaggio è quello che l'utente vede (ADR-0011).
+- [ ] La data odierna è un parametro dei metodi di dominio. Il Domain Model
+      non legge l'orologio di sistema.
+- [ ] Corrispondenza tra i tipi del modello e i tipi Java (`float` →
+      `double`, …), se la SRS descrive l'implementazione.
+
+## Business Logic
+
+- [ ] `NotFoundException` e `ForbiddenException`, e il controllo di proprietà
+      che le lancia.
+
+## Metodo di lavoro
+
+- [ ] Processo di sviluppo: una classe alla volta, test scritti per primi e
+      approvati, test congelati, codice delle classi delicate scritto da un
+      subagente che riceve solo i test e il modello. Collegarlo alla sezione
+      "Utilizzo dell'IA nel progetto".
+
+## Da completare durante le fette verticali
+
+- [ ] (vuoto: si aggiunge man mano)
