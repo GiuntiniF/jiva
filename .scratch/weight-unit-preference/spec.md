@@ -128,10 +128,14 @@ una personalizzazione che il PT non ha fatto). Regola:
 
 ### D. Mockup
 
-- [ ] **D1.** Pagina o sezione dell'account con il selettore KG / LB (stile PT-05
-      variante A, una sola versione).
-- [ ] **D2.** Unità accanto ai campi peso nei mockup esistenti (`kg` o `lb`
-      secondo l'utente).
+- [x] **D1.** Pagina o sezione dell'account con il selettore KG / LB (stile PT-05
+      variante A, una sola versione). Prototipo `mockup/U-03/prototype-u03-mantine/`,
+      screenshot `u03-01…03`.
+- [x] **D2.** Unità accanto ai campi peso nei mockup esistenti (`kg` o `lb`
+      secondo l'utente). PT-05, PT-08 e PT-09 (PT-04 non mostra pesi): il comando
+      "Pesi in kg / lb" della barra del prototipo cambia l'unità. Screenshot in
+      libbre: `pt05-07`, `pt08-06`, `pt09-09`, `pt09-10`. Il carico della discesa
+      non è più arrotondato a 0,5 kg: `pt09-02` e `pt09-05` mostrano 57,8 kg.
 
 ### E. Codice Java
 

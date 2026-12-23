@@ -29,8 +29,9 @@ Stile per i nuovi mockup: prototipo Mantine nello stile di PT-05 (variante A, de
 | M-12 | Completamento e modifica del profilo | A-01, A-04 | mancante | — |
 | M-13 | Schede assegnate all'atleta | A-03 | mancante | — |
 | M-14 | Richiesta di appuntamento | A-02 | mancante | — |
+| M-15 | Account, unità di misura dei pesi | U-03 | parziale (non ancora nella SRS) | `mockup/U-03/screens/u03-01…03` |
 
-**Presenti:** M-01…M-10 (10). **Parziali:** nessuno. **Da fare:** M-11, M-12, M-13, M-14 (4).
+**Presenti:** M-01…M-10 (10). **Parziali:** M-15. **Da fare:** M-11, M-12, M-13, M-14 (4).
 
 ---
 
@@ -45,6 +46,10 @@ Stile per i nuovi mockup: prototipo Mantine nello stile di PT-05 (variante A, de
   - Form dell'email con pulsante "Invia" e messaggio di conferma dell'invio, sempre uguale anche se l'email non è registrata (flusso 4a).
   - Form della nuova password (inserimento e conferma) con pulsante "Reimposta Password".
   - Dalla SRS: errore "Link non valido o scaduto" (flusso 6a, il link vale un'ora). Errore "Controllare i dati inseriti" con i requisiti della password (flusso 9a).
+- [~] **M-15: Account, unità di misura dei pesi (`U-03`)**
+  - Prototipo `mockup/U-03/prototype-u03-mantine/` e screenshot `u03-01-account.png`, `u03-02-scelta-lb.png`, `u03-03-salvataggio.png`. Mancano il template di U-03 e le figure nella SRS (punto C1 di `.scratch/weight-unit-preference/spec.md`).
+  - Selettore "Chilogrammi (kg)" / "Libbre (lb)" con un esempio di conversione e i pulsanti "Annulla" e "Salva". La pagina è uguale per PT e atleta.
+  - Viste in libbre degli altri mockup, anche queste non ancora nella SRS: `pt05-07`, `pt08-06`, `pt09-09`, `pt09-10`.
 
 ---
 

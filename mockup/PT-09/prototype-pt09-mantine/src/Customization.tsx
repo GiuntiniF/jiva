@@ -9,13 +9,14 @@ import {
 import { endOf, fmt, fmtLong, fullName } from "./domain";
 import { PeriodBadge } from "./shared";
 import {
-  type RepsDraft, type Row, type Session, SESSIONS, baseValues, blockOf, blocksOf, dropWeight, isEditable, isFinished, kgLabel, num, plural, resizeReps,
+  type RepsDraft, type Row, type Session, SESSIONS, baseValues, blockOf, blocksOf, dropWeight, isEditable, isFinished, num, plural, resizeReps,
   restLabel, restLabelOf, row, sessionOf, setsLabel, supersetMates, validate, weekEnd, weekStart, weekState,
 } from "./training";
 import {
   S, assignment, backToAthlete, backToList, currentAthlete, custom, customCount, isCustom, isDirty, openAssignment, openForm, openWeek, restore, save,
   useUpdate, values,
 } from "./store";
+import { pref, shown, symbol, toKg, weightLabel } from "./units";
 
 const line = "1px solid var(--mantine-color-default-border)";
 const VIOLET = "var(--mantine-color-violet-light-color)";
@@ -114,7 +115,7 @@ function SessionTable({ s }: { s: Session }) {
         </Table.Td>
         <Table.Td><Value label={setsLabel(v.reps)} base={setsLabel(b.reps)} changed={c.reps !== undefined} /></Table.Td>
         <Table.Td><Value label={restLabel(v.rest)} base={restLabel(b.rest)} changed={c.rest !== undefined} /></Table.Td>
-        <Table.Td ta="right"><Value label={kgLabel(v.weight)} base={kgLabel(b.weight)} changed={c.weight !== undefined} /></Table.Td>
+        <Table.Td ta="right"><Value label={weightLabel(v.weight)} base={weightLabel(b.weight)} changed={c.weight !== undefined} /></Table.Td>
         {ed && <Table.Td><IconChevronRight size={16} color="var(--mantine-color-dimmed)" style={{ display: "block" }} /></Table.Td>}
       </Table.Tr>
     );
@@ -124,7 +125,7 @@ function SessionTable({ s }: { s: Session }) {
       <Table.Td pl="lg"><Group gap={4} c="dimmed"><IconCornerDownRight size={14} /><Text size="sm">Drop-set × {num(r.drop!)}</Text></Group></Table.Td>
       <Table.Td><Text size="sm" c="dimmed">1 × max</Text></Table.Td>
       <Table.Td><Text size="sm" c="dimmed">—</Text></Table.Td>
-      <Table.Td ta="right"><Text size="sm" c="dimmed">{kgLabel(dropWeight(values(w, r.id).weight, r.drop!))}</Text></Table.Td>
+      <Table.Td ta="right"><Text size="sm" c="dimmed">{weightLabel(dropWeight(values(w, r.id).weight, r.drop!))}</Text></Table.Td>
       {ed && <Table.Td />}
     </Table.Tr>
   );
@@ -217,15 +218,15 @@ function FormPage() {
               <ThemeIcon variant="light" size="lg"><IconBarbell size={18} /></ThemeIcon>
               <Box style={{ flex: 1, minWidth: 180 }}>
                 <Text size="sm" c="dimmed">Valori base</Text>
-                <Text fw={600}>{kgLabel(b.weight)} · {setsLabel(b.reps)} · {restLabelOf(r).toLowerCase()} {b.rest} s</Text>
+                <Text fw={600}>{weightLabel(b.weight)} · {setsLabel(b.reps)} · {restLabelOf(r).toLowerCase()} {b.rest} s</Text>
               </Box>
               {cust && <Button size="xs" variant="default" leftSection={<IconRestore size={14} />} onClick={() => update(restore)}>Ripristina</Button>}
             </Group>
             <Divider />
             {Object.keys(err).length > 0 && <Alert color="red" variant="light" icon={<IconInfoCircle />} title="Controllare i dati inseriti" />}
             <Group align="flex-start" gap="lg">
-              <NumberInput label="Peso" description={`Base: ${kgLabel(b.weight)}`} w={150} min={0} step={2.5} decimalScale={2} decimalSeparator="," allowNegative={false} suffix=" kg"
-                value={d.weight} error={err.weight} onChange={(v) => update(() => { d.weight = toNum(v); })} />
+              <NumberInput label="Peso" description={`Base: ${weightLabel(b.weight)}`} w={150} min={0} step={pref.unit === "KG" ? 2.5 : 5} decimalScale={1} decimalSeparator="," allowNegative={false} suffix={` ${symbol()}`}
+                value={d.weight === "" ? "" : shown(d.weight)} error={err.weight} onChange={(v) => update(() => { const n = toNum(v); d.weight = n === "" ? "" : toKg(n); })} />
               <NumberInput label="Serie" description={`Base: ${b.reps.length}`} w={140} min={1} max={12} allowDecimal={false} allowNegative={false}
                 value={d.sets} error={err.sets} onChange={(v) => update(() => { d.sets = toNum(v); resizeReps(d); })} />
               <NumberInput label={restLabelOf(r)} description={`Base: ${b.rest} s`} w={200} min={0} step={15} allowDecimal={false} allowNegative={false} suffix=" s"
@@ -244,7 +245,7 @@ function FormPage() {
               </Group>
               {d.same ? <RepsField r={d.reps[0]} error={err.reps0} /> : d.reps.map((x, k) => <RepsField key={k} r={x} label={`Serie ${k + 1}`} error={err[`reps${k}`]} />)}
             </Stack>
-            {r.drop && <Text size="sm" c="dimmed"><IconCornerDownRight size={14} style={{ verticalAlign: -2 }} /> Drop-set × {num(r.drop)}: {d.weight === "" ? "—" : kgLabel(dropWeight(d.weight, r.drop))}, calcolato dal peso.</Text>}
+            {r.drop && <Text size="sm" c="dimmed"><IconCornerDownRight size={14} style={{ verticalAlign: -2 }} /> Drop-set × {num(r.drop)}: {d.weight === "" ? "—" : weightLabel(dropWeight(d.weight, r.drop))}, calcolato dal peso.</Text>}
             <Alert variant="light" color="gray" icon={<IconInfoCircle />} p="xs">
               <Text size="xs">La modifica vale solo per {fullName(currentAthlete())} e solo per la week {w}. La scheda non cambia.</Text>
             </Alert>

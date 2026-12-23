@@ -5,6 +5,7 @@ import { IconBuildingStore, IconChevronRight, IconDots, IconPlus, IconTrash, Ico
 import { APPOINTMENTS, ATHLETE, endOf, fmt, fmtLong, plan, weeksOf } from "./domain";
 import { AppointmentBadge, DraftBadge, PeriodBadge, sortedAssignments } from "./shared";
 import { type FlowHooks, S, askDiscard, notifyOutOfScope, useUpdate } from "./store";
+import { weightLabel } from "./units";
 
 export function AthleteDetail({ hooks, onNew }: { hooks: FlowHooks; onNew: () => void }) {
   const update = useUpdate();
@@ -16,7 +17,7 @@ export function AthleteDetail({ hooks, onNew }: { hooks: FlowHooks; onNew: () =>
         <Box style={{ flex: 1, minWidth: 200 }}>
           <Title order={1}>{ATHLETE.name}</Title>
           <Group gap={6} mt={6}>
-            <Badge variant="default">{ATHLETE.age} anni</Badge><Badge variant="default">{ATHLETE.height} cm</Badge><Badge variant="default">{ATHLETE.weight} kg</Badge>
+            <Badge variant="default">{ATHLETE.age} anni</Badge><Badge variant="default">{ATHLETE.height} cm</Badge><Badge variant="default">{weightLabel(ATHLETE.weight)}</Badge>
             <Badge variant="light" leftSection={<IconBuildingStore size={12} />}>{ATHLETE.gyms[0]}</Badge>
           </Group>
         </Box>
@@ -80,7 +81,7 @@ export function AthleteDetail({ hooks, onNew }: { hooks: FlowHooks; onNew: () =>
         <Tabs.Panel value="profilo" pt="md">
           <Paper withBorder radius="md" p="md">
             <SimpleGrid cols={{ base: 1, sm: 2 }}>
-              {[["Nome e cognome", ATHLETE.name], ["Email", ATHLETE.email], ["Età", `${ATHLETE.age} anni`], ["Altezza", `${ATHLETE.height} cm`], ["Peso", `${ATHLETE.weight} kg`], ["Palestre", ATHLETE.gyms.join(", ")]].map(([k, v]) => (
+              {[["Nome e cognome", ATHLETE.name], ["Email", ATHLETE.email], ["Età", `${ATHLETE.age} anni`], ["Altezza", `${ATHLETE.height} cm`], ["Peso", weightLabel(ATHLETE.weight)], ["Palestre", ATHLETE.gyms.join(", ")]].map(([k, v]) => (
                 <div key={k}><Text size="sm" c="dimmed">{k}</Text><Text fw={500}>{v}</Text></div>
               ))}
             </SimpleGrid>

@@ -7,9 +7,10 @@ import { endOf, fmt, initialAssignments, incompleteWeeks, periodStatus, plan, to
 import { sortedAssignments } from "./shared";
 import { S, UpdateContext, initUi } from "./store";
 import { Wizard } from "./Wizard";
+import { pref, symbol, toggleUnit } from "./units";
 
 function stateDump() {
-  const lines = [`Vista: ${S.ui.aView}${S.ui.aView === "detail" ? ` · tab ${S.ui.bTab}` : ""}`, "", `Schede dell'atleta (oggi = ${fmt(TODAY)}):`];
+  const lines = [`Vista: ${S.ui.aView}${S.ui.aView === "detail" ? ` · tab ${S.ui.bTab}` : ""}`, `Unità di misura del PT: ${pref.unit}`, "", `Schede dell'atleta (oggi = ${fmt(TODAY)}):`];
   for (const a of sortedAssignments())
     lines.push(`  #${a.id} ${plan(a.planId).name.padEnd(24)} ${fmt(a.start)} – ${fmt(endOf(a.planId, a.start))}  ${a.status === "draft" ? "BOZZA" : "confermata"} · ${periodStatus(a)}`);
   lines.push("", "Flusso in corso:");
@@ -51,9 +52,10 @@ function PrototypeBar({ update }: { update: (fn?: () => void) => void }) {
       <Group data-prototype-bar gap={4} wrap="nowrap" p={4} style={{ ...pill, bottom: "calc(16px + env(safe-area-inset-bottom, 0px))", borderRadius: 999, boxShadow: "0 8px 24px rgba(0,0,0,.35)" }}>
         <Text size="xs" fw={500} px="sm" style={{ whiteSpace: "nowrap" }}><span style={{ opacity: 0.6 }}>Prototipo Mantine · </span>PT-05</Text>
         <Box w={1} h={16} bg="rgba(255,255,255,.25)" />
+        <UnstyledButton px="sm" h={28} fz="xs" fw={500} c="white" style={{ borderRadius: 999, whiteSpace: "nowrap" }} onClick={() => update(toggleUnit)}>Pesi in {symbol()}</UnstyledButton>
         <UnstyledButton px="sm" h={28} fz="xs" fw={500} c="white" style={{ borderRadius: 999 }} aria-pressed={S.showState} onClick={() => update(() => { S.showState = !S.showState; })}>{S.showState ? "Nascondi stato" : "Stato"}</UnstyledButton>
         <UnstyledButton px="sm" h={28} fz="xs" fw={500} c="white" opacity={0.7} style={{ borderRadius: 999 }}
-          onClick={() => update(() => { S.assignments = initialAssignments(); S.nextId = 5; S.flow = null; S.ui = initUi(); })}>Reset</UnstyledButton>
+          onClick={() => update(() => { S.assignments = initialAssignments(); S.nextId = 5; S.flow = null; S.ui = initUi(); pref.unit = "KG"; })}>Reset</UnstyledButton>
       </Group>
     </>
   );
