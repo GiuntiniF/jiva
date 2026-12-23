@@ -84,10 +84,9 @@ infine la SRS, i mockup e il codice.
       collegato ai due attori come U-02, poi esporta `Use_Case_Diagram.pdf`.
 - [x] **C2.** Requisito funzionale: il sistema mostra ogni peso nell'unità
       dell'utente e interpreta nella stessa unità i pesi inseriti.
-- [x] **C3.** Requisito non funzionale con riferimento esatto: fattore di
-      conversione 1 lb = 0,45359237 kg (International Yard and Pound Agreement,
-      1959); visualizzazione con una cifra decimale, arrotondamento al valore più
-      vicino, metà per eccesso.
+- [x] **C3.** Annullato il 2026-12-23: nessun requisito non funzionale sui pesi
+      nella SRS. Il fattore e la regola di visualizzazione restano nelle
+      Decisioni di questa spec.
 - [x] **C4.** Sottopackage ValueType (`main.tex`, circa riga 975): `Weight`
       rappresenta un peso in chilogrammi, senza unità di misura. Togli
       "e la relativa unità di misura" e "con la stessa unità di misura" dalla
@@ -99,10 +98,8 @@ infine la SRS, i mockup e il codice.
 
 Note sulla parte C (2026-12-23):
 
-- La SRS non aveva una sezione dei requisiti. C2 e C3 sono nella nuova
-  sottosezione "Requisiti sull'unità di misura dei pesi", prima dei mockup:
-  RF-PES-01, RNF-PES-01 (fattore, nessun arrotondamento al salvataggio) e
-  RNF-PES-02 (visualizzazione).
+- La SRS non aveva una sezione dei requisiti. C2 è nella nuova sottosezione
+  "Requisito sull'unità di misura dei pesi", prima dei mockup (RF-PES-01).
 - Fonte del fattore, letta: Federal Register, F.R. Doc. 59-5442, 1959, p. 5348
   (https://geodesy.noaa.gov/PUBS_LIB/FedRegister/FRdoc59-5442.pdf).
 - In A-01 il peso è sempre in kg: l'atleta può usare U-03 solo con il profilo
