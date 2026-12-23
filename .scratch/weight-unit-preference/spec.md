@@ -1,0 +1,104 @@
+# Unità di misura dei pesi a livello di account: piano
+
+Status: ready
+
+Richiesta del 2026-12-19: ogni utente (PT o atleta) sceglie nel proprio account
+l'unità di misura dei pesi, KG o LB. Il sistema mostra tutti i pesi in
+quell'unità e converte i valori. Decisioni prese il 2026-12-20.
+
+Le modifiche al `.gaphor` le applichi tu in Gaphor. Le modifiche alla SRS vanno
+scritte in Italiano Tecnico Semplificato.
+
+## Decisioni
+
+| Punto                | Decisione                                                                                                                                                                         |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Livello della scelta | Per account: `User.preferredWeightUnit: WeightMeasureUnit`, predefinito `KG`. PT e atleta possono scegliere unità diverse.                                                        |
+| Memorizzazione       | Ogni peso è salvato **sempre in kg**. `Weight` non ha più l'attributo `weightMeasureUnit`. Non serve sapere in che unità è stato inserito un peso.                                    |
+| Nessun arrotondamento | Il sistema non arrotonda il valore in kg al salvataggio. Così una conversione avanti e indietro restituisce il valore inserito: 45 lb → 20.41165665 kg → 45.0 lb.                |
+| Conversione          | Il fattore verso i kg sta in `WeightMeasureUnit`: `KG = 1`, `LB = 0.45359237` (valore esatto). `Weight.of(value, unit)` crea un peso da un valore in un'unità; `Weight.valueIn(unit)` lo legge. |
+| Dove si converte     | Al confine con la UI. I service lavorano solo in kg. Il controller converte nell'unità dell'utente prima di mostrare la pagina e converte in kg i valori inseriti nei form.            |
+| Visualizzazione      | Una cifra decimale, arrotondamento al valore più vicino (metà per eccesso). Il Domain Model non arrotonda.                                                                        |
+| Peso corporeo        | `Athlete.weight: float [0..1]` diventa `Weight [0..1]`. La preferenza vale anche per il peso corporeo (A-01, A-04, PT-08).                                                      |
+| Somme e confronti    | Tutti i pesi sono in kg: `getTotalLoad()` somma direttamente e `equals` di `Weight` confronta il carico reale. Nessun vincolo sulle unità.                                          |
+| Precompilazione PT-05 | I carichi della settimana precedente sono in kg: il controller li converte come ogni altro peso mostrato. Nessuna regola in più.                                                 |
+| Caso d'uso           | Nuovo caso d'uso comune U-03 "Impostazione Unità di Misura", attore Utente (PT o Atleta).                                                                                         |
+
+## Piano
+
+L'ordine conta: prima il Domain Model, poi la Business Logic e i controller,
+infine la SRS, i mockup e il codice.
+
+### A. Domain Model
+
+- [ ] **A1. `WeightMeasureUnit`**: aggiungi l'attributo
+      `kilogramsPerUnit: float {readOnly}`. Nota sull'enumerazione:
+      `KG = 1, LB = 0.45359237`.
+- [ ] **A2. `Weight`**:
+  - togli l'attributo `weightMeasureUnit` (e l'associazione o la dipendenza
+    verso `WeightMeasureUnit`, se c'è);
+  - rinomina `value` in `kilograms: float` (privato, getter implicito);
+  - aggiungi `«static» of(in value: float, in unit: WeightMeasureUnit): Weight`;
+  - aggiungi `valueIn(in unit: WeightMeasureUnit): float`;
+  - tieni `scaledBy(in multiplier: float): Weight`;
+  - nota: `{kilograms >= 0}`, "il valore è sempre in chilogrammi; nessun
+    metodo arrotonda".
+- [ ] **A3. `User`**: aggiungi `preferredWeightUnit: WeightMeasureUnit`
+      (predefinito `KG`). Nasce una dipendenza da `User` verso ValueType.
+- [ ] **A4. `Athlete`**: `weight: float [0..1]` diventa `weight: Weight [0..1]`.
+- [ ] **A5.** Esporta di nuovo i diagrammi ValueType e User.
+
+### B. Business Logic e controller
+
+- [ ] **B1. `UserService`**: aggiungi
+      `setPreferredWeightUnit(in userId: UUID, in unit: WeightMeasureUnit)`.
+      I metodi di A-01 e A-04 ricevono il peso corporeo come `Weight`.
+- [ ] **B2. Controller di U-03**: un nuovo controller, o quello del profilo.
+- [ ] **B3. Controller con pesi** (PT-05, PT-09, A-03, A-01, A-04, PT-08):
+      mostrano `weight.valueIn(user.preferredWeightUnit)` con una cifra decimale
+      e creano i pesi inseriti con `Weight.of(valore, user.preferredWeightUnit)`.
+      La UI di PT-05 calcola il carico della discesa con `weightMultiplier` sul
+      valore già convertito: il risultato è lo stesso.
+- [ ] **B4.** Aggiorna `.scratch/controllers/spec.md` con il controller di U-03
+      e la conversione nei controller di B3.
+
+### C. SRS
+
+- [ ] **C1.** Nuovo template `docs/srs/casi-d-uso/comuni/src/U-03-unitaMisura.tex`
+      e la voce in `main.tex` dopo U-02. Aggiorna il diagramma dei casi d'uso e
+      la frase "I casi d'uso U-01 (Login) e U-02 (Recupero Password) sono comuni
+      ai due attori".
+- [ ] **C2.** Requisito funzionale: il sistema mostra ogni peso nell'unità
+      dell'utente e interpreta nella stessa unità i pesi inseriti.
+- [ ] **C3.** Requisito non funzionale con riferimento esatto: fattore di
+      conversione 1 lb = 0,45359237 kg (International Yard and Pound Agreement,
+      1959); visualizzazione con una cifra decimale, arrotondamento al valore più
+      vicino, metà per eccesso.
+- [x] **C4.** Sottopackage ValueType (`main.tex`, circa riga 975): `Weight`
+      rappresenta un peso in chilogrammi, senza unità di misura. Togli
+      "e la relativa unità di misura" e "con la stessa unità di misura" dalla
+      frase su `scaledBy`. Descrivi `of`, `valueIn` e `WeightMeasureUnit`.
+- [ ] **C5.** Business Logic, sottopackage User: `UserService` gestisce anche
+      l'unità di misura preferita dell'utente.
+- [ ] **C6.** Nei template di PT-05, PT-09, A-03, A-01, A-04 e PT-08: i pesi sono
+      "nell'unità di misura dell'utente (U-03)".
+
+### D. Mockup
+
+- [ ] **D1.** Pagina o sezione dell'account con il selettore KG / LB (stile PT-05
+      variante A, una sola versione).
+- [ ] **D2.** Unità accanto ai campi peso nei mockup esistenti (`kg` o `lb`
+      secondo l'utente).
+
+### E. Codice Java
+
+- [x] **E1.** Issue 01 (ValueType): test approvati, `Weight` implementato (2026-12-23):
+  - `WeightMeasureUnit` con `kilogramsPerUnit()`;
+  - `Weight` diventa `record Weight(double kilograms)`, con `of`, `valueIn` e
+    `scaledBy`. Lo stub e i test di oggi (`Weight(value, weightMeasureUnit)`)
+    vanno riscritti;
+  - test: `of` da LB in kg, `valueIn` in LB, andata e ritorno senza perdita
+    (45 lb → 45 lb), nessun arrotondamento, valore negativo non valido,
+    `scaledBy` non modifica l'originale.
+- [ ] **E2.** Issue 02 (User): `preferredWeightUnit` con predefinito `KG`;
+      `Athlete.weight` come `Weight`.

@@ -23,7 +23,7 @@ dell'associazione che tocca X.
 | 2 Massimo 7 sessioni          | Con 7 sessioni il pulsante "Aggiungi Sessione" non c'è. `addTrainingSession` rifiuta comunque l'ottava (`MonthlyBlock.canAddSession()`).                                     |
 | 1.5 Durata                    | `TrainingPlan.getTotalWeeks()` e `TrainingPlan.getEndDate(startDate)`. `PlanAssignment./endDate` usa `getEndDate`.                                                           |
 | 1.5 Glossario                 | Il blocco mensile dura un numero di settimane scelto dal PT, di norma quattro.                                                                                               |
-| 1.6 Peso in drop              | La vista si costruisce dall'alto con un visitor. Nuovi `DropSetDecorator.getDropWeight(weight)` e `Weight.multiply(factor)`.                                                 |
+| 1.6 Peso in drop              | La vista si costruisce dall'alto con un visitor. Nuovi `DropSetDecorator.getDropWeight(weight)` e `Weight.scaledBy(multiplier)`.                                               |
 | 1.6 Discese                   | Una sola discesa per drop-set. Per più discese si annidano più `DropSetDecorator`.                                                                                           |
 | 1.6 Vista della settimana     | Visitor e DTO nella Business Logic. `getAssignmentWeek` restituisce le sessioni già pronte per la vista.                                                                     |
 | 3.1 Serie                     | Una `Reps` per serie: `reps: Reps [1..*]` nel builder e nel costruttore di `Exercise`.                                                                                       |
@@ -123,7 +123,7 @@ ultima la SRS, che descrive entrambi.
 - [x] **B7. `WorkoutActivity`**: svuota il campo `note` (contiene ancora la prima
   versione del testo `{xor}`). Facoltativo: riporta le note `{xor}` anche nei
   diagrammi `TrainingPlan` e `_Domain Model`, come chiedeva `.scratch/domain-model-fix/fix.md`.
-- [x] **B8. `Weight`**: aggiungi `multiply(in factor: float): Weight`.
+- [x] **B8. `Weight`**: aggiungi `scaledBy(in multiplier: float): Weight` (prima `multiply`). Togli `getLoadValue`: il getter di `value` è implicito.
 
 ### C. Business Logic
 

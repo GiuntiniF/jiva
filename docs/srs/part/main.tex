@@ -973,7 +973,21 @@ di serie. Il \texttt{Week} chiede questi esercizi al
 Il sottopackage contiene i tipi di valore usati dalle classi degli
 altri sottopackage. Il tipo di valore \texttt{Address} rappresenta
 l'indirizzo di una palestra. Il tipo di valore \texttt{Weight}
-rappresenta il carico di un esercizio e la relativa unità di misura.
+rappresenta il carico di un esercizio. Il valore di un
+\texttt{Weight} è sempre in chilogrammi. Un \texttt{Weight} non
+cambia dopo la creazione.
+
+L'enumerazione \texttt{WeightMeasureUnit} contiene le unità di misura
+dei pesi: chilogrammi e libbre. Per ogni unità di misura,
+l'enumerazione contiene il fattore di conversione in chilogrammi. Il
+metodo statico \texttt{of} crea un \texttt{Weight} da un valore in
+una unità di misura. Il metodo \texttt{valueIn} restituisce il valore
+di un \texttt{Weight} in una unità di misura. I due metodi non
+arrotondano il valore.
+
+Il metodo \texttt{scaledBy} crea un nuovo \texttt{Weight} con il
+valore moltiplicato per un fattore. Il \texttt{DropSetDecorator} usa
+questo metodo per calcolare il carico della discesa.
 
 \begin{figure}[H]
   \centering
