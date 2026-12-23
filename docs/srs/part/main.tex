@@ -876,11 +876,13 @@ entità del sistema e le regole di dominio. Il package ha un sottopackage
 per ogni area del dominio: \texttt{User}, \texttt{Gym}, \texttt{Coaching},
 \texttt{Exercise} e \texttt{TrainingPlan}. Il sottopackage
 \texttt{ValueType} contiene i tipi di valore usati dagli altri
-sottopackage.
+sottopackage. Il sottopackage \texttt{Shared} contiene l'eccezione
+comune a tutti i sottopackage. Tutti i sottopackage possono dipendere da
+\texttt{Shared}. Il diagramma non mostra queste dipendenze.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.5\textwidth]{figure/class/Package_Diagram_of_Domain_Model.pdf}
+  \includegraphics[width=\textwidth]{figure/class/Package_Diagram_of_Domain_Model.pdf}
   \caption{Package Diagram del Domain Model}
   \label{fig:packageDiagramDomainModel}
 \end{figure}
@@ -1017,20 +1019,42 @@ questo metodo per calcolare il carico della discesa.
   \label{fig:valueTypeDomainModel}
 \end{figure}
 
+\subsubsection{Shared}
+Il sottopackage contiene l'eccezione \texttt{DomainRuleException}. Un
+metodo del Domain Model lancia questa eccezione quando una regola di
+dominio viene violata. Per esempio, il metodo \texttt{confirm} di
+\texttt{Appointment} la lancia se l'appuntamento non è in attesa.
+
+Il messaggio dell'eccezione è in italiano. Il controller mostra questo
+messaggio all'utente. Le eccezioni standard di Java indicano un errore di
+programmazione. Il controller non mostra all'utente il loro messaggio.
+
+\texttt{DomainRuleException} estende \texttt{RuntimeException} di Java.
+Per questo motivo, le firme dei metodi non dichiarano l'eccezione.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.45\textwidth]{figure/class/Shared.pdf}
+  \caption{Diagramma delle classi del package Shared}
+  \label{fig:sharedDomainModel}
+\end{figure}
+
 \subsection{Business Logic}
 \label{sec:businessLogic}
 Il package \texttt{Business Logic} implementa i casi d'uso del
 sistema. Il package ha un sottopackage per ogni area del dominio:
 \texttt{User}, \texttt{Gym}, \texttt{Coaching}, \texttt{Exercise} e
-\texttt{TrainingPlan}. Ogni sottopackage contiene uno o più service. Un
-service è una classe che raccoglie le operazioni di un'area del
-dominio. Il package \texttt{Controllers} chiama i metodi dei service.
+\texttt{TrainingPlan}. Ognuno di questi sottopackage contiene uno o più
+service. Un service è una classe che raccoglie le operazioni di un'area
+del dominio. Il sottopackage \texttt{Shared} contiene le eccezioni comuni
+a tutti i service. Tutti i sottopackage possono dipendere da
+\texttt{Shared}. Il diagramma non mostra queste dipendenze. Il package \texttt{Controllers} chiama i metodi dei service.
 I service leggono e scrivono i dati con le classi del package
 \texttt{DAO}.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.5\textwidth]{figure/BusinessLogic/Package_Diagram_of_Business_Logic.pdf}
+  \includegraphics[width=\textwidth]{figure/BusinessLogic/Package_Diagram_of_Business_Logic.pdf}
   \caption{Package Diagram della Business Logic}
   \label{fig:businessLogic}
 \end{figure}
@@ -1043,7 +1067,8 @@ un'entità e l'id di un utente (\texttt{ptId} o \texttt{athleteId})
 controlla che l'entità appartenga a quell'utente. Per esempio,
 \texttt{getPlan(ptId, planId)} restituisce la scheda solo se il PT è
 il suo autore. Così un utente non legge e non modifica i dati di un
-altro utente.
+altro utente. Se il controllo fallisce, il metodo lancia
+\texttt{ForbiddenException} (sezione \ref{sec:sharedBusinessLogic}).
 
 \paragraph{Metodi per il PT e metodi per l'Atleta.} Il PT e l'Atleta
 leggono spesso la stessa entità. In questo caso il service ha due
@@ -1200,6 +1225,24 @@ e \texttt{PlanAssignmentDAO}.
   \includegraphics[width=\textwidth]{figure/BusinessLogic/TrainingPlan.pdf}
   \caption{Diagramma delle classi della Business Logic del package TrainingPlan}
   \label{fig:trainingPlanBusinessLogic}
+\end{figure}
+
+\subsubsection{Shared}
+\label{sec:sharedBusinessLogic}
+Il sottopackage contiene le eccezioni che i service lanciano:
+\begin{itemize}
+  \item \texttt{NotFoundException}: l'entità con l'id dato non esiste;
+  \item \texttt{ForbiddenException}: il controllo di proprietà fallisce.
+\end{itemize}
+Le due eccezioni estendono \texttt{RuntimeException} di Java. Non
+estendono \texttt{DomainRuleException}, perché non indicano la violazione
+di una regola di dominio.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figure/BusinessLogic/Shared.pdf}
+  \caption{Diagramma delle classi della Business Logic del package Shared}
+  \label{fig:sharedBusinessLogic}
 \end{figure}
 
 \subsection{DAO}

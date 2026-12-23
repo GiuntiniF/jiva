@@ -13,7 +13,7 @@ aggiorna man mano. Il testo va scritto in Italiano Tecnico Semplificato.
 - [ ] Due modi di costruire un'entità: il costruttore crea un'entità nuova,
       `reconstitute` ricostruisce un'entità salvata e lo usano solo i DAO
       (ADR-0010).
-- [ ] `DomainRuleException`: un metodo di dominio la lancia quando una regola
+- [x] `DomainRuleException`: un metodo di dominio la lancia quando una regola
       viene violata. Il messaggio è quello che l'utente vede (ADR-0011).
 - [ ] La data odierna è un parametro dei metodi di dominio. Il Domain Model
       non legge l'orologio di sistema.
@@ -24,7 +24,7 @@ aggiorna man mano. Il testo va scritto in Italiano Tecnico Semplificato.
 
 ## Business Logic
 
-- [ ] `NotFoundException` e `ForbiddenException`, e il controllo di proprietà
+- [x] `NotFoundException` e `ForbiddenException`, e il controllo di proprietà
       che le lancia.
 
 ## Metodo di lavoro
