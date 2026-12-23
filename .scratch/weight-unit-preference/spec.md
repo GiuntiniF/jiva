@@ -1,6 +1,6 @@
 # Unità di misura dei pesi a livello di account: piano
 
-Status: ready
+Status: in-progress
 
 Richiesta del 2026-12-19: ogni utente (PT o atleta) sceglie nel proprio account
 l'unità di misura dei pesi, KG o LB. Il sistema mostra tutti i pesi in
@@ -23,6 +23,19 @@ scritte in Italiano Tecnico Semplificato.
 | Somme e confronti    | Tutti i pesi sono in kg: `getTotalLoad()` somma direttamente e `equals` di `Weight` confronta il carico reale. Nessun vincolo sulle unità.                                          |
 | Precompilazione PT-05 | I carichi della settimana precedente sono in kg: il controller li converte come ogni altro peso mostrato. Nessuna regola in più.                                                 |
 | Caso d'uso           | Nuovo caso d'uso comune U-03 "Impostazione Unità di Misura", attore Utente (PT o Atleta).                                                                                         |
+
+## Stato al 2026-12-23
+
+- **Fatti e su `origin/main`** (commit `f75c515`): C4 (SRS, sottopackage
+  ValueType) ed E1 (`Weight` e `WeightMeasureUnit` in Java, 21 test).
+- **Gaphor, in corso** (modifiche locali, non ancora nel repository): in
+  `Weight` `getLoadValue` è tolto e `multiply` è rinominato in `scaledBy`. Il
+  resto di A2 (togliere `weightMeasureUnit`, `kilograms`, `of`, `valueIn`) e
+  A1, A3, A4 sono ancora da fare.
+- **Disallineamento temporaneo:** la SRS e il codice descrivono già `Weight` in
+  chilogrammi, mentre il `.gaphor` e la figura `ValueType.pdf` no. Si chiude con
+  A1, A2 e A5.
+- **Prossimo passo:** il passo A in Gaphor, poi E2 (issue 02, User) e B1.
 
 ## Piano
 
@@ -92,13 +105,16 @@ infine la SRS, i mockup e il codice.
 
 ### E. Codice Java
 
-- [x] **E1.** Issue 01 (ValueType): test approvati, `Weight` implementato (2026-12-23):
-  - `WeightMeasureUnit` con `kilogramsPerUnit()`;
-  - `Weight` diventa `record Weight(double kilograms)`, con `of`, `valueIn` e
-    `scaledBy`. Lo stub e i test di oggi (`Weight(value, weightMeasureUnit)`)
-    vanno riscritti;
-  - test: `of` da LB in kg, `valueIn` in LB, andata e ritorno senza perdita
-    (45 lb → 45 lb), nessun arrotondamento, valore negativo non valido,
-    `scaledBy` non modifica l'originale.
+- [x] **E1.** Issue 01 (ValueType): test e implementazione approvati il
+      2026-12-23, commit `f75c515`.
+  - `WeightMeasureUnit` con `kilogramsPerUnit()`: `KG = 1.0`, `LB = 0.45359237`.
+  - `record Weight(double kilograms)`: la creazione rifiuta un valore negativo,
+    NaN o infinito (`DomainRuleException`). `of` e `valueIn` richiedono l'unità
+    (`NullPointerException`). `scaledBy` rifiuta un fattore negativo o non
+    finito.
+  - `WeightTest`, 21 test: creazione, `of` da LB in kg, `valueIn` in LB, andata
+    e ritorno senza perdita (0.1, 22.5, 45, 135, 315.3 lb), nessun
+    arrotondamento, `scaledBy` non modifica l'originale. Il caso "fattore
+    infinito" di `scaledBy` non ha un test.
 - [ ] **E2.** Issue 02 (User): `preferredWeightUnit` con predefinito `KG`;
       `Athlete.weight` come `Weight`.
