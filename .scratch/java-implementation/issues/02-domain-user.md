@@ -10,7 +10,7 @@ Package `jiva.domainmodel.user`. Ogni entità ha l'`id` implicito e
 
 - [x] `User` (astratta)
 - [x] `PT`
-- [ ] `Athlete`: `getAge`, `isProfileComplete`; `birthDate`, `height` e
+- [x] `Athlete`: `getAge`, `isProfileComplete`; `birthDate`, `height` e
       `weight` facoltativi fino ad A-01
 - [ ] `PTAssignment`: `isActive(today)`
 - [ ] `PasswordResetToken`

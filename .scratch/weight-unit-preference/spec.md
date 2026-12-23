@@ -150,5 +150,5 @@ una personalizzazione che il PT non ha fatto). Regola:
     e ritorno senza perdita (0.1, 22.5, 45, 135, 315.3 lb), nessun
     arrotondamento, `scaledBy` non modifica l'originale. Il caso "fattore
     infinito" di `scaledBy` non ha un test.
-- [ ] **E2.** Issue 02 (User): `preferredWeightUnit` con predefinito `KG`;
+- [x] **E2.** Issue 02 (User): `preferredWeightUnit` con predefinito `KG`;
       `Athlete.weight` come `Weight`.
