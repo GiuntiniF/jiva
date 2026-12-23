@@ -480,7 +480,7 @@ confirmAssignment(assignmentId: UUID, weights: WeightInput[0..*])
 moveAssignment(assignmentId: UUID, newStartDate: LocalDate)
 showAssignment(assignmentId: UUID): PlanAssignment
 showAssignmentWeek(assignmentId: UUID, weekId: UUID): AssignedSessionView[0..*]
-customizeAssignedExercise(assignedExerciseId: UUID, weight: float[0..1], reps: Reps, restTime: Duration)
+customizeAssignedExercise(assignedExerciseId: UUID, weight: float[0..1], reps: Reps[1..*], restTime: Duration)
 resetAssignedExercise(assignedExerciseId: UUID)
 showConfirmedAssignments(): PlanAssignment[0..*]
 showAssignmentForAthlete(assignmentId: UUID): PlanAssignment

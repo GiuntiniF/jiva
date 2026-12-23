@@ -76,9 +76,9 @@ infine la SRS, i mockup e il codice.
       `customize`.
 - [x] **B4.** Aggiorna `.scratch/controllers/spec.md` con il controller di U-03
       e la conversione nei controller di B3.
-- [ ] **B5. Ritocco in Gaphor**: in `UserController.updatePersonalData` il
-      parametro `weight` ha perso il tipo. Deve essere `weight: float[0..1]`.
-      Poi esporta `Controllers/User.pdf`.
+- [x] **B5. Ritocco in Gaphor**: `UserController.updatePersonalData` ha di nuovo
+      `weight: float[0..1]`. Corretto anche `reps: Reps[1..*]` in
+      `PlanAssignmentController.customizeAssignedExercise`.
 
 ### C. SRS
 
