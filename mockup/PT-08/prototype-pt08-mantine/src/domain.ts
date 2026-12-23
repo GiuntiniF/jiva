@@ -13,6 +13,7 @@ export type Athlete = {
   email: string;
   birthDate: string;
   height: number;
+  /** In kg. */
   weight: number;
   gyms: string[];
   assignments: Assignment[];

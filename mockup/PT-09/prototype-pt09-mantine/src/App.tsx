@@ -4,17 +4,18 @@ import { useEffect, useReducer } from "react";
 import { Avatar, Box, Code, Container, Group, Paper, Text, UnstyledButton } from "@mantine/core";
 import { IconBarbell } from "@tabler/icons-react";
 import { athlete, fmt, fullName } from "./domain";
-import { ROWS, isEditable, kgLabel, restLabel, setsLabel, weekStart, weekState } from "./training";
+import { ROWS, isEditable, restLabel, setsLabel, weekStart, weekState } from "./training";
 import { S, UpdateContext, assignment, custom, customCount, isCustom, redraw, reset, values } from "./store";
 import { AthleteList } from "./AthleteList";
 import { AthleteDetail } from "./AthleteDetail";
 import { Customization } from "./Customization";
+import { pref, symbol, toggleUnit, weightLabel } from "./units";
 
 const VIEWS = { list: "elenco atleti", detail: "dettaglio atleta (passo 1)", assignment: "assegnazione (passo 3)", week: "settimana (passo 5)", form: "form dell'esercizio (passo 7)" };
 
 function stateDump() {
   const v = S.ui.aView;
-  const lines = [`Vista: ${VIEWS[v]}`, `Atleta: ${fullName(athlete(S.ui.selected!))}`, `Ultima email all'atleta (passo 11): ${S.lastMail ?? "nessuna"}`, ""];
+  const lines = [`Vista: ${VIEWS[v]}`, `Atleta: ${fullName(athlete(S.ui.selected!))}`, `Ultima email all'atleta (passo 11): ${S.lastMail ?? "nessuna"}`, `Unità di misura del PT: ${pref.unit}`, ""];
   if (v === "list" || v === "detail") return [...lines, "Nessuna assegnazione aperta."].join("\n");
   const a = assignment();
   lines.push(`Assegnazione "${a.plan}" dal ${fmt(a.start)}`);
@@ -27,7 +28,7 @@ function stateDump() {
   for (const r of ROWS) {
     const x = values(S.week, r.id);
     const c = isCustom(S.week, r.id);
-    lines.push(`  ${c ? "*" : " "} ${r.name.padEnd(24)} ${kgLabel(x.weight).padEnd(9)} ${setsLabel(x.reps).padEnd(7)} ${restLabel(x.rest).padEnd(6)}${c ? `(${Object.keys(custom(S.week, r.id)).join(", ")})` : ""}`);
+    lines.push(`  ${c ? "*" : " "} ${r.name.padEnd(24)} ${weightLabel(x.weight).padEnd(9)} ${setsLabel(x.reps).padEnd(7)} ${restLabel(x.rest).padEnd(6)}${c ? `(${Object.keys(custom(S.week, r.id)).join(", ")})` : ""}`);
   }
   return lines.join("\n");
 }
@@ -59,8 +60,9 @@ function PrototypeBar({ update }: { update: (fn?: () => void) => void }) {
       <Group data-prototype-bar gap={4} wrap="nowrap" p={4} style={{ ...pill, bottom: "calc(16px + env(safe-area-inset-bottom, 0px))", borderRadius: 999, boxShadow: "0 8px 24px rgba(0,0,0,.35)", maxWidth: "calc(100% - 32px)" }}>
         <Text size="xs" fw={500} px="sm" style={{ whiteSpace: "nowrap" }}><span style={{ opacity: 0.6 }}>Prototipo Mantine · </span>PT-09</Text>
         <Box w={1} h={16} bg="rgba(255,255,255,.25)" style={{ flexShrink: 0 }} />
+        <UnstyledButton {...btn} onClick={() => update(toggleUnit)}>Pesi in {symbol()}</UnstyledButton>
         <UnstyledButton {...btn} aria-pressed={S.showState} onClick={() => update(() => { S.showState = !S.showState; })}>{S.showState ? "Nascondi stato" : "Stato"}</UnstyledButton>
-        <UnstyledButton {...btn} opacity={0.7} onClick={() => update(reset)}>Reset</UnstyledButton>
+        <UnstyledButton {...btn} opacity={0.7} onClick={() => update(() => { reset(); pref.unit = "KG"; })}>Reset</UnstyledButton>
       </Group>
     </>
   );

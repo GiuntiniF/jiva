@@ -5,6 +5,7 @@ import { IconBuildingStore, IconCalendarOff, IconChevronRight, IconDots, IconPlu
 import { ageOf, athlete, endOf, fmt, fmtLong, fullName, initials, sortedAppointments, sortedAssignments, TODAY } from "./domain";
 import { AppointmentBadge, DraftBadge, EmptySection, PeriodBadge } from "./shared";
 import { S, assignNew, backToList, discardDraft, personalize, resumeDraft, terminate, useUpdate } from "./store";
+import { weightLabel } from "./units";
 
 const rowBorder = (i: number) => ({ borderTop: i ? "1px solid var(--mantine-color-default-border)" : undefined });
 
@@ -24,7 +25,7 @@ export function AthleteDetail() {
         <Box style={{ flex: 1, minWidth: 200 }}>
           <Title order={1}>{fullName(a)}</Title>
           <Group gap={6} mt={6}>
-            <Badge variant="default">{ageOf(a)} anni</Badge><Badge variant="default">{a.height} cm</Badge><Badge variant="default">{a.weight} kg</Badge>
+            <Badge variant="default">{ageOf(a)} anni</Badge><Badge variant="default">{a.height} cm</Badge><Badge variant="default">{weightLabel(a.weight)}</Badge>
             {a.gyms.map((g) => <Badge key={g} variant="light" leftSection={<IconBuildingStore size={12} />}>{g}</Badge>)}
           </Group>
         </Box>
@@ -84,7 +85,7 @@ export function AthleteDetail() {
         <Tabs.Panel value="profilo" pt="md">
           <Paper withBorder radius="md" p="md">
             <SimpleGrid cols={{ base: 1, sm: 2 }}>
-              {[["Nome e cognome", fullName(a)], ["Email", a.email], ["Età", `${ageOf(a)} anni`], ["Altezza", `${a.height} cm`], ["Peso", `${a.weight} kg`], ["Palestre", a.gyms.join(", ") || "—"]].map(([k, v]) => (
+              {[["Nome e cognome", fullName(a)], ["Email", a.email], ["Età", `${ageOf(a)} anni`], ["Altezza", `${a.height} cm`], ["Peso", weightLabel(a.weight)], ["Palestre", a.gyms.join(", ") || "—"]].map(([k, v]) => (
                 <div key={k}><Text size="sm" c="dimmed">{k}</Text><Text fw={500}>{v}</Text></div>
               ))}
             </SimpleGrid>

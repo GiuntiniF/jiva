@@ -3,8 +3,8 @@
 //
 // Uso, dalla radice del repo:
 //   npm i --prefix /tmp/pw playwright-core
-//   PLAYWRIGHT_DIR=/tmp/pw node tools/screenshot-mockup.mjs [u01|u02|pt08|pt09]
-// PT-04 e PT-05 non sono coperti. Per le modali di PT-04 (pt04-05, pt04-06) serve una viewport alta 900,
+//   PLAYWRIGHT_DIR=/tmp/pw node tools/screenshot-mockup.mjs [u01|u02|u03|pt05|pt08|pt09]
+// PT-04 non è coperto; di PT-05 è coperto solo pt05-07 (i pesi in lb). Per le modali di PT-04 (pt04-05, pt04-06) serve una viewport alta 900,
 // perché la modale sta a 5dvh dall'alto, e il padding del body da ripristinare a 16 px: lo scroll lock lo azzera.
 // Il prototipo PT-05 è più avanti degli screenshot: ha il menu "…" accanto ad "Assegna nuova Scheda".
 // Il browser è il Chromium di sistema (CHROMIUM, predefinito /usr/bin/chromium).
@@ -83,6 +83,39 @@ if (!only || only === "u02") {
   await shot("u02-07-link-non-valido"); // flussi 6a e 9b
 }
 
+// Il comando della barra "Pesi in kg" / "Pesi in lb" cambia l'unità di misura dell'utente (U-03).
+const toPounds = (p) => p.locator("[data-prototype-bar]").getByRole("button", { name: "Pesi in kg" }).click();
+
+if (!only || only === "u03") {
+  const { page: p, shot } = await open("U-03", "prototype-u03-mantine.html", { pad: 32 });
+  await shot("u03-01-account"); // account del PT, unità predefinita
+  await p.getByText("Libbre (lb)").click();
+  await p.mouse.move(0, 0);
+  await shot("u03-02-scelta-lb"); // scelta non ancora salvata
+  await p.getByRole("button", { name: "Salva" }).click();
+  await p.mouse.move(0, 0);
+  await shot("u03-03-salvataggio", { toasts: true });
+}
+
+if (!only || only === "pt05") {
+  const { page: p, shot } = await open("PT-05", "prototype-pt05-mantine.html", { pad: 32 });
+  await toPounds(p);
+  await p.getByRole("button", { name: "Assegna nuova Scheda" }).click();
+  await p.getByRole("button", { name: /^Forza avanzata/ }).click();
+  await p.getByLabel("Data di inizio").fill("07/12/2026");
+  await p.keyboard.press("Tab");
+  await p.keyboard.press("Escape");
+  await p.getByRole("button", { name: "Continua" }).click();
+  const loads = p.getByLabel("Carico in lb");
+  for (const [i, v] of ["225", "175", "135", "95", "285", "25"].entries()) await loads.nth(i).fill(v);
+  await p.getByText("Week 2", { exact: true }).click();
+  await loads.nth(0).fill("227,5");
+  await p.keyboard.press("Tab");
+  await p.evaluate(() => document.activeElement.blur());
+  await p.mouse.move(0, 0);
+  await shot("pt05-07-form-carichi-lb"); // passi 7 e 8, con il PT che usa le libbre
+}
+
 if (!only || only === "pt08") {
   const { page: p, shot } = await open("PT-08", "prototype-pt08-mantine.html", { pad: 32 });
   const bar = (name) => p.locator("[data-prototype-bar]").getByRole("button", { name }).click();
@@ -98,6 +131,8 @@ if (!only || only === "pt08") {
   await shot("pt08-04-dettaglio-appuntamenti"); // passo 4
   await tab("Profilo");
   await shot("pt08-05-dettaglio-profilo"); // passo 4
+  await toPounds(p);
+  await shot("pt08-06-dettaglio-profilo-lb"); // passo 4, con il PT che usa le libbre
 }
 
 if (!only || only === "pt09") {
@@ -126,6 +161,13 @@ if (!only || only === "pt09") {
   await p.getByRole("button", { name: "Mario Rossi" }).click();
   await personalize(0); // Forza base, terminata
   await shot("pt09-08-scheda-terminata"); // flusso 4a
+  await p.getByRole("button", { name: "Mario Rossi" }).click();
+  await personalize(2);
+  await toPounds(p);
+  await p.getByRole("button", { name: /^Week 3/ }).click();
+  await shot("pt09-09-settimana-lb"); // passi 4 e 5, con il PT che usa le libbre
+  await exercise("Stacco da terra");
+  await shot("pt09-10-form-personalizzato-lb"); // passi 6 e 7, con il PT che usa le libbre
 }
 
 await browser.close();

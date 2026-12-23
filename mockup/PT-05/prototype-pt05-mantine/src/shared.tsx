@@ -2,10 +2,11 @@
 import { Alert, Badge, Button, Group, NumberInput, Table, Text } from "@mantine/core";
 import { IconAlertTriangle, IconCalendar, IconCheck, IconCircleX, IconCornerDownRight, IconPencil } from "@tabler/icons-react";
 import {
-  type AppointmentStatus, type Assignment, type Row, type Session, EX_IDS, addDays, dropValue, endOf, fmt, hasLoad, key, kg, missingInWeek,
+  type AppointmentStatus, type Assignment, type Row, type Session, EX_IDS, addDays, dropValue, endOf, fmt, hasLoad, key, missingInWeek, num,
   periodStatus, plan, weekRanges,
 } from "./domain";
 import { S, flow, useUpdate } from "./store";
+import { shown, symbol, toKg, weightLabel } from "./units";
 
 export function PeriodBadge({ a }: { a: Assignment }) {
   const s = periodStatus(a);
@@ -25,18 +26,18 @@ export function LoadInput({ w, ex, width = 96, compact = false }: { w: number; e
   const pre = f.pre.has(k);
   return (
     <NumberInput
-      aria-label="Carico in kg"
+      aria-label={`Carico in ${symbol()}`}
       size="xs"
       w={width}
       hideControls
       allowNegative={false}
       decimalScale={1}
       decimalSeparator=","
-      suffix={compact ? undefined : " kg"}
-      placeholder={compact ? "—" : "kg"}
-      value={has ? (f.loads[k] as number) : ""}
+      suffix={compact ? undefined : ` ${symbol()}`}
+      placeholder={compact ? "—" : symbol()}
+      value={has ? shown(f.loads[k] as number) : ""}
       error={f.showErrors && !has}
-      onChange={(v) => update(() => { f.loads[k] = v === "" ? "" : Number(v); f.pre.delete(k); })}
+      onChange={(v) => update(() => { f.loads[k] = v === "" ? "" : toKg(Number(v)); f.pre.delete(k); })}
       styles={{ input: { textAlign: compact ? "center" : "right", fontStyle: pre ? "italic" : undefined, color: pre ? "var(--mantine-color-dimmed)" : undefined } }}
     />
   );
@@ -91,10 +92,10 @@ export function SessionTable({ s, w }: { s: Session; w: number }) {
     const d = dropValue(f, w, r);
     return (
       <Table.Tr key={r.id + "-drop"} bg="var(--mantine-color-default-hover)">
-        <Table.Td pl="lg"><Group gap={4} c="dimmed"><IconCornerDownRight size={14} /><Text size="sm">Drop-set × {kg(r.drop!)}</Text></Group></Table.Td>
+        <Table.Td pl="lg"><Group gap={4} c="dimmed"><IconCornerDownRight size={14} /><Text size="sm">Drop-set × {num(r.drop!)}</Text></Group></Table.Td>
         <Table.Td><Text size="sm" c="dimmed">1 × max</Text></Table.Td>
         <Table.Td><Text size="sm" c="dimmed">—</Text></Table.Td>
-        <Table.Td ta="right"><Text size="sm" c="dimmed">{d === null ? "—" : `${kg(d)} kg`} · calcolato</Text></Table.Td>
+        <Table.Td ta="right"><Text size="sm" c="dimmed">{d === null ? "—" : weightLabel(d)} · calcolato</Text></Table.Td>
       </Table.Tr>
     );
   };

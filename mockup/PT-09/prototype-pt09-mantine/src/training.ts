@@ -6,7 +6,7 @@ export type Reps = { type: "fixed"; n: number } | { type: "range"; min: number; 
 export type Row = { id: string; name: string; reps: Reps[]; rest: number; drop?: number; superset?: string };
 export type Session = { id: string; name: string; focus: string; rows: Row[] };
 /** Valori prescritti di un esercizio in una settimana. */
-export type Values = { weight: number; reps: Reps[]; rest: number };
+export type Values = { /** In kg. */ weight: number; reps: Reps[]; rest: number };
 /** Nota 1: si salva una personalizzazione solo per i valori diversi dal valore base. */
 export type Custom = Partial<Values>;
 
@@ -82,18 +82,17 @@ export const initialCustoms = (): Record<string, Custom> => ({
 
 // ---------- Etichette ----------
 export const num = (v: number) => v.toLocaleString("it-IT", { maximumFractionDigits: 2 });
-export const kgLabel = (v: number) => `${num(v)} kg`;
 const repLabel = (r: Reps) => (r.type === "fixed" ? String(r.n) : r.type === "range" ? `${r.min}–${r.max}` : "cedimento");
 const uniform = (reps: Reps[]) => reps.every((r) => repLabel(r) === repLabel(reps[0]));
 export const setsLabel = (reps: Reps[]) => (uniform(reps) ? `${reps.length} × ${repLabel(reps[0])}` : `${reps.length} serie: ${reps.map(repLabel).join(" · ")}`);
 export const restLabel = (rest: number) => `${rest} s`;
 /** Nota 2 di PT-05: la discesa del drop-set segue il carico, anche quando è personalizzato. */
-export const dropWeight = (w: number, drop: number) => Math.round(w * drop * 2) / 2;
+export const dropWeight = (w: number, drop: number) => w * drop;
 export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 // ---------- Form (passi 7-9) ----------
 export type RepsDraft = { type: Reps["type"]; n: number | ""; min: number | ""; max: number | "" };
-export type Draft = { ex: string; weight: number | ""; sets: number | ""; same: boolean; reps: RepsDraft[]; rest: number | ""; showErrors: boolean };
+export type Draft = { ex: string; /** In kg: cambia solo se il PT modifica il campo. */ weight: number | ""; sets: number | ""; same: boolean; reps: RepsDraft[]; rest: number | ""; showErrors: boolean };
 const rd = (r: Reps): RepsDraft => ({ type: r.type, n: r.type === "fixed" ? r.n : "", min: r.type === "range" ? r.min : "", max: r.type === "range" ? r.max : "" });
 export const draftFrom = (ex: string, v: Values): Draft => ({ ex, weight: v.weight, sets: v.reps.length, same: uniform(v.reps), reps: v.reps.map(rd), rest: v.rest, showErrors: false });
 export function resizeReps(d: Draft) {

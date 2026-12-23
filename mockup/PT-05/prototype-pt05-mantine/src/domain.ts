@@ -5,6 +5,7 @@ export const TODAY = "2026-11-26";
 export type Plan = { id: string; name: string; blocks: number[]; unconfigured?: string };
 export type Row = { id: string; name: string; sets: string; rest: string; drop?: number; superset?: string };
 export type Session = { id: string; name: string; focus: string; rows: Row[] };
+/** Carichi in kg. */
 export type Loads = Record<string, number | "">;
 export type Assignment = { id: number; planId: string; start: string; status: "draft" | "confirmed"; loads: Loads };
 export type FlowError =
@@ -69,7 +70,7 @@ export const endOf = (planId: string, start: string) => addDays(start, weeksOf(p
 export const fmt = (iso: string) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}` : "—");
 export const fmtLong = (iso: string) =>
   new Date(iso + "T00:00:00Z").toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-export const kg = (v: number) => v.toLocaleString("it-IT", { maximumFractionDigits: 1 });
+export const num = (v: number) => v.toLocaleString("it-IT", { maximumFractionDigits: 1 });
 export function blockOfWeek(p: Plan, w: number) {
   let acc = 0;
   for (let i = 0; i < p.blocks.length; i++) {
@@ -99,7 +100,7 @@ export function totals(f: Flow) {
 }
 // Nota 2: un solo carico; la discesa del drop-set usa il moltiplicatore della variante.
 export const dropValue = (f: Flow, w: number, row: Row) =>
-  hasLoad(f, w, row.id) ? Math.round((f.loads[key(w, row.id)] as number) * row.drop! * 2) / 2 : null;
+  hasLoad(f, w, row.id) ? (f.loads[key(w, row.id)] as number) * row.drop! : null;
 // Nota 5: il controllo di sovrapposizione considera solo le assegnazioni confermate.
 export function overlapFor(list: Assignment[], start: string, end: string, excludeId: number | null) {
   return list.find((a) => a.status === "confirmed" && a.id !== excludeId && a.start <= end && start <= endOf(a.planId, a.start));

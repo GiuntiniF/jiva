@@ -7,10 +7,11 @@ import { athlete, athletesOfPt, fullName } from "./domain";
 import { S, UpdateContext, initUi } from "./store";
 import { AthleteList } from "./AthleteList";
 import { AthleteDetail } from "./AthleteDetail";
+import { pref, symbol, toggleUnit } from "./units";
 
 function stateDump() {
   const list = athletesOfPt(S.empty);
-  const lines = [`Vista: ${S.ui.aView === "detail" ? `dettaglio atleta · tab ${S.ui.bTab}` : "elenco atleti"}`, ""];
+  const lines = [`Vista: ${S.ui.aView === "detail" ? `dettaglio atleta · tab ${S.ui.bTab}` : "elenco atleti"}`, `Unità di misura del PT: ${pref.unit}`, ""];
   lines.push(S.empty ? "Atleti del PT: nessuno (flusso 2a)" : `Atleti del PT (${list.length}, per cognome):`);
   for (const a of list) {
     const d = a.assignments.filter((x) => x.status === "draft").length;
@@ -49,6 +50,7 @@ function PrototypeBar({ update }: { update: (fn?: () => void) => void }) {
         <Box w={1} h={16} bg="rgba(255,255,255,.25)" style={{ flexShrink: 0 }} />
         <UnstyledButton {...btn} aria-pressed={S.empty} bg={S.empty ? "rgba(255,255,255,.18)" : undefined}
           onClick={() => update(() => { S.empty = !S.empty; S.ui = initUi(); })}>{S.empty ? "Con atleti" : "Nessun atleta"}</UnstyledButton>
+        <UnstyledButton {...btn} onClick={() => update(toggleUnit)}>Pesi in {symbol()}</UnstyledButton>
         <UnstyledButton {...btn} aria-pressed={S.showState} onClick={() => update(() => { S.showState = !S.showState; })}>{S.showState ? "Nascondi stato" : "Stato"}</UnstyledButton>
       </Group>
     </>
