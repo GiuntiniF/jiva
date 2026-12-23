@@ -19,6 +19,8 @@ aggiorna man mano. Il testo va scritto in Italiano Tecnico Semplificato.
       non legge l'orologio di sistema.
 - [ ] Corrispondenza tra i tipi del modello e i tipi Java (`float` →
       `double`, …), se la SRS descrive l'implementazione.
+- [ ] `User` salva l'email in minuscolo. L'unicità dell'email non distingue
+      maiuscole e minuscole.
 
 ## Business Logic
 

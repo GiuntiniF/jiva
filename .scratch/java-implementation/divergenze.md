@@ -18,6 +18,17 @@ nel codice solo dopo l'approvazione dell'utente.
 - [ ] `BusinessLogic::Shared::ForbiddenException`. La lanciano i service
       quando il controllo di proprietà fallisce (SRS, Business Logic,
       "Controllo di proprietà").
+- [ ] `Domain Model::User::Athlete.getAge(today: LocalDate): int`. Manca il
+      parametro `today`: il Domain Model non legge l'orologio di sistema.
+      Approvata il 2026-12-23.
+- [ ] `Domain Model::User::PasswordResetToken`: `isActive(now: LocalDateTime)`
+      e `markUsed(now: LocalDateTime)`. Manca il parametro `now`, per lo
+      stesso motivo. Approvata il 2026-12-23.
+- [ ] `Domain Model::User::PasswordResetToken.usedAt` diventa
+      `LocalDateTime [0..1]`: un token nuovo non è ancora usato. Approvata il
+      2026-12-23.
+- [ ] Nota su `PasswordResetToken`: cita `isValid()`, ma il metodo si chiama
+      `isActive()`. Approvata il 2026-12-23.
 
 ## Implicite: non vanno in Gaphor
 
