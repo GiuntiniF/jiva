@@ -44,29 +44,27 @@ infine la SRS, i mockup e il codice.
 
 ### A. Domain Model
 
-- [ ] **A1. `WeightMeasureUnit`**: aggiungi l'attributo
+- [x] **A1. `WeightMeasureUnit`**: aggiungi l'attributo
       `kilogramsPerUnit: float {readOnly}`. Nota sull'enumerazione:
       `KG = 1, LB = 0.45359237`.
-- [ ] **A2. `Weight`**:
+- [x] **A2. `Weight`**:
   - togli l'attributo `weightMeasureUnit` (e l'associazione o la dipendenza
     verso `WeightMeasureUnit`, se c'è);
   - rinomina `value` in `kilograms: float` (privato, getter implicito);
   - aggiungi `«static» of(in value: float, in unit: WeightMeasureUnit): Weight`;
   - aggiungi `valueIn(in unit: WeightMeasureUnit): float`;
   - tieni `scaledBy(in multiplier: float): Weight`;
-  - nota: `{kilograms >= 0}`, "il valore è sempre in chilogrammi; nessun
-    metodo arrotonda".
-- [ ] **A3. `User`**: aggiungi `preferredWeightUnit: WeightMeasureUnit`
+- [x] **A3. `User`**: aggiungi `preferredWeightUnit: WeightMeasureUnit`
       (predefinito `KG`). Nasce una dipendenza da `User` verso ValueType.
-- [ ] **A4. `Athlete`**: `weight: float [0..1]` diventa `weight: Weight [0..1]`.
+- [x] **A4. `Athlete`**: `weight: float [0..1]` diventa `weight: Weight [0..1]`.
 - [ ] **A5.** Esporta di nuovo i diagrammi ValueType e User.
 
 ### B. Business Logic e controller
 
-- [ ] **B1. `UserService`**: aggiungi
+- [x] **B1. `UserService`**: aggiungi
       `setPreferredWeightUnit(in userId: UUID, in unit: WeightMeasureUnit)`.
       I metodi di A-01 e A-04 ricevono il peso corporeo come `Weight`.
-- [ ] **B2. Controller di U-03**: un nuovo controller, o quello del profilo.
+- [x] **B2. Controller di U-03**: un nuovo controller, o quello del profilo.
 - [ ] **B3. Controller con pesi** (PT-05, PT-09, A-03, A-01, A-04, PT-08):
       mostrano `weight.valueIn(user.preferredWeightUnit)` con una cifra decimale
       e creano i pesi inseriti con `Weight.of(valore, user.preferredWeightUnit)`.
