@@ -1,6 +1,6 @@
 # 01 — Domain Model: ValueType
 
-Status: ready-for-agent
+Status: done
 Blocked by: 00
 
 Package `jiva.domainmodel.valuetype`. Una classe alla volta, con il ciclo
@@ -8,6 +8,6 @@ della [spec](../spec.md).
 
 ## Checklist
 
-- [ ] `WeightMeasureUnit` (enum) e `Weight` (`record`). Scrivere i test solo
+- [x] `WeightMeasureUnit` (enum) e `Weight` (`record`). Scrivere i test solo
       se il modello prevede regole, per esempio un valore non negativo.
-- [ ] `Address` (`record`).
+- [x] `Address` (`record`).
