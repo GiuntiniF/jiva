@@ -1,0 +1,45 @@
+\documentclass[../../../SoftwareRequirementsSpecification.tex]{subfiles}
+\begin{document}
+% Richiede le macro definite in src/macros/useCaseMacros.tex
+% (incluse nel preambolo di SoftwareRequirementsSpecification.tex)
+
+\ucstart
+\begin{xltabular}{\textwidth}{|l|X|}
+  \hline
+  \ucid{U-03} \\ \hline
+  \ucname{Impostazione Unità di Misura} \\ \hline
+  \ucactor{Utente (PT o Atleta)} \\ \hline
+  \ucdescription{L'utente sceglie l'unità di misura dei pesi:
+    chilogrammi (kg) o libbre (lb).} \\ \hline
+  \ucprecond{L'utente deve essere autenticato (U-01). Se l'utente è un
+    atleta, il suo profilo deve essere completo (A-01).} \\ \hline
+  \ucpostcond{Il sistema mostra tutti i pesi all'utente nell'unità di
+    misura scelta. I pesi salvati non cambiano.} \\ \hline
+  \ucmainflow{
+    \item L'utente apre la pagina del proprio account.
+    \item Il sistema mostra l'unità di misura corrente e le due unità
+      di misura disponibili: kg e lb.
+    \item L'utente sceglie un'unità di misura.
+    \item L'utente preme il pulsante "Salva".
+    \item Il sistema salva l'unità di misura nell'account dell'utente.
+    \item Il sistema mostra un messaggio di conferma.
+  } \\ \hline
+  \ucaltflow{
+    \textbf{4a. L'utente abbandona senza salvare} \newline
+    - L'unità di misura non cambia. \newline
+    - Il flusso termina.
+  } \\ \hline
+  \ucnote{
+    \textbf{Nota 1:} l'unità di misura di un nuovo account è il
+    chilogrammo. L'utente può cambiarla in ogni momento.\newline
+    \textbf{Nota 2:} la scelta vale solo per l'account dell'utente. Il
+    PT e il suo atleta possono scegliere unità di misura diverse. In
+    questo caso lo stesso carico compare in kg a un utente e in lb
+    all'altro.\newline
+    \textbf{Nota 3:} la scelta vale per i carichi degli esercizi e per
+    il peso dell'atleta. I casi d'uso interessati sono PT-05, PT-08,
+    PT-09, A-01, A-03 e A-04. La sezione \ref{sec:requisitiPesi}
+    contiene le regole di conversione e di visualizzazione.
+  } \\ \hline
+\end{xltabular}
+\end{document}

@@ -24,7 +24,8 @@
     \item Il sistema rileva che il profilo dell'atleta è incompleto.
     \item Il sistema mostra il form con i dati mancanti: la nuova
       password e i dati anagrafici e fisici (data di nascita,
-      altezza, peso).
+      altezza, peso). Il peso è nell'unità di misura dell'atleta
+      (U-03, vedi le Note).
     \item L'atleta inserisce i dati.
     \item L'atleta preme il pulsante "Completa Registrazione".
     \item Il sistema valida i dati inseriti.
@@ -52,6 +53,10 @@
     usa la data di nascita. Il PT usa l'altezza e il peso per
     stabilire i carichi. In seguito l'atleta può modificare questi
     dati con il caso d'uso A-04 (Modifica Dati Anagrafici). \newline
+    In questo caso d'uso l'unità di misura del peso è sempre il
+    chilogrammo, cioè l'unità di misura di un nuovo account. L'atleta
+    può cambiarla con U-03 solo dopo il completamento del profilo.
+    \newline
     Il cambio della password fa parte di questo caso d'uso perché ha
     la stessa precondizione: al primo accesso l'atleta può solo
     completare il profilo. Chiunque abbia letto l'email conosce la

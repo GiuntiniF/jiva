@@ -79,9 +79,12 @@ infine la SRS, i mockup e il codice.
       e la voce in `main.tex` dopo U-02. Aggiorna il diagramma dei casi d'uso e
       la frase "I casi d'uso U-01 (Login) e U-02 (Recupero Password) sono comuni
       ai due attori".
-- [ ] **C2.** Requisito funzionale: il sistema mostra ogni peso nell'unità
+      Template, voce in `main.tex` e frase: fatti. **Manca il diagramma**: in
+      Gaphor aggiungi il caso d'uso "U-03: Impostazione Unità di Misura",
+      collegato ai due attori come U-02, poi esporta `Use_Case_Diagram.pdf`.
+- [x] **C2.** Requisito funzionale: il sistema mostra ogni peso nell'unità
       dell'utente e interpreta nella stessa unità i pesi inseriti.
-- [ ] **C3.** Requisito non funzionale con riferimento esatto: fattore di
+- [x] **C3.** Requisito non funzionale con riferimento esatto: fattore di
       conversione 1 lb = 0,45359237 kg (International Yard and Pound Agreement,
       1959); visualizzazione con una cifra decimale, arrotondamento al valore più
       vicino, metà per eccesso.
@@ -89,10 +92,31 @@ infine la SRS, i mockup e il codice.
       rappresenta un peso in chilogrammi, senza unità di misura. Togli
       "e la relativa unità di misura" e "con la stessa unità di misura" dalla
       frase su `scaledBy`. Descrivi `of`, `valueIn` e `WeightMeasureUnit`.
-- [ ] **C5.** Business Logic, sottopackage User: `UserService` gestisce anche
+- [x] **C5.** Business Logic, sottopackage User: `UserService` gestisce anche
       l'unità di misura preferita dell'utente.
-- [ ] **C6.** Nei template di PT-05, PT-09, A-03, A-01, A-04 e PT-08: i pesi sono
+- [x] **C6.** Nei template di PT-05, PT-09, A-03, A-01, A-04 e PT-08: i pesi sono
       "nell'unità di misura dell'utente (U-03)".
+
+Note sulla parte C (2026-12-23):
+
+- La SRS non aveva una sezione dei requisiti. C2 e C3 sono nella nuova
+  sottosezione "Requisiti sull'unità di misura dei pesi", prima dei mockup:
+  RF-PES-01, RNF-PES-01 (fattore, nessun arrotondamento al salvataggio) e
+  RNF-PES-02 (visualizzazione).
+- Fonte del fattore, letta: Federal Register, F.R. Doc. 59-5442, 1959, p. 5348
+  (https://geodesy.noaa.gov/PUBS_LIB/FedRegister/FRdoc59-5442.pdf).
+- In A-01 il peso è sempre in kg: l'atleta può usare U-03 solo con il profilo
+  completo.
+- Il testo di Controllers, sottopackage User, cita anche U-03.
+
+**Problema aperto: valore mostrato e valore salvato.** Un form precompilato
+contiene il valore arrotondato a una cifra decimale. Se l'utente salva senza
+cambiare il peso, il sistema può salvare un valore diverso. Esempio: carico base
+20 kg, PT in lb. Il form mostra 44,1 lb. Il PT cambia solo le ripetizioni e
+salva: 44,1 lb = 20,0034 kg, diverso dal valore base, quindi PT-09 registra una
+personalizzazione del carico che il PT non ha fatto. Lo stesso vale per le bozze
+di PT-05, per A-04 e per un peso in kg con due decimali (22,25 → 22,3). Da
+decidere prima di B3.
 
 ### D. Mockup
 

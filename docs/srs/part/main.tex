@@ -178,10 +178,10 @@ gli attori che li eseguono.
 \end{figure}
 
 Il diagramma raggruppa i casi d'uso per attore primario. I casi d'uso
-U-01 (Login) e U-02 (Recupero Password) sono comuni ai due attori. I
-casi d'uso PT-07 e A-05 hanno lo stesso scopo, come i casi d'uso PT-14
-e A-06. Ogni caso d'uso mostra all'attore solo gli appuntamenti o le
-palestre che lo riguardano.
+U-01 (Login), U-02 (Recupero Password) e U-03 (Impostazione Unità di
+Misura) sono comuni ai due attori. I casi d'uso PT-07 e A-05 hanno lo
+stesso scopo, come i casi d'uso PT-14 e A-06. Ogni caso d'uso mostra
+all'attore solo gli appuntamenti o le palestre che lo riguardano.
 
 Le sezioni seguenti descrivono ciascun caso d'uso con un template. Il
 codice del caso d'uso indica l'attore primario: U per i casi d'uso
@@ -193,6 +193,9 @@ comuni, PT per il Personal Trainer, A per l'Atleta.
 
 \subsubsection{U-02: Recupero Password}
 \subfile{../casi-d-uso/comuni/src/U-02-recuperoPassword}
+
+\subsubsection{U-03: Impostazione Unità di Misura}
+\subfile{../casi-d-uso/comuni/src/U-03-unitaMisura}
 
 \subsection{Template dei casi d'uso del PT}
 \subsubsection{PT-01: Registrazione PT}
@@ -261,6 +264,42 @@ comuni, PT per il Personal Trainer, A per l'Atleta.
 
 \subsubsection{A-06: Visualizzazione Palestre}
 \subfile{../casi-d-uso/atleta/src/A-06-visualizzazionePalestre}
+
+\subsection{Requisiti sull'unità di misura dei pesi}
+\label{sec:requisitiPesi}
+Questa sezione contiene i requisiti che valgono per tutti i casi d'uso
+con un peso: PT-05, PT-08, PT-09, A-01, A-03 e A-04. Un peso è il
+carico di un esercizio oppure il peso dell'atleta. L'unità di misura
+dell'utente è quella che l'utente sceglie con il caso d'uso U-03.
+
+\subsubsection{Requisito funzionale}
+\begin{description}
+  \item[RF-PES-01] Il sistema deve mostrare ogni peso nell'unità di
+    misura dell'utente autenticato. Il sistema deve interpretare nella
+    stessa unità di misura ogni peso che l'utente inserisce. \newline
+    Origine: caso d'uso U-03. \newline
+    Verifica: test.
+\end{description}
+
+\subsubsection{Requisiti non funzionali}
+\begin{description}
+  \item[RNF-PES-01] Il sistema deve convertire i pesi con il fattore
+    esatto 1~lb = 0,45359237~kg. Il sistema non deve arrotondare il
+    valore in chilogrammi che salva. \newline
+    Origine: per il fattore, l'accordo internazionale del 1959 sulla
+    iarda e sulla libbra (\emph{International Yard and Pound
+    Agreement}). Il valore è nell'avviso \enquote{Refinement of Values
+    for the Yard and the Pound} del National Bureau of Standards
+    (Federal Register, F.R. Doc. 59-5442, 1959, p. 5348). Per
+    l'arrotondamento, scelta di progetto. \newline
+    Verifica: test.
+  \item[RNF-PES-02] Il sistema deve mostrare ogni peso con una cifra
+    decimale. Il sistema deve arrotondare al valore più vicino. Se due
+    valori sono ugualmente vicini, il sistema deve scegliere il valore
+    maggiore. Per esempio, 22,25~kg diventa 22,3~kg. \newline
+    Origine: scelta di progetto. \newline
+    Verifica: test.
+\end{description}
 
 \subsection{Mockup dell'interfaccia}
 Questa sezione mostra i mockup dell'interfaccia per alcuni casi d'uso.
@@ -1076,6 +1115,8 @@ Il sottopackage contiene la classe \texttt{UserService}. Il service
 gestisce l'accesso al sistema, il recupero della password e la
 registrazione del PT e dell'atleta. Il service gestisce anche il
 profilo e i dati anagrafici dell'atleta. Il metodo
+\texttt{setPreferredWeightUnit} salva l'unità di misura dei pesi che
+l'utente sceglie (U-03). Il metodo
 \texttt{terminatePTAssignment} termina il rapporto tra il PT e
 l'atleta (PT-16). Il metodo imposta la data di fine del
 \texttt{PTAssignment} attivo alla data odierna. Il recupero della password
@@ -1392,7 +1433,8 @@ dipendenza dal controller alla classe contenitore ha il nome
 \subsubsection{User}
 Il sottopackage contiene la classe \texttt{UserController} e la classe
 contenitore \texttt{AthleteDetail}. Il controller gestisce l'accesso al
-sistema e il recupero della password (U-01, U-02). Gestisce anche la
+sistema, il recupero della password e la scelta dell'unità di misura
+dei pesi (U-01, U-02, U-03). Gestisce anche la
 registrazione del PT e dell'atleta (PT-01, PT-02), la visualizzazione
 degli atleti (PT-08) e la cessazione del rapporto con un atleta
 (PT-16). Per l'atleta, il controller gestisce il profilo e i dati
