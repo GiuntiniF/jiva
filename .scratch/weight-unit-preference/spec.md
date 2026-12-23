@@ -1,6 +1,6 @@
 # Unità di misura dei pesi a livello di account: piano
 
-Status: in-progress
+Status: done (2026-12-23)
 
 Richiesta del 2026-12-19: ogni utente (PT o atleta) sceglie nel proprio account
 l'unità di misura dei pesi, KG o LB. Il sistema mostra tutti i pesi in
@@ -26,16 +26,9 @@ scritte in Italiano Tecnico Semplificato.
 
 ## Stato al 2026-12-23
 
-- **Fatti e su `origin/main`** (commit `f75c515`): C4 (SRS, sottopackage
-  ValueType) ed E1 (`Weight` e `WeightMeasureUnit` in Java, 21 test).
-- **Gaphor, in corso** (modifiche locali, non ancora nel repository): in
-  `Weight` `getLoadValue` è tolto e `multiply` è rinominato in `scaledBy`. Il
-  resto di A2 (togliere `weightMeasureUnit`, `kilograms`, `of`, `valueIn`) e
-  A1, A3, A4 sono ancora da fare.
-- **Disallineamento temporaneo:** la SRS e il codice descrivono già `Weight` in
-  chilogrammi, mentre il `.gaphor` e la figura `ValueType.pdf` no. Si chiude con
-  A1, A2 e A5.
-- **Prossimo passo:** il passo A in Gaphor, poi E2 (issue 02, User) e B1.
+Tutti i punti del piano sono fatti. Nel codice, `User.preferredWeightUnit` e
+`Athlete.weight` sono nella issue 02. `UserService`, i DAO e i controller di
+questa funzione arrivano con le fette verticali (issue 07 e successive).
 
 ## Piano
 
