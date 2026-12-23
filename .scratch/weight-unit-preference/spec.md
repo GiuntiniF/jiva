@@ -65,26 +65,20 @@ infine la SRS, i mockup e il codice.
       `setPreferredWeightUnit(in userId: UUID, in unit: WeightMeasureUnit)`.
       I metodi di A-01 e A-04 ricevono il peso corporeo come `Weight`.
 - [x] **B2. Controller di U-03**: un nuovo controller, o quello del profilo.
-- [ ] **B3. Controller con pesi** (PT-05, PT-09, A-03, A-01, A-04, PT-08):
+- [x] **B3. Controller con pesi** (PT-05, PT-09, A-03, A-01, A-04, PT-08):
       mostrano `weight.valueIn(user.preferredWeightUnit)` con una cifra decimale
       e creano i pesi inseriti con `Weight.of(valore, user.preferredWeightUnit)`.
       La UI di PT-05 calcola il carico della discesa con `weightMultiplier` sul
       valore già convertito: il risultato è lo stesso.
       Si salvano solo i pesi modificati (vedi la decisione dopo la parte C).
-      Firme e D4/D5: fatti. **Manca in Gaphor** `weight` con molteplicità
-      `[0..1]` in:
-  - `PlanAssignmentController.customizeAssignedExercise`
-  - `PlanAssignmentService.customizeAssignedExercise`
-  - `Week.customize`
-  - `AssignedExercise.customize`
-  - `UserController.updatePersonalData`
-  - `UserService.updatePersonalData`
-
-      In D5 (PT-09 Personalizzazione) metti `of(weight, preferredWeightUnit)` e
-      il suo ritorno in un `opt [weight presente]`, e aggiungi alla nota di
-      `customize`: "se weight manca, il carico non cambia". Poi esporta.
+      Verificato nel modello il 2026-12-23: `weight` è `[0..1]` nelle sei
+      operazioni di PT-09 e A-04, D5 ha `opt [weight presente]` e la nota di
+      `customize`.
 - [x] **B4.** Aggiorna `.scratch/controllers/spec.md` con il controller di U-03
       e la conversione nei controller di B3.
+- [ ] **B5. Ritocco in Gaphor**: in `UserController.updatePersonalData` il
+      parametro `weight` ha perso il tipo. Deve essere `weight: float[0..1]`.
+      Poi esporta `Controllers/User.pdf`.
 
 ### C. SRS
 
