@@ -42,7 +42,6 @@ Stile per i nuovi mockup: prototipo Mantine nello stile di PT-05 (variante A, de
   - Dalla SRS: un solo messaggio di errore "Email o password non validi" (flusso 5a). Al primo accesso l'atleta va ad A-01 (flusso 6a, vedi M-12).
 - [x] **M-02: Recupero password (`U-02`)**
   - Presente: `Mockups/U-02/screens/u02-01…07` (SRS, figure `fig:mockupU02Richiesta` … `fig:mockupU02LinkNonValido`), dal prototipo `Mockups/U-02/prototype-u02-mantine/`. Screenshot fatti con `tools/screenshot-mockup.mjs`.
-  - Da rifare dopo il merge di `worktree-standard-requisiti-non-funzionali`: `u02-04` e `u02-05` mostrano la regola della password di `main` (maiuscola, minuscola, numero), non quella di RNF-SIC-02. Basta rilanciare lo script con `u02`.
   - Form dell'email con pulsante "Invia" e messaggio di conferma dell'invio, sempre uguale anche se l'email non è registrata (flusso 4a).
   - Form della nuova password (inserimento e conferma) con pulsante "Reimposta Password".
   - Dalla SRS: errore "Link non valido o scaduto" (flusso 6a, il link vale un'ora). Errore "Controllare i dati inseriti" con i requisiti della password (flusso 9a).

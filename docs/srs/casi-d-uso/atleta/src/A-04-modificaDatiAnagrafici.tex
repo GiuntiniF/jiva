@@ -16,13 +16,16 @@
     dell'atleta.} \\ \hline
   \ucmainflow{
     \item L'atleta apre la pagina del proprio profilo.
-    \item Il sistema mostra i dati anagrafici e fisici correnti.
+    \item Il sistema mostra i dati anagrafici e fisici correnti. Il
+      peso è nell'unità di misura dell'atleta (U-03).
     \item L'atleta preme il pulsante "Modifica Dati".
     \item Il sistema mostra il form di modifica dati (data di nascita,
-      altezza, peso).
+      altezza, peso). Anche nel form il peso è nell'unità di misura
+      dell'atleta (U-03).
     \item L'atleta modifica i dati che vuole cambiare.
     \item L'atleta preme il pulsante "Salva Modifiche".
-    \item Il sistema verifica e salva i dati nel database.
+    \item Il sistema verifica e salva i dati nel database. Se l'atleta
+      non ha modificato il peso, il peso salvato non cambia.
     \item Il sistema mostra un messaggio di conferma.
   } \\ \hline
   \ucaltflow{

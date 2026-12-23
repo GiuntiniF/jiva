@@ -57,7 +57,7 @@ infine la SRS, i mockup e il codice.
 - [x] **A3. `User`**: aggiungi `preferredWeightUnit: WeightMeasureUnit`
       (predefinito `KG`). Nasce una dipendenza da `User` verso ValueType.
 - [x] **A4. `Athlete`**: `weight: float [0..1]` diventa `weight: Weight [0..1]`.
-- [ ] **A5.** Esporta di nuovo i diagrammi ValueType e User.
+- [x] **A5.** Esporta di nuovo i diagrammi ValueType e User.
 
 ### B. Business Logic e controller
 
@@ -65,34 +65,66 @@ infine la SRS, i mockup e il codice.
       `setPreferredWeightUnit(in userId: UUID, in unit: WeightMeasureUnit)`.
       I metodi di A-01 e A-04 ricevono il peso corporeo come `Weight`.
 - [x] **B2. Controller di U-03**: un nuovo controller, o quello del profilo.
-- [ ] **B3. Controller con pesi** (PT-05, PT-09, A-03, A-01, A-04, PT-08):
+- [x] **B3. Controller con pesi** (PT-05, PT-09, A-03, A-01, A-04, PT-08):
       mostrano `weight.valueIn(user.preferredWeightUnit)` con una cifra decimale
       e creano i pesi inseriti con `Weight.of(valore, user.preferredWeightUnit)`.
       La UI di PT-05 calcola il carico della discesa con `weightMultiplier` sul
       valore già convertito: il risultato è lo stesso.
-- [ ] **B4.** Aggiorna `.scratch/controllers/spec.md` con il controller di U-03
+      Si salvano solo i pesi modificati (vedi la decisione dopo la parte C).
+      Verificato nel modello il 2026-12-23: `weight` è `[0..1]` nelle sei
+      operazioni di PT-09 e A-04, D5 ha `opt [weight presente]` e la nota di
+      `customize`.
+- [x] **B4.** Aggiorna `.scratch/controllers/spec.md` con il controller di U-03
       e la conversione nei controller di B3.
+- [x] **B5. Ritocco in Gaphor**: `UserController.updatePersonalData` ha di nuovo
+      `weight: float[0..1]`. Corretto anche `reps: Reps[1..*]` in
+      `PlanAssignmentController.customizeAssignedExercise`.
 
 ### C. SRS
 
-- [ ] **C1.** Nuovo template `docs/srs/casi-d-uso/comuni/src/U-03-unitaMisura.tex`
+- [x] **C1.** Nuovo template `docs/srs/casi-d-uso/comuni/src/U-03-unitaMisura.tex`
       e la voce in `main.tex` dopo U-02. Aggiorna il diagramma dei casi d'uso e
       la frase "I casi d'uso U-01 (Login) e U-02 (Recupero Password) sono comuni
       ai due attori".
-- [ ] **C2.** Requisito funzionale: il sistema mostra ogni peso nell'unità
+- [x] **C2.** Requisito funzionale: il sistema mostra ogni peso nell'unità
       dell'utente e interpreta nella stessa unità i pesi inseriti.
-- [ ] **C3.** Requisito non funzionale con riferimento esatto: fattore di
-      conversione 1 lb = 0,45359237 kg (International Yard and Pound Agreement,
-      1959); visualizzazione con una cifra decimale, arrotondamento al valore più
-      vicino, metà per eccesso.
+- [x] **C3.** Annullato il 2026-12-23: nessun requisito non funzionale sui pesi
+      nella SRS. Il fattore e la regola di visualizzazione restano nelle
+      Decisioni di questa spec.
 - [x] **C4.** Sottopackage ValueType (`main.tex`, circa riga 975): `Weight`
       rappresenta un peso in chilogrammi, senza unità di misura. Togli
       "e la relativa unità di misura" e "con la stessa unità di misura" dalla
       frase su `scaledBy`. Descrivi `of`, `valueIn` e `WeightMeasureUnit`.
-- [ ] **C5.** Business Logic, sottopackage User: `UserService` gestisce anche
+- [x] **C5.** Business Logic, sottopackage User: `UserService` gestisce anche
       l'unità di misura preferita dell'utente.
-- [ ] **C6.** Nei template di PT-05, PT-09, A-03, A-01, A-04 e PT-08: i pesi sono
+- [x] **C6.** Nei template di PT-05, PT-09, A-03, A-01, A-04 e PT-08: i pesi sono
       "nell'unità di misura dell'utente (U-03)".
+
+Note sulla parte C (2026-12-23):
+
+- La SRS non aveva una sezione dei requisiti. C2 è nella nuova sottosezione
+  "Requisito sull'unità di misura dei pesi", prima dei mockup (RF-PES-01).
+- Fonte del fattore, letta: Federal Register, F.R. Doc. 59-5442, 1959, p. 5348
+  (https://geodesy.noaa.gov/PUBS_LIB/FedRegister/FRdoc59-5442.pdf).
+- In A-01 il peso è sempre in kg: l'atleta può usare U-03 solo con il profilo
+  completo.
+- Il testo di Controllers, sottopackage User, cita anche U-03.
+
+**Deciso il 2026-12-23: si salvano solo i pesi modificati.** Un form precompilato
+contiene il valore arrotondato: 20 kg diventa 44,1 lb, cioè 20,0034 kg. Se il
+form rimanda anche i pesi non modificati, il sistema li cambia (e PT-09 registra
+una personalizzazione che il PT non ha fatto). Regola:
+
+- Il form invia solo i pesi inseriti o modificati. Un peso assente resta com'è.
+- **PT-05:** un carico non modificato non ha un `WeightInput` nella lista. Un
+  `WeightInput` senza `value` cancella il carico. Un carico precompilato dalla
+  settimana precedente e non ancora salvato conta come inserito. Il modello
+  va già bene.
+- **PT-09 e A-04:** `weight` assente significa "non modificato". In PT-09
+  l'`AssignedExercise` tiene il carico che ha, anche se è già personalizzato: non
+  torna al valore base. Il campo svuotato (PT-09 9a) lo segnala il form, che non
+  invia la richiesta.
+- A-01 non cambia: il peso è un dato nuovo, sempre obbligatorio.
 
 ### D. Mockup
 
