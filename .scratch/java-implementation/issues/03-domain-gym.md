@@ -1,6 +1,6 @@
 # 03 — Domain Model: Gym
 
-Status: ready-for-agent
+Status: done
 Blocked by: 02
 
 Package `jiva.domainmodel.gym`.
@@ -9,4 +9,4 @@ Package `jiva.domainmodel.gym`.
 
 - [x] `Gym`
 - [x] `StaffAssignment`: `isActive(today)`
-- [ ] `Membership`: `isActive(today)`
+- [x] `Membership`: `isActive(today)`
