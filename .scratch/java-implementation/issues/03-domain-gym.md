@@ -7,6 +7,6 @@ Package `jiva.domainmodel.gym`.
 
 ## Checklist
 
-- [ ] `Gym`
+- [x] `Gym`
 - [ ] `StaffAssignment`: `isActive(today)`
 - [ ] `Membership`: `isActive(today)`
