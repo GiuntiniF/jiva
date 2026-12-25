@@ -1,11 +1,11 @@
 # 04 — Domain Model: Coaching
 
-Status: ready-for-agent
+Status: done
 Blocked by: 03
 
 Package `jiva.domainmodel.coaching`.
 
 ## Checklist
 
-- [ ] `BookingStatus` (enum) e `Appointment`: `confirm()`,
+- [x] `BookingStatus` (enum) e `Appointment`: `confirm()`,
       `reject(reason)`, ammessi solo se `pending`

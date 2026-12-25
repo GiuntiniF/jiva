@@ -29,6 +29,12 @@ nel codice solo dopo l'approvazione dell'utente.
   2026-12-23.
 - [x] Nota su `PasswordResetToken`: cita `isValid()`, ma il metodo si chiama
   `isActive()`. Approvata il 2026-12-23.
+- [ ] `Domain Model::Coaching::Appointment`: il costruttore riceve anche
+  `now: LocalDateTime`, cioè `Appointment(athlete, pt, gym, dateTime,
+  reason, now)`. La data di un appuntamento nuovo deve essere nel futuro e
+  il Domain Model non legge l'orologio di sistema. Approvata il 2026-12-25.
+- [ ] `Domain Model::Coaching::BookingStatus`: i valori diventano `PENDING`,
+  `CONFIRMED` e `REJECTED`, come `KG` e `LB`. Approvata il 2026-12-25.
 
 ## Implicite: non vanno in Gaphor
 
