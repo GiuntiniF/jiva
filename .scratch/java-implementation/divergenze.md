@@ -35,6 +35,13 @@ nel codice solo dopo l'approvazione dell'utente.
   il Domain Model non legge l'orologio di sistema. Approvata il 2026-12-25.
 - [ ] `Domain Model::Coaching::BookingStatus`: i valori diventano `PENDING`,
   `CONFIRMED` e `REJECTED`, come `KG` e `LB`. Approvata il 2026-12-25.
+- [ ] `Domain Model::Exercise::FixedReps`, `RangeReps` e `FailureReps`: i tre
+  costruttori hanno visibilità package (`~`). Oggi hanno `-~`, `+ ~` e
+  `+ ~`. Fuori dal package si usano `Reps.fixed`, `Reps.range` e
+  `Reps.toFailure`. Approvata il 2026-12-25.
+- [ ] `Domain Model::Exercise::RangeReps`: i parametri del costruttore
+  diventano `minReps` e `maxReps`, come gli attributi. Approvata il
+  2026-12-25.
 
 ## Implicite: non vanno in Gaphor
 

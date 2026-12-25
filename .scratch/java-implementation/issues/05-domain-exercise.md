@@ -10,7 +10,7 @@ Package `jiva.domainmodel.exercise`. Nelle classi della gerarchia di
 ## Checklist
 
 - [x] `ExerciseType`
-- [ ] `Reps`, `FixedReps`, `RangeReps`, `FailureReps`
+- [x] `Reps`, `FixedReps`, `RangeReps`, `FailureReps`
 - [ ] `WorkoutActivity` e `WorkoutActivityVisitor` (interfacce, nel passo
       di `Exercise`) ed `Exercise` — **subagente**
 - [ ] `Superset`: gli esercizi hanno lo stesso numero di serie — **subagente**

@@ -21,6 +21,9 @@ aggiorna man mano. Il testo va scritto in Italiano Tecnico Semplificato.
       `double`, …), se la SRS descrive l'implementazione.
 - [ ] `User` salva l'email in minuscolo. L'unicità dell'email non distingue
       maiuscole e minuscole.
+- [ ] Il volume di un `Reps` (`getVolume`) conta solo le ripetizioni che la
+      scheda prescrive di sicuro: il numero fisso, il minimo dell'intervallo,
+      zero per il cedimento.
 
 ## Business Logic
 
