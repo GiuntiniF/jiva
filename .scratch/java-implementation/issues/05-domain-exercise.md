@@ -9,7 +9,7 @@ Package `jiva.domainmodel.exercise`. Nelle classi della gerarchia di
 
 ## Checklist
 
-- [ ] `ExerciseType`
+- [x] `ExerciseType`
 - [ ] `Reps`, `FixedReps`, `RangeReps`, `FailureReps`
 - [ ] `WorkoutActivity` e `WorkoutActivityVisitor` (interfacce, nel passo
       di `Exercise`) ed `Exercise` — **subagente**
