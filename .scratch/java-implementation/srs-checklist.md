@@ -32,6 +32,10 @@ aggiorna man mano. Il testo va scritto in Italiano Tecnico Semplificato.
 - [ ] PT-04, variazione 9a: il sistema non chiede le ripetizioni della
       discesa, perché la discesa è sempre al cedimento.
 - [ ] Domain Model, Exercise: la discesa di un drop-set non cambia il volume.
+- [ ] Glossario, Rest-pause: l'atleta arriva al cedimento, fa una breve pausa
+      e continua con lo stesso carico, di nuovo fino al cedimento. Oggi il
+      glossario dice che l'atleta divide una serie in miniserie. Le miniserie
+      non cambiano il volume. Decisione del 2026-12-29.
 - [ ] PT-09, Nota 4: la variante di esecuzione e i suoi dati non sono
       personalizzabili.
 - [ ] Facoltativa: nelle figure di PT-04, PT-05 e PT-09 scrivere

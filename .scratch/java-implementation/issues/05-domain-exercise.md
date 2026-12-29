@@ -15,5 +15,5 @@ Package `jiva.domainmodel.exercise`. Nelle classi della gerarchia di
       di `Exercise`) ed `Exercise` — **subagente**
 - [x] `Superset`: gli esercizi hanno lo stesso numero di serie — **subagente**
 - [x] `WorkoutActivityDecorator` e `DropSetDecorator` — **subagente**
-- [ ] `RestPauseDecorator` — **subagente**
+- [x] `RestPauseDecorator` — **subagente**
 - [ ] `WorkoutActivityBuilder` — **subagente**
