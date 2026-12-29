@@ -45,6 +45,12 @@ nel codice solo dopo l'approvazione dell'utente.
 - [ ] Nota su `Domain Model::Exercise::Superset`: oggi parla solo del numero
   di serie. Va aggiunto che gli `Exercise` di un `Superset` hanno
   `ExerciseType` diversi. Approvata il 2026-12-29.
+- [ ] Nota su `Domain Model::Exercise::DropSetDecorator`: "La discesa avviene
+  dopo l'ultima serie ed è al cedimento. Non aggiunge volume." Approvata il
+  2026-12-29.
+- [ ] `Domain Model::Exercise::DropSetDecorator`: togliere `getVolume()`. Basta
+  il metodo ereditato da `WorkoutActivityDecorator`, come in
+  `RestPauseDecorator`. Approvata il 2026-12-29.
 
 ## Implicite: non vanno in Gaphor
 

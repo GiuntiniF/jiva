@@ -27,6 +27,19 @@ aggiorna man mano. Il testo va scritto in Italiano Tecnico Semplificato.
 - [ ] Un superset non contiene due volte lo stesso esercizio del catalogo,
       anche con ripetizioni, recupero o note diversi. La regola va anche in
       PT-04 (variazione 9a) e nel glossario.
+- [ ] Glossario, Drop-set: l'atleta riduce il carico alla fine dell'ultima
+      serie e continua senza pausa fino al cedimento.
+- [ ] PT-04, variazione 9a: il sistema non chiede le ripetizioni della
+      discesa, perché la discesa è sempre al cedimento.
+- [ ] Domain Model, Exercise: la discesa di un drop-set non cambia il volume.
+- [ ] PT-09, Nota 4: la variante di esecuzione e i suoi dati non sono
+      personalizzabili.
+- [ ] Facoltativa: nelle figure di PT-04, PT-05 e PT-09 scrivere
+      "1 × cedimento" al posto di "1 × max", come nel glossario.
+- [ ] Da decidere con `AssignedActivityVisitor`: `getVolumeText()` di un
+      decoratore o di un `Superset` usa le ripetizioni della scheda, non quelle
+      personalizzate in PT-09. `AssignedActivityView.volumeText` deve mostrare
+      i valori effettivi.
 
 ## Business Logic
 
