@@ -26,6 +26,7 @@ Oltre al progetto uv serve `pdfcrop` (TeX Live), che non è un pacchetto Python.
 """
 
 import argparse
+import re
 import shutil
 import subprocess
 import sys
@@ -33,9 +34,11 @@ from pathlib import Path
 
 import cairo
 import gaphor.storage as storage
+from gaphor import UML
 from gaphor.application import Session
 from gaphor.core.modeling import Diagram
 from gaphor.diagram.export import escape_filename, render
+from gaphor.UML.umllex import parse_operation
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_MODEL = HERE / "domain_model.gaphor"
@@ -54,6 +57,10 @@ PDFCROP_MARGINS = "0 0 5 5"  # sinistra sopra destra sotto, in pt
 # Gaphor disegna in px; Inkscape li converteva in PDF a 96 dpi (1px = 0.75pt).
 # Stessa scala, così le dimensioni restano quelle dei PDF già nella SRS.
 PT_PER_PX = 72 / 96
+
+# Gaphor non riconosce "~" (visibilità package) nel testo di un'operazione: lo
+# lascia nel nome e mostra "+ ~". Questo è l'inizio di un nome da correggere.
+PACKAGE_VISIBILITY = re.compile(r"^\s*[-+#]?\s*~\s*")
 
 
 def package_names(diagram):
@@ -81,6 +88,17 @@ def output_path(diagram):
     return Path(folder) / file_name
 
 
+def fix_package_visibility(factory):
+    """Imposta la visibilità package delle operazioni scritte con "~".
+
+    La correzione è solo in memoria: il file .gaphor non cambia.
+    """
+    for operation in factory.lselect(UML.Operation):
+        if operation.name and PACKAGE_VISIBILITY.match(operation.name):
+            parse_operation(operation, PACKAGE_VISIBILITY.sub("", operation.name))
+            operation.visibility = "package"
+
+
 def load_diagrams(model):
     session = Session(
         services=[
@@ -94,6 +112,7 @@ def load_diagrams(model):
     factory = session.get_service("element_factory")
     with open(model, encoding="utf-8") as file_obj:
         storage.load(file_obj, factory, session.get_service("modeling_language"))
+    fix_package_visibility(factory)
     return sorted(factory.select(Diagram), key=diagram_path)
 
 
