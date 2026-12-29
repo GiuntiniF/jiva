@@ -11,7 +11,7 @@ Package `jiva.domainmodel.exercise`. Nelle classi della gerarchia di
 
 - [x] `ExerciseType`
 - [x] `Reps`, `FixedReps`, `RangeReps`, `FailureReps`
-- [ ] `WorkoutActivity` e `WorkoutActivityVisitor` (interfacce, nel passo
+- [x] `WorkoutActivity` e `WorkoutActivityVisitor` (interfacce, nel passo
       di `Exercise`) ed `Exercise` — **subagente**
 - [ ] `Superset`: gli esercizi hanno lo stesso numero di serie — **subagente**
 - [ ] `WorkoutActivityDecorator` e `DropSetDecorator` — **subagente**
