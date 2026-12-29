@@ -42,6 +42,9 @@ nel codice solo dopo l'approvazione dell'utente.
 - [ ] `Domain Model::Exercise::RangeReps`: i parametri del costruttore
   diventano `minReps` e `maxReps`, come gli attributi. Approvata il
   2026-12-25.
+- [ ] Nota su `Domain Model::Exercise::Superset`: oggi parla solo del numero
+  di serie. Va aggiunto che gli `Exercise` di un `Superset` hanno
+  `ExerciseType` diversi. Approvata il 2026-12-29.
 
 ## Implicite: non vanno in Gaphor
 

@@ -24,6 +24,9 @@ aggiorna man mano. Il testo va scritto in Italiano Tecnico Semplificato.
 - [ ] Il volume di un `Reps` (`getVolume`) conta solo le ripetizioni che la
       scheda prescrive di sicuro: il numero fisso, il minimo dell'intervallo,
       zero per il cedimento.
+- [ ] Un superset non contiene due volte lo stesso esercizio del catalogo,
+      anche con ripetizioni, recupero o note diversi. La regola va anche in
+      PT-04 (variazione 9a) e nel glossario.
 
 ## Business Logic
 
