@@ -1,6 +1,6 @@
 # 05 — Domain Model: Exercise
 
-Status: ready-for-agent
+Status: done
 Blocked by: 04
 
 Package `jiva.domainmodel.exercise`. Nelle classi della gerarchia di
@@ -16,4 +16,4 @@ Package `jiva.domainmodel.exercise`. Nelle classi della gerarchia di
 - [x] `Superset`: gli esercizi hanno lo stesso numero di serie — **subagente**
 - [x] `WorkoutActivityDecorator` e `DropSetDecorator` — **subagente**
 - [x] `RestPauseDecorator` — **subagente**
-- [ ] `WorkoutActivityBuilder` — **subagente**
+- [x] `WorkoutActivityBuilder` — **subagente**
